@@ -64,32 +64,58 @@
   <div id="tab-home-content" class="tab-pane relative flex-1 flex flex-col">
 
     <section id="hero-fold" class="sculpture-hero">
-      <div class="hero-intro"><p class="sculpture-label"><span class="status-dot" aria-hidden="true"></span>DUC LE / MECHANICAL ENGINEERING · RUTGERS · 40.50°N</p><h1>Ideas into<br><span>motion.</span></h1><div class="intro-bottom"><p>I design mechanisms, build prototypes, and test what comes next.<br><span>Mechanical engineering student at Rutgers.</span></p><div class="hero-cta-row"><button class="sculpture-link" onclick="switchTab('project')">Explore the work <span>↘</span></button><button class="hero-ghost-link" onclick="switchTab('resume')">Resume ↗</button><button id="hero-copy-email" type="button" class="hero-ghost-link" data-copy-email="ducle12182007@gmail.com">Copy email</button></div><div class="hero-disciplines" aria-label="Core engineering disciplines"><span>CAD &amp; MECHANISMS</span><span>FDM PROTOTYPING</span><span>FEA &amp; TESTING</span></div></div></div>
+      <div class="hero-intro">
+        <p class="sculpture-label"><span class="status-dot" aria-hidden="true"></span>DUC LE · RUTGERS MECHANICAL ENG.</p>
+        <h1>Ideas into<br><span>motion.</span></h1>
+        <div class="intro-bottom">
+          <p>Mechanisms, prototypes, and tested hardware.</p>
+          <div class="hero-cta-row">
+            <button class="sculpture-link" onclick="switchTab('project')">Explore work <span>↘</span></button>
+            <button class="hero-ghost-link" onclick="switchTab('resume')">Resume ↗</button>
+          </div>
+        </div>
+      </div>
       <div class="project-console" role="region" aria-roledescription="carousel" aria-label="Selected engineering projects">
         <div class="stage-orbit stage-orbit-outer" aria-hidden="true"></div>
         <div class="stage-orbit stage-orbit-inner" aria-hidden="true"></div>
-        <div class="console-top"><span class="console-heading">FEATURED HARDWARE</span><span id="spotlight-count">01 / 04</span><button id="spotlight-toggle" class="spotlight-toggle" aria-label="Pause project rotation" aria-pressed="false"><i aria-hidden="true">Ⅱ</i> Pause</button></div>
-        <button class="spotlight-image" id="spotlight-open" onclick="showProjectDetail('box-12')" aria-label="View Quadruped Robot project"><img id="spotlight-image" src="src/assets/images/optimized/quadruped-hero-640.webp" srcset="src/assets/images/optimized/quadruped-hero-640.webp 640w, src/assets/images/optimized/quadruped-hero-960.webp 960w, src/assets/images/optimized/quadruped-hero-1280.webp 1280w" sizes="(max-width: 650px) 90vw, 43vw" width="1727" height="911" decoding="async" alt="Quadruped robot" fetchpriority="high"><span class="image-open">Inspect build <i aria-hidden="true">↗</i></span></button>
-        <div class="spotlight-caption" aria-live="off" aria-atomic="true"><span class="sculpture-label" id="spotlight-tag">ROBOTICS / PROTOTYPE IN PROGRESS</span><h2 id="spotlight-title">Quadruped Robot</h2><p id="spotlight-summary">A collaborative quadruped prototype developed through CAD revisions, printed parts, and assembly fit checks.</p></div>
-        <div class="spotlight-select" aria-label="Choose spotlight project"><button aria-pressed="true" data-spotlight="0"><span>01</span>Quadruped<i class="spotlight-progress" aria-hidden="true"></i></button><button aria-pressed="false" data-spotlight="1"><span>02</span>Volumetric<i class="spotlight-progress" aria-hidden="true"></i></button><button aria-pressed="false" data-spotlight="2"><span>03</span>FEA &amp; GD&amp;T<i class="spotlight-progress" aria-hidden="true"></i></button><button aria-pressed="false" data-spotlight="3"><span>04</span>VEX robot<i class="spotlight-progress" aria-hidden="true"></i></button></div>
+        <button class="spotlight-image" id="spotlight-open" onclick="showProjectDetail('box-12')" aria-label="View Quadruped Robot project"><img id="spotlight-image" src="src/assets/images/optimized/quadruped-hero-640.webp" srcset="src/assets/images/optimized/quadruped-hero-640.webp 640w, src/assets/images/optimized/quadruped-hero-960.webp 960w, src/assets/images/optimized/quadruped-hero-1280.webp 1280w" sizes="(max-width: 650px) 90vw, 43vw" width="1727" height="911" decoding="async" alt="Quadruped robot" fetchpriority="high"><span class="image-open">Inspect <i aria-hidden="true">↗</i></span></button>
+        <div class="spotlight-footer">
+          <div class="spotlight-caption" aria-live="off" aria-atomic="true"><span class="sculpture-label" id="spotlight-tag">ROBOTICS / PROTOTYPE IN PROGRESS</span><h2 id="spotlight-title">Quadruped Robot</h2><p id="spotlight-summary" class="spotlight-summary-hidden">A collaborative quadruped prototype developed through CAD revisions, printed parts, and assembly fit checks.</p></div>
+          <div class="spotlight-controls-bar"><span id="spotlight-count">01 / 04</span><button id="spotlight-toggle" class="spotlight-toggle" aria-label="Pause project rotation" aria-pressed="false"><i aria-hidden="true">Ⅱ</i></button></div>
+        </div>
+        <div class="spotlight-select" aria-label="Choose spotlight project"><button aria-pressed="true" data-spotlight="0"><span>01</span>Quadruped<i class="spotlight-progress" aria-hidden="true"></i></button><button aria-pressed="false" data-spotlight="1"><span>02</span>Volumetric<i class="spotlight-progress" aria-hidden="true"></i></button><button aria-pressed="false" data-spotlight="2"><span>03</span>FEA<i class="spotlight-progress" aria-hidden="true"></i></button><button aria-pressed="false" data-spotlight="3"><span>04</span>VEX<i class="spotlight-progress" aria-hidden="true"></i></button></div>
       </div>
       <button id="motion-toggle" hidden aria-pressed="false">Pause animation</button>
     </section>
     <section class="proof-strip" aria-label="Engineering snapshot">
-      <div class="proof-item"><span class="proof-num">12</span><div><strong>Engineering Builds</strong><small>Robotics, mechanisms &amp; systems</small></div></div>
-      <div class="proof-item"><span class="proof-num">04</span><div><strong>CAD &amp; Analysis</strong><small>Onshape · SolidWorks · FEA · MATLAB</small></div></div>
-      <div class="proof-item"><span class="proof-num">256<abbr>mm</abbr></span><div><strong>Print-Ready Fit</strong><small>Iterative FDM hardware &amp; clearances</small></div></div>
-      <div class="proof-item"><span class="proof-num">60<abbr>pts</abbr></span><div><strong>VEX Pushback Trial</strong><small>45 driver · 15 autonomous</small></div></div>
+      <div class="proof-item"><span class="proof-num">12</span><strong>Hardware builds</strong></div>
+      <div class="proof-item"><span class="proof-num">04</span><strong>CAD &amp; FEA tools</strong></div>
+      <div class="proof-item"><span class="proof-num">256<abbr>mm</abbr></span><strong>FDM print envelope</strong></div>
+      <div class="proof-item"><span class="proof-num">60<abbr>pts</abbr></span><strong>VEX match trial</strong></div>
     </section>
     <div class="discipline-strip" aria-hidden="true"></div>
     <section id="featured-projects-section" class="studio-section">
-      <div class="section-heading"><div><p class="sculpture-label">SELECTED WORK / 2026</p><h2>Engineering in practice.</h2></div><p>Decisions, iterations, and the evidence behind them.</p></div>
+      <div class="section-heading"><div><p class="sculpture-label">SELECTED WORK</p><h2>Engineering in practice.</h2></div><button class="studio-button" onclick="switchTab('project')">All 12 projects <span>↗</span></button></div>
       <div id="home-project-list"></div>
-      <div class="section-end"><button class="studio-button" onclick="switchTab('project')">View all 12 projects <span>↗</span></button></div>
     </section>
     <section class="workbench-section">
-      <div class="workbench-copy"><p class="studio-eyebrow">02 / OFF THE SCREEN</p><h2>Beyond the model.<br><em>Into the workshop.</em></h2><p>A CAD model is a starting point. The interesting work happens when a part doesn’t fit, a mechanism binds, or the first test asks a better question.</p><p>I’m a mechanical engineering student at Rutgers, building my way through those questions—one prototype at a time.</p><button class="studio-button" onclick="showProjectDetail('box-6')">Inside the robot build <span>↗</span></button><div class="bench-facts"><div><strong>CAD & mechanisms</strong><p>Onshape and SolidWorks · servo packaging, folding linkages, and assembly fit.</p></div><div><strong>Prototyping & fabrication</strong><p>FDM printing · fit checks, locating features, and iterative hardware builds.</p></div><div><strong>Analysis & testing</strong><p>Preliminary FEA · defined load cases, stress interpretation, and physical testing.</p></div></div></div>
-      <div class="workbench-media-col"><figure class="workbench-film"><video id="hero-bg-video" muted loop playsinline preload="none" poster="src/assets/video/Portfolio_Background_Video_poster.jpg" aria-label="Competition robot in action"><source data-src="src/assets/video/Portfolio_Background_Video.mp4" type="video/mp4"></video><div class="film-controls"><button id="film-toggle" aria-label="Play robot build video">Play film <span>▶</span></button><button id="film-sound" aria-pressed="false">Unmute sound</button></div><figcaption><span>FROM MY WORKBENCH</span><span>VEX ROBOTICS / BUILD FOOTAGE</span></figcaption></figure><div class="workbench-snapshots"><button type="button" onclick="showProjectDetail('box-12')" class="bench-snap"><img src="src/assets/images/quadruped-robot/standing-prototype.webp" alt="Printed quadruped robot prototype" loading="lazy" decoding="async"><span>Quadruped prototype · physical fit check ↗</span></button><button type="button" onclick="showProjectDetail('box-6')" class="bench-snap"><img src="src/assets/images/capstone/sprocket_final_robot_angle_2.jpg" alt="VEX Pushback competition robot" loading="lazy" decoding="async"><span>Sprocket VEX robot · pneumatic intake ↗</span></button></div></div>
+      <div class="workbench-header">
+        <div><p class="studio-eyebrow">02 / LIVE DEMONSTRATION</p><h2>From CAD iteration to physical hardware.</h2></div>
+        <button class="studio-button" onclick="showProjectDetail('box-12')">Explore iterations <span>↗</span></button>
+      </div>
+      <div class="demo-bento">
+        <figure class="demo-tile demo-tile--wide workbench-film">
+          <video id="hero-bg-video" muted loop playsinline preload="none" poster="src/assets/video/Portfolio_Background_Video_poster.jpg" aria-label="Competition robot in action"><source data-src="src/assets/video/Portfolio_Background_Video.mp4" type="video/mp4"></video>
+          <div class="film-controls"><button id="film-toggle" aria-label="Play robot build video">Play film <span>▶</span></button><button id="film-sound" aria-pressed="false">Unmute sound</button></div>
+          <figcaption><span>COMPETITION ROBOT</span><span>VEX PUSHBACK · LIVE TEST</span></figcaption>
+        </figure>
+        <figure class="demo-tile demo-cad-loop">
+          <video id="demo-cad-video" muted loop playsinline preload="none" poster="src/assets/video/cad-evolution/upper-leg-support.webp" aria-label="Upper leg CAD evolution across 6 STEP exports"><source data-src="src/assets/video/cad-evolution/upper-leg-support.mp4" type="video/mp4"></video>
+          <figcaption><span>CAD EVOLUTION</span><span>6 STEP REVISIONS</span></figcaption>
+        </figure>
+        <button type="button" onclick="showProjectDetail('box-12')" class="demo-tile bench-snap"><img src="src/assets/images/quadruped-robot/standing-prototype.webp" alt="Printed quadruped robot prototype" loading="lazy" decoding="async"><span>QUADRUPED · PRINTED FIT CHECK ↗</span></button>
+        <button type="button" onclick="showProjectDetail('box-6')" class="demo-tile bench-snap"><img src="src/assets/images/capstone/sprocket_final_robot_angle_2.jpg" alt="VEX Pushback competition robot" loading="lazy" decoding="async"><span>SPROCKET · PNEUMATIC INTAKE ↗</span></button>
+      </div>
     </section>
     <section class="studio-contact-cta"><div class="contact-flow" aria-hidden="true"><svg viewBox="0 0 1000 500" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
   <defs>

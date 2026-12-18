@@ -292,6 +292,10 @@ const SPOTLIGHT_PROJECTS = [["box-12","Quadruped Robot","A collaborative quadrup
       const imgSet = visual ? visual.set : (item.imageSet || '');
       const imgFit = visual ? visual.fit : item.imageFit;
       const coverKind = visual ? visual.kind : (item.imageFit === 'cover' ? 'photo' : 'cad');
+      const isArchive = Boolean(extraAttrs);
+      const descHtml = isArchive
+        ? `<div class="text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-400 space-y-1.5 flex-1">${formatCardDescription(item.desc)}</div>`
+        : '<div class="card-spacer" aria-hidden="true"></div>';
       const metricsHtml = visual?.metrics
         ? `<div class="card-metrics">${visual.metrics.map(m => `<span>${escapeHtml(m)}</span>`).join('')}</div>`
         : '<div class="card-metrics" aria-hidden="true"></div>';
@@ -309,11 +313,11 @@ const SPOTLIGHT_PROJECTS = [["box-12","Quadruped Robot","A collaborative quadrup
             <h3 class="font-extrabold text-neutral-900 dark:text-white text-base sm:text-lg tracking-tight group-hover:text-rose-500 transition-colors">${escapeHtml(item.title)}</h3>
           </div>
           <div class="card-eyebrow-row">
-            <span class="card-kicker">${escapeHtml(category)} · ${escapeHtml(item.subtitle)}</span>
+            <span class="card-kicker">${escapeHtml(category)}</span>
             <span class="card-date">${escapeHtml(item.dateLabel)}</span>
           </div>
           ${metricsHtml}
-          <div class="text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-400 space-y-1.5 flex-1">${formatCardDescription(item.desc)}</div>
+          ${descHtml}
           <div class="pt-3 border-t border-slate-100 dark:border-slate-800">
             <div class="project-display-tags" data-project-tags="${item.id}" aria-label="Project tools and topics">${tagsHtml}</div>
           </div>
@@ -1682,6 +1686,17 @@ var THREE_JS_URLS = [
     filmVisible=entry.isIntersecting;
     syncFilm();
   }),{threshold:.15}).observe(film);
+  const cadDemo=document.getElementById('demo-cad-video');
+  if(cadDemo){
+    let cadVisible=false;
+    const syncCad=()=>{
+      if(paused||!cadVisible||document.hidden) cadDemo.pause();
+      else{const s=cadDemo.querySelector('source[data-src]');if(s&&!s.hasAttribute('src')){s.src=s.dataset.src;cadDemo.load();}cadDemo.play().catch(()=>{});}
+    };
+    new IntersectionObserver(entries=>entries.forEach(entry=>{cadVisible=entry.isIntersecting;syncCad();}),{threshold:.15}).observe(cadDemo);
+    document.addEventListener('visibilitychange',syncCad);
+    document.addEventListener('portfolio-motion',syncCad);
+  }
   document.addEventListener('visibilitychange',syncFilm);
   const nav=document.querySelector('.site-nav-shell');
   if(nav){

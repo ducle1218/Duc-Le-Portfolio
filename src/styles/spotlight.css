@@ -1,29 +1,28 @@
-/* Frameless orbital hardware stage for the hero right column. */
+/* Minimal frameless orbital hardware stage for the hero right column. */
 .project-console {
   position: relative;
   display: flex;
   flex-direction: column;
-  padding: 18px 0 8px;
+  padding: 6px 0 4px;
   border: 0;
   background: transparent;
   box-shadow: none;
   overflow: visible;
 }
 
-/* Concentric glowing orbital rings behind the floating hardware */
 .stage-orbit {
   position: absolute;
   left: 50%;
-  top: 40%;
+  top: 42%;
   transform: translate(-50%, -50%);
   border-radius: 50%;
   pointer-events: none;
   z-index: 0;
 }
 .stage-orbit-outer {
-  width: min(96%, 540px);
+  width: min(94%, 520px);
   aspect-ratio: 1;
-  border: 1px dashed color-mix(in srgb, var(--project-accent) 26%, transparent);
+  border: 1px dashed color-mix(in srgb, var(--project-accent) 24%, transparent);
   animation: orbit-spin 72s linear infinite;
 }
 .stage-orbit-outer::after {
@@ -31,60 +30,21 @@
   position: absolute;
   top: 14%;
   left: 14%;
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background: var(--project-accent);
   box-shadow: 0 0 14px var(--project-accent);
 }
 .stage-orbit-inner {
-  width: min(72%, 390px);
+  width: min(70%, 380px);
   aspect-ratio: 1;
-  border: 1px solid color-mix(in srgb, var(--project-ink) 12%, transparent);
-  background: radial-gradient(circle, color-mix(in srgb, var(--project-accent) 16%, transparent) 0%, transparent 68%);
+  border: 1px solid color-mix(in srgb, var(--project-ink) 11%, transparent);
+  background: radial-gradient(circle, color-mix(in srgb, var(--project-accent) 15%, transparent) 0%, transparent 68%);
 }
 @keyframes orbit-spin {
   to { transform: translate(-50%, -50%) rotate(360deg); }
 }
-
-.console-top {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  padding: 0 4px 10px;
-  gap: 14px;
-  align-items: center;
-  justify-content: space-between;
-  font: 10px ui-monospace, monospace;
-  letter-spacing: .14em;
-  color: var(--project-muted);
-}
-.console-heading { display: flex; align-items: center; gap: 9px; margin-right: auto; }
-.console-heading::before {
-  content: '';
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--project-accent);
-  box-shadow: 0 0 0 4px var(--project-accent-soft);
-}
-#spotlight-count { white-space: nowrap; color: var(--project-muted); font-variant-numeric: tabular-nums; }
-.spotlight-toggle {
-  display: inline-flex;
-  gap: 6px;
-  align-items: center;
-  padding: 6px 11px;
-  border: 1px solid var(--project-line);
-  border-radius: 999px;
-  font: 10px var(--font-mono, monospace);
-  color: var(--project-muted);
-  background: color-mix(in srgb, var(--project-paper) 75%, transparent);
-  backdrop-filter: blur(10px);
-  transition: background .2s, color .2s, border-color .2s;
-}
-.spotlight-toggle i { font-style: normal; font-size: 10px; }
-.spotlight-toggle:hover { background: var(--project-accent-soft); color: var(--project-accent); border-color: var(--project-accent); }
-.spotlight-toggle:disabled { opacity: .7; cursor: default; }
 
 /* Frameless floating 3D/CAD cutout stage */
 .spotlight-image {
@@ -93,7 +53,7 @@
   display: grid;
   place-items: center;
   width: 100%;
-  height: clamp(290px, 27vw, 430px);
+  height: clamp(290px, 28vw, 430px);
   margin: 0;
   border: 0;
   border-radius: 20px;
@@ -105,11 +65,11 @@
 .spotlight-image > img {
   position: relative;
   z-index: 1;
-  width: 90%;
-  height: 88%;
+  width: 92%;
+  height: 90%;
   object-fit: contain;
   mix-blend-mode: normal;
-  filter: drop-shadow(0 26px 36px rgba(0, 0, 0, .58));
+  filter: drop-shadow(0 28px 38px rgba(0, 0, 0, .62));
   transition: transform .55s cubic-bezier(.16, 1, .3, 1), filter .4s ease;
 }
 html:not(.dark) .spotlight-image > img {
@@ -118,16 +78,15 @@ html:not(.dark) .spotlight-image > img {
 .spotlight-image:hover > img { transform: translateY(-4px) scale(1.03); }
 .spotlight-image .spotlight-outgoing {
   position: absolute;
-  inset: 6% 5%;
-  width: 90%;
-  height: 88%;
+  inset: 5% 4%;
+  width: 92%;
+  height: 90%;
   object-fit: contain;
   mix-blend-mode: normal;
   pointer-events: none;
   z-index: 2;
 }
 
-/* Only slide 04 (VEX CAD white-bg PNG) gets a crisp dark-framed card backdrop */
 .project-console[data-project="box-6"] .spotlight-image {
   background: radial-gradient(circle at 50% 45%, #edf1f6 15%, #cfd7e3 100%);
   border: 1px solid var(--project-line);
@@ -141,18 +100,18 @@ html:not(.dark) .spotlight-image > img {
 
 .spotlight-image .image-open {
   position: absolute;
-  bottom: 12px;
+  bottom: 10px;
   right: 8px;
   z-index: 3;
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 7px 7px 7px 15px;
+  gap: 9px;
+  padding: 6px 6px 6px 14px;
   background: color-mix(in srgb, var(--project-paper) 88%, transparent);
   backdrop-filter: blur(12px);
   border: 1px solid var(--project-line);
   border-radius: 999px;
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 500;
   color: var(--project-ink);
   box-shadow: 0 10px 26px rgba(0, 0, 0, .28);
@@ -161,53 +120,97 @@ html:not(.dark) .spotlight-image > img {
 .image-open i {
   display: grid;
   place-items: center;
-  width: 26px;
-  height: 26px;
+  width: 24px;
+  height: 24px;
   background: var(--project-accent);
-  color: #080b10;
+  color: #05070b;
   border-radius: 50%;
   font-style: normal;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
   transition: transform .25s;
 }
 .spotlight-image:hover .image-open { transform: translateY(-2px); border-color: var(--project-accent); }
 .spotlight-image:hover .image-open i { transform: rotate(12deg); }
 
-.spotlight-caption {
+/* Minimal single-row caption + counter */
+.spotlight-footer {
   position: relative;
   z-index: 2;
-  padding: 14px 4px 16px;
-  min-height: 112px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 2px 12px;
 }
-.spotlight-caption .sculpture-label { font-size: 9.5px; margin-bottom: 6px; color: var(--project-accent); }
+.spotlight-caption { min-width: 0; }
+.spotlight-caption .sculpture-label { font-size: 9px; margin: 0 0 4px; color: var(--project-accent); letter-spacing: .14em; }
 .spotlight-caption h2 {
-  margin: 0 0 6px;
-  font-size: clamp(22px, 2vw, 30px);
+  margin: 0;
+  font-size: clamp(20px, 1.8vw, 26px);
   font-weight: 500;
   letter-spacing: -.035em;
   line-height: 1.15;
   color: var(--project-ink);
 }
-.spotlight-caption p { max-width: 44em; font-size: 13px; line-height: 1.6; color: var(--project-muted); }
+.spotlight-summary-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+.spotlight-controls-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+  font: 10px ui-monospace, monospace;
+  color: var(--project-muted);
+}
+#spotlight-count { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.spotlight-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border: 1px solid var(--project-line);
+  border-radius: 999px;
+  font: 10px var(--font-mono, monospace);
+  color: var(--project-muted);
+  background: color-mix(in srgb, var(--project-paper) 75%, transparent);
+  backdrop-filter: blur(10px);
+  white-space: nowrap;
+  transition: background .2s, color .2s, border-color .2s;
+}
+.spotlight-toggle i { font-style: normal; font-size: 10px; }
+.spotlight-toggle:hover { background: var(--project-accent-soft); color: var(--project-accent); border-color: var(--project-accent); }
+.spotlight-toggle:disabled { opacity: .7; cursor: default; }
 
-/* Floating Pill Selector Row */
+/* Slim selector pills */
 .spotlight-select {
   position: relative;
   z-index: 2;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 8px;
-  border-top: 0;
 }
 .spotlight-select button {
   position: relative;
   overflow: hidden;
-  padding: 11px 12px 13px;
-  min-height: 58px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 11px;
+  min-height: 40px;
   border-radius: 10px;
   border: 1px solid var(--project-line);
-  background: color-mix(in srgb, var(--project-paper) 72%, transparent);
+  background: color-mix(in srgb, var(--project-paper) 70%, transparent);
   backdrop-filter: blur(10px);
   text-align: left;
   font-size: 11px;
@@ -224,7 +227,7 @@ html:not(.dark) .spotlight-image > img {
   border-color: color-mix(in srgb, var(--project-accent) 55%, transparent);
   color: var(--project-ink);
 }
-.spotlight-select button > span { display: block; font: 9px ui-monospace, monospace; opacity: .65; margin-bottom: 4px; }
+.spotlight-select button > span { font: 9px ui-monospace, monospace; opacity: .65; }
 .spotlight-select button[aria-pressed="true"] > span { opacity: 1; color: var(--project-accent); }
 .spotlight-progress {
   position: absolute;
@@ -249,48 +252,46 @@ html:not(.dark) .spotlight-image > img {
 
 .hero-intro .sculpture-link {
   width: fit-content;
-  min-width: 214px;
+  min-width: 192px;
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
-  padding: 8px 9px 8px 22px;
-  min-height: 54px;
+  gap: 18px;
+  padding: 7px 8px 7px 20px;
+  min-height: 48px;
   border: 1px solid var(--project-ink);
   border-radius: 999px;
   background: var(--project-ink);
   color: var(--studio-bg);
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 600;
   transition: transform .25s, box-shadow .25s, background .25s, border-color .25s;
 }
 .hero-intro .sculpture-link span {
   display: grid;
   place-items: center;
-  width: 36px;
-  height: 36px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
   background: var(--studio-bg);
   color: var(--project-ink);
-  font-size: 20px;
+  font-size: 18px;
   transition: rotate .25s;
 }
 .hero-intro .sculpture-link:hover {
   transform: translateY(-2px);
   background: var(--project-accent);
   border-color: var(--project-accent);
-  color: #080b10;
+  color: #05070b;
   box-shadow: 0 10px 28px color-mix(in srgb, var(--project-accent) 28%, transparent);
 }
-.hero-intro .sculpture-link:hover span { rotate: -45deg; background: #080b10; color: var(--project-accent); }
+.hero-intro .sculpture-link:hover span { rotate: -45deg; background: #05070b; color: var(--project-accent); }
 .hero-intro .sculpture-link:active { transform: translateY(0); }
 .hero-intro .sculpture-link:focus-visible { outline: 2px solid var(--project-accent); outline-offset: 5px; }
 
 @media(max-width:650px) {
-  .spotlight-image { height: 260px; }
-  .spotlight-caption { padding: 12px 2px 14px; min-height: 108px; }
+  .spotlight-image { height: 240px; }
   .spotlight-select { grid-template-columns: repeat(2, 1fr); }
-  .spotlight-select button { padding: 10px 10px 12px; font-size: 10px; min-height: 54px; }
   .spotlight-image .image-open { font-size: 10.5px; right: 4px; bottom: 8px; }
 }
 @media(prefers-reduced-motion:reduce) {

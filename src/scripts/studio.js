@@ -69,6 +69,17 @@
     filmVisible=entry.isIntersecting;
     syncFilm();
   }),{threshold:.15}).observe(film);
+  const cadDemo=document.getElementById('demo-cad-video');
+  if(cadDemo){
+    let cadVisible=false;
+    const syncCad=()=>{
+      if(paused||!cadVisible||document.hidden) cadDemo.pause();
+      else{const s=cadDemo.querySelector('source[data-src]');if(s&&!s.hasAttribute('src')){s.src=s.dataset.src;cadDemo.load();}cadDemo.play().catch(()=>{});}
+    };
+    new IntersectionObserver(entries=>entries.forEach(entry=>{cadVisible=entry.isIntersecting;syncCad();}),{threshold:.15}).observe(cadDemo);
+    document.addEventListener('visibilitychange',syncCad);
+    document.addEventListener('portfolio-motion',syncCad);
+  }
   document.addEventListener('visibilitychange',syncFilm);
   const nav=document.querySelector('.site-nav-shell');
   if(nav){

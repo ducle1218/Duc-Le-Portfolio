@@ -14,11 +14,11 @@
   overflow: hidden;
 }
 html.dark .studio-contact-cta {
-  --contact-flow-line: #b7c5d0;
-  --contact-flow-edge: #c3cdd4;
-  --contact-wing-top: #26323b;
-  --contact-wing-bottom: #11171c;
-  --contact-wing-face: #1c242b;
+  --contact-flow-line: #64748b;
+  --contact-flow-edge: #38bdf8;
+  --contact-wing-top: #1d293a;
+  --contact-wing-bottom: #0d131c;
+  --contact-wing-face: #151e2b;
 }
 .studio-contact-cta > .studio-eyebrow { grid-column: 1; grid-row: 1; margin: 0; }
 .studio-contact-cta h2 {

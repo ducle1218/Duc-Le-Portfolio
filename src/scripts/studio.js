@@ -70,4 +70,25 @@
     syncFilm();
   }),{threshold:.15}).observe(film);
   document.addEventListener('visibilitychange',syncFilm);
+  const nav=document.querySelector('.site-nav-shell');
+  if(nav){
+    const syncScroll=()=>nav.classList.toggle('is-scrolled',window.scrollY>24);
+    window.addEventListener('scroll',syncScroll,{passive:true});
+    syncScroll();
+  }
+  const copyButtons=[...document.querySelectorAll('[data-copy-email]')];
+  let copyTimer=0;
+  copyButtons.forEach(btn=>btn.addEventListener('click',async()=>{
+    const email=btn.dataset.copyEmail||'';
+    if(!email)return;
+    try{
+      if(navigator.clipboard?.writeText) await navigator.clipboard.writeText(email);
+      else{const ta=document.createElement('textarea');ta.value=email;ta.style.position='fixed';ta.style.opacity='0';document.body.append(ta);ta.select();document.execCommand('copy');ta.remove();}
+      copyButtons.forEach(b=>{b.textContent='Copied ✓';b.classList.add('is-copied');});
+      clearTimeout(copyTimer);
+      copyTimer=setTimeout(()=>copyButtons.forEach(b=>{b.textContent='Copy email';b.classList.remove('is-copied');}),2200);
+    }catch{
+      window.location.href='mailto:'+email;
+    }
+  }));
 })();

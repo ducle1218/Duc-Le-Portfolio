@@ -197,22 +197,12 @@
     function formatCardDescription(desc) {
       const lines = desc.split('\n').filter(Boolean);
       const intro = [];
-      const bullets = [];
       lines.forEach(line => {
-        if (line.trim().startsWith('•')) {
-          bullets.push(line.trim().replace(/^•\s*/, ''));
-        } else {
+        if (!line.trim().startsWith('•')) {
           intro.push(line.trim());
         }
       });
-      let html = '';
-      if (intro.length) {
-        html += `<p>${intro.join(' ')}</p>`;
-      }
-      if (bullets.length) {
-        html += `<ul class="space-y-1 list-disc list-outside ml-4 marker:text-rose-400">${bullets.map(b => `<li>${b}</li>`).join('')}</ul>`;
-      }
-      return html;
+      return intro.length ? `<p class="card-summary-line">${intro.join(' ')}</p>` : '';
     }
 
     // Maps a tech-stack tag's exact label to a logo asset. Only tags with a

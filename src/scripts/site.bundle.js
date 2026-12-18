@@ -244,43 +244,75 @@ const SPOTLIGHT_PROJECTS = [["box-12","Quadruped Robot","A collaborative quadrup
       'INTERNSHIPS': 'INTERNSHIP',
     };
 
+    const CARD_CUTOUTS = {
+      'box-12': {
+        src: 'src/assets/images/optimized/quadruped-hero-640.webp',
+        set: 'src/assets/images/optimized/quadruped-hero-640.webp 640w, src/assets/images/optimized/quadruped-hero-960.webp 960w, src/assets/images/optimized/quadruped-hero-1280.webp 1280w',
+        fit: 'contain',
+        kind: 'cutout',
+        metrics: ['160 → 225 mm body', '4 legs attached', '256 mm bed']
+      },
+      'box-7': {
+        src: 'src/assets/images/optimized/volumetric-display-hero-640.webp',
+        set: 'src/assets/images/optimized/volumetric-display-hero-640.webp 640w, src/assets/images/optimized/volumetric-display-hero-960.webp 960w, src/assets/images/optimized/volumetric-display-hero-1280.webp 1280w',
+        fit: 'contain',
+        kind: 'cutout',
+        metrics: ['20 radial supports', '23 psi FEA arm']
+      },
+      'box-11': {
+        src: 'src/assets/images/optimized/fea-hero-640.webp',
+        set: 'src/assets/images/optimized/fea-hero-640.webp 640w, src/assets/images/optimized/fea-hero-960.webp 960w, src/assets/images/optimized/fea-hero-1280.webp 1280w',
+        fit: 'contain',
+        kind: 'cutout',
+        metrics: ['-200 lbf load', 'Two-plate aligner']
+      },
+      'box-6': {
+        src: 'src/assets/images/capstone/sprocket_final_robot_angle_2.jpg',
+        set: '',
+        fit: 'cover',
+        kind: 'photo',
+        metrics: ['60 pts trial', 'Pneumatic intake']
+      },
+      'box-4': {
+        src: 'src/assets/images/optimized/launch-vehicle-card-620.webp',
+        set: 'src/assets/images/optimized/launch-vehicle-card-620.webp 620w, src/assets/images/optimized/launch-vehicle-card-637.webp 637w',
+        fit: 'contain',
+        kind: 'blueprint',
+        metrics: ['2-stage concept', '4,500 lb payload']
+      }
+    };
+
     function buildHomeProjectCardHTML(item, extraAttrs) {
-      // category now comes straight from each TIMELINE_ITEMS entry instead of
-      // being guessed from `location` — that guess had no way to ever produce
-      // 'INTERNSHIPS', so that filter was structurally dead. Add an internship
-      // by setting category: 'INTERNSHIPS' on its TIMELINE_ITEMS entry.
       const filterCategory = item.category || 'PERSONAL';
       const category = CATEGORY_BADGE_LABELS[filterCategory] || filterCategory;
       const attrs = extraAttrs ? ` project-card" data-category="${filterCategory}" data-stage="${item.stage}` : '';
       const tagsHtml = buildProjectTagsHTML(item);
+      const visual = CARD_CUTOUTS[item.id];
+      const imgSrc = visual ? visual.src : item.image;
+      const imgSet = visual ? visual.set : (item.imageSet || '');
+      const imgFit = visual ? visual.fit : item.imageFit;
+      const coverKind = visual ? visual.kind : (item.imageFit === 'cover' ? 'photo' : 'cad');
+      const metricsHtml = visual?.metrics
+        ? `<div class="card-metrics">${visual.metrics.map(m => `<span>${escapeHtml(m)}</span>`).join('')}</div>`
+        : '<div class="card-metrics" aria-hidden="true"></div>';
       return `
-      <div onclick="showProjectDetail('${item.id}')" class="bg-white dark:bg-neutral-900 border border-slate-300 dark:border-slate-700 rounded-3xl overflow-hidden shadow-xs hover:shadow-xl hover:border-rose-400/50 dark:hover:border-rose-900/50 transition-all duration-300 cursor-pointer group flex flex-col h-full${attrs}">
+      <div onclick="showProjectDetail('${item.id}')" data-card-id="${item.id}" data-cover-kind="${coverKind}" class="bg-white dark:bg-neutral-900 border border-slate-300 dark:border-slate-700 rounded-3xl overflow-hidden shadow-xs hover:shadow-xl hover:border-rose-400/50 dark:hover:border-rose-900/50 transition-all duration-300 cursor-pointer group flex flex-col h-full${attrs}">
         <div class="relative h-44 overflow-hidden bg-slate-100 dark:bg-slate-900">
-          <img loading="lazy" decoding="async" src="${item.image}" srcset="${item.imageSet || ''}" sizes="(max-width: 650px) 90vw, (max-width: 900px) 44vw, 29vw" width="${item.imageWidth || 640}" height="${item.imageHeight || 480}" alt="${escapeHtml(item.title)}"
+          <img loading="lazy" decoding="async" src="${imgSrc}" srcset="${imgSet}" sizes="(max-width: 650px) 90vw, (max-width: 900px) 44vw, 29vw" width="${item.imageWidth || 640}" height="${item.imageHeight || 480}" alt="${escapeHtml(item.title)}"
             referrerpolicy="no-referrer"
-            class="w-full h-full object-${item.imageFit} transition-transform duration-500 group-hover:scale-105"
+            class="w-full h-full object-${imgFit} transition-transform duration-500 group-hover:scale-105"
             onerror="this.closest('.relative').style.display='none'"/>
           <div class="absolute inset-0 bg-gradient-to-t from-slate-950/20 to-transparent"></div>
         </div>
         <div class="p-5 sm:p-6 space-y-3 flex-1 flex flex-col">
-          <div class="flex flex-wrap items-start justify-between gap-2">
+          <div class="card-title-row">
             <h3 class="font-extrabold text-neutral-900 dark:text-white text-base sm:text-lg tracking-tight group-hover:text-rose-500 transition-colors">${escapeHtml(item.title)}</h3>
           </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="text-[9px] font-mono font-black px-2 py-0.5 rounded-md bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-300 whitespace-nowrap">${category}</span>
-            <span class="text-[9px] font-mono font-bold text-rose-500 uppercase tracking-widest bg-rose-50 dark:bg-rose-950/30 px-2 py-0.5 rounded whitespace-nowrap">${escapeHtml(item.subtitle)}</span>
+          <div class="card-eyebrow-row">
+            <span class="card-kicker">${escapeHtml(category)} · ${escapeHtml(item.subtitle)}</span>
+            <span class="card-date">${escapeHtml(item.dateLabel)}</span>
           </div>
-          <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] font-mono text-slate-400 dark:text-slate-500">
-            <span class="project-stage">${item.stage}</span>
-            <span class="flex items-center gap-1">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3 h-3 text-rose-500"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-              ${escapeHtml(item.dateLabel)}
-            </span>
-            <span class="flex items-center gap-1">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3 h-3 text-rose-500"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-              ${escapeHtml(item.location)}
-            </span>
-          </div>
+          ${metricsHtml}
           <div class="text-xs sm:text-sm leading-relaxed text-slate-600 dark:text-slate-400 space-y-1.5 flex-1">${formatCardDescription(item.desc)}</div>
           <div class="pt-3 border-t border-slate-100 dark:border-slate-800">
             <div class="project-display-tags" data-project-tags="${item.id}" aria-label="Project tools and topics">${tagsHtml}</div>

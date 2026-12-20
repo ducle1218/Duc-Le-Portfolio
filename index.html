@@ -4,7 +4,31 @@
   <script>if(new URLSearchParams(location.search).get("performance")==="1"){const s=document.createElement("script");s.src="src/scripts/performance-probe.js";document.head.append(s)}</script>
   <meta charset="UTF-8">
   <script>try{document.documentElement.classList.toggle("dark",localStorage.getItem("portfolio-theme-v2")!=="light")}catch(e){document.documentElement.classList.add("dark")}</script>
-  <link rel="stylesheet" href="src/styles/site.min.css?v=20261104-1">
+  <style>
+    html,body{margin:0;background:#f4f7fb;color:#0f172a;font-family:'DM Sans',system-ui,-apple-system,sans-serif}
+    html.dark,html.dark body{background:#05070b;color:#f1f5f9}
+    .hidden,[hidden]{display:none!important}
+    .site-nav-shell{position:sticky;top:0;z-index:40;padding:14px 4vw 0}
+    .site-pill-nav{max-width:1380px;margin:0 auto;padding:9px 18px;border-radius:999px;display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid rgba(148,163,184,.15);background:rgba(255,255,255,.86)}
+    html.dark .site-pill-nav{background:rgba(10,14,22,.78)}
+    .brand-controls,.nav-links-group{display:flex;align-items:center;gap:14px}
+    .studio-brand{display:inline-flex;align-items:center;gap:11px;background:none;border:0;color:inherit;text-align:left;padding:0}
+    .studio-brand small{display:block;font-size:10px;opacity:.7}
+    .brand-monogram{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#0f172a;color:#f4f7fb;font-weight:700;font-size:11.5px;font-style:normal}
+    html.dark .brand-monogram{background:#f1f5f9;color:#05070b}
+    .tab-btn{background:none;border:0;color:#94a3b8;font:600 11px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;padding:6px 2px}
+    #btn-home{color:inherit}
+    .sculpture-hero{display:grid;grid-template-columns:.88fr 1.18fr;gap:4vw;padding:26px 5vw 20px;align-items:center;max-width:1520px;margin:auto;min-height:520px}
+    .hero-intro h1{font-size:clamp(54px,6.2vw,104px);font-weight:500;line-height:.95;letter-spacing:-.06em;margin:6px 0 20px}
+    .spotlight-image{width:100%;height:clamp(290px,28vw,430px);display:grid;place-items:center;background:transparent;border:0;position:relative}
+    .spotlight-image>img{max-width:92%;max-height:90%;object-fit:contain}
+    .spotlight-summary-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+    .-left-8{left:calc(var(--spacing,.25rem)*-8)}.bottom-2{bottom:calc(var(--spacing,.25rem)*2)}.top-0\.5{top:calc(var(--spacing,.25rem)*.5)}.left-\[9px\]{left:9px}.h-\[19px\]{height:19px}.w-\[19px\]{width:19px}.w-px{width:1px}.border-white{border-color:#fff}.dark\:border-slate-950:where(.dark,.dark *){border-color:var(--color-slate-950,#020617)}
+    @media(max-width:650px){.sculpture-hero{grid-template-columns:1fr}.site-pill-nav{border-radius:20px;flex-wrap:wrap}}
+  </style>
+  <link rel="preload" href="src/styles/site.min.css?v=20261220-1" as="style">
+  <link rel="stylesheet" href="src/styles/site.min.css?v=20261220-1" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="src/styles/site.min.css?v=20261220-1"></noscript>
   <link rel="preload" href="src/assets/fonts/space-grotesk-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="src/assets/fonts/dm-sans-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,32 +36,7 @@
   <link rel="alternate" type="application/json" href="data/portfolio.json" title="Public project facts">
   <link rel="alternate" type="text/markdown" href="data/portfolio.md" title="Readable project facts">
   <meta name="description" content="Portfolio of Duc Le, a mechanical engineering student specializing in CAD design and mechanical prototyping. Projects spanning VEX Robotics, launch vehicles, wind turbine systems, and embedded electronics.">
-
-
-
-
-  <style>
-    /* Same utilities as the end of input.css, repeated here so this page also
-       works if the deployed stylesheet is an older build. Safe to delete once
-       the rebuilt stylesheet is live. */
-    .-left-8 { left: calc(var(--spacing, 0.25rem) * -8); }
-    .bottom-2 { bottom: calc(var(--spacing, 0.25rem) * 2); }
-    .top-0\.5 { top: calc(var(--spacing, 0.25rem) * 0.5); }
-    .left-\[9px\] { left: 9px; }
-    .h-\[19px\] { height: 19px; }
-    .w-\[19px\] { width: 19px; }
-    .w-px { width: 1px; }
-    .border-white { border-color: #fff; }
-    .dark\:border-slate-950:where(.dark, .dark *) { border-color: var(--color-slate-950, #020617); }
-  </style>
-
-
-
-
-
-
-
-  <script src="src/scripts/site.bundle.js?v=20261104-1" defer></script>
+  <script src="src/scripts/site.bundle.js?v=20261220-1" defer></script>
 </head>
 <body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-200 font-sans antialiased min-h-screen flex flex-col">
   <div class="contour-terrain" aria-hidden="true"></div>

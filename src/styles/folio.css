@@ -35,7 +35,7 @@
 #theme:hover,#copy-email:hover,.actions button:hover{border-color:var(--accent)}
 .feature{position:relative;isolation:isolate;overflow:clip}
 .lead:before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(var(--dot) .85px,transparent 1px) center/28px 28px;mask-image:radial-gradient(ellipse 58% 72% at 75% 48%,black,transparent)}
-.spread{display:grid;grid-template-columns:43% 53%;justify-content:space-between;align-items:center;min-height:clamp(600px,calc(100svh - 83px),920px);padding-block:42px 64px}
+.spread{display:grid;grid-template-columns:43% 53%;justify-content:space-between;align-items:center;min-height:clamp(600px,calc(100svh - 83px),920px);padding-block:32px 82px}
 .story{position:relative;z-index:1}
 .kicker,.eyebrow{font:600 12px/1.5 "Space Grotesk",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
 .kicker{display:flex;align-items:center;gap:14px}
@@ -44,7 +44,7 @@
 #folio .frame :is(h1,h2){margin-top:20px}
 #folio .lead h1{font-size:clamp(64px,7.6vw,113px);margin:16px 0 26px;letter-spacing:-.074em}
 .lead h1 span,.story a:hover{color:var(--accent)}
-.story p:not(.kicker),#contact>p{color:var(--muted);font-size:clamp(16px,1.24vw,19px);line-height:1.6;margin-top:17px;text-wrap:pretty;max-width:28em}
+.story p:not(.kicker){color:var(--muted);font-size:clamp(16px,1.24vw,19px);line-height:1.6;margin-top:17px;text-wrap:pretty;max-width:28em}
 .story p a{color:var(--paper);font-weight:650;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--accent)}
 .previews{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6%;border-top:1px solid var(--line);padding-block:clamp(48px,6vw,88px)}
 .previews .feature{display:flex;flex-direction:column;overflow:visible}
@@ -59,13 +59,82 @@
 .actions span{font-size:21px;line-height:1}
 .actions button svg,.more a span,.toolbar sup,.frame h2 span,.study:hover h3 span,#contact a:hover{color:var(--accent)}
 .actions>*:hover{transform:translateY(-3px)}
+/* Small movements in the introduction echo the assembly beside it. */
+#folio .story .intro-line{
+ font-size:clamp(17px,1.84vw,27px);line-height:1.48;letter-spacing:-.038em;color:var(--paper)
+}
+.intro-line strong{
+ font-weight:600;color:var(--accent);padding:0 .1em;
+ background:linear-gradient(color-mix(in srgb,var(--accent) 14%,transparent) 0 0) left center/100% 100% no-repeat
+}
+.intro-line svg{display:inline-block;overflow:visible;margin-left:.28em;vertical-align:-.1em}
+.gears{width:1.48em}
+.flight{display:inline-block;vertical-align:.02em;width:1.18em;margin-left:.22em;color:var(--accent);overflow:visible}
+.profile-links{display:flex;align-items:center;gap:clamp(18px,2.4vw,36px);margin-top:16px}
+.profile-links a{display:inline-flex;align-items:center;gap:.4em;padding:10px 0;font-size:15px;font-weight:500;letter-spacing:-.02em;color:var(--paper)}
+.profile-links a:focus-visible{color:var(--accent)}
+.profile-links span{display:inline-block;font:1.08em/1 "DM Sans",sans-serif}
+.profile-links a:is(:hover,:focus-visible) span{transform:translate(2px,-2px)}
+@media(max-width:820px){
+ #folio .story .intro-line{font-size:clamp(15px,4.85vw,24px)}
+ .profile-links{justify-content:center;gap:clamp(18px,6vw,34px);margin-top:10px}
+ .profile-links a{font-size:14px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .profile-links span{transition:transform .18s ease}
+ .intro-line strong{animation:mark-text .58s .3s ease-out backwards}
+ .gears use{animation:mesh 1.2s .45s ease-in-out}
+ .gears g+g use{animation-direction:reverse}
+ .flight .plane{transition:transform .3s ease-out}
+ .intro-line:hover .gears use{animation:mesh 3s linear infinite}
+ .intro-line:hover .gears g+g use{animation-direction:reverse}
+ #contact:is(:hover,:focus-within) .plane{transform:translate(5px,-3px)}
+}
+@keyframes mesh{to{transform:rotate(1turn)}}
+@keyframes mark-text{from{background-size:0 100%}}
 .visual{position:relative;min-width:0}
 .visual:before{content:'';position:absolute;inset:-19%;background:radial-gradient(closest-side,var(--wash),transparent);z-index:-1}
 .hero-visual{aspect-ratio:1}
+.assembly-caption{
+ display:flex;align-items:center;justify-content:center;gap:clamp(12px,1.55vw,24px);
+ position:absolute;inset:auto 0 1%;font:600 15px/1.3 "Space Grotesk",sans-serif
+}
+.assembly-caption a{padding-block:10px;white-space:nowrap}
+.assembly-caption a span,.assembly-caption a:hover{color:var(--accent)}
+.assembly-caption .transport{border-left:1px solid var(--line);padding-left:clamp(12px,1.55vw,24px)}
+.lead .render{touch-action:pan-y pinch-zoom;user-select:none}
+.next-screen{
+ display:flex;align-items:center;gap:9px;position:absolute;bottom:14px;left:50%;
+ transform:translateX(-50%);padding:12px;white-space:nowrap;user-select:none;
+ font:500 14px/1.4 "DM Sans",sans-serif;color:var(--muted);cursor:grab;touch-action:none
+}
+.next-screen svg{height:18px;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;fill:none}
+.next-screen:hover{color:var(--paper)}
+.lead.dragging,.lead.dragging *{cursor:grabbing!important;user-select:none}
+#folio #selected-work:focus{outline:none}
+@media(prefers-reduced-motion:no-preference){
+ .next-screen svg{transition:transform .2s}
+ .next-screen:hover svg{transform:translateY(3px)}
+}
+@media(max-width:1050px){
+ .assembly-caption .transport{gap:8px}
+ .assembly-caption #progress{width:clamp(84px,12vw,126px)}
+}
+@media(max-width:820px){
+ .assembly-caption #progress{width:clamp(84px,26vw,138px)}
+ .next-screen{bottom:10px}
+}
+@media(max-width:410px){
+ .assembly-caption{font-size:14px;gap:10px}
+ .assembly-caption .transport{font-size:12px;padding-left:10px}
+ .assembly-caption .transport label{width:6em}
+ .assembly-caption #progress{width:clamp(55px,calc(90vw - 244px),100px)}
+}
+
 #folio .render{position:absolute;inset:-7% -8% 3%;cursor:zoom-in}
 .render img,.render video{width:100%;height:100%;position:absolute;inset:0;object-fit:contain;filter:drop-shadow(0 22px 16px #03071236)}
 .render:not(.animating) video,.render.animating img{visibility:hidden}
-.transport{position:absolute;bottom:1%;left:50%;transform:translateX(-50%);gap:14px;color:var(--muted);font:500 13px "Space Grotesk",sans-serif;letter-spacing:.04em}
+.transport{gap:12px;color:var(--muted);font:500 13px "Space Grotesk",sans-serif;letter-spacing:.04em}
 .transport button{border-radius:50%;width:36px;height:36px;justify-content:center;border:1px solid var(--line);color:var(--paper)}
 .transport button:hover{color:var(--accent)}
 .transport svg{width:16px;fill:currentColor}
@@ -114,11 +183,27 @@
 .experiments button:hover svg{transform:translateY(-6px)}
 .experiments button:nth-child(2):hover svg{transform:rotate(80deg)}
 .experiments strong{display:block;color:var(--paper);font-size:clamp(21px,1.85vw,28px);margin:44px 0 12px;letter-spacing:-.025em}
-.text-link,#contact>a,#contact summary{display:inline-block;margin:26px 23px 0 0;cursor:pointer}
-#folio #contact{text-align:left;background:none}
-#contact summary{color:var(--accent);margin-bottom:20px}
-#contact details{max-width:520px}
-#contact summary:before{content:'+ '}
+.text-link{display:inline-block;margin:26px 23px 0 0;cursor:pointer}
+#folio #contact{
+ display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:start;
+ gap:clamp(40px,9vw,130px);text-align:left;background:none;color:var(--paper)
+}
+#folio #contact h2{color:var(--paper);margin:0}
+#contact .contact-intro p{max-width:33em;font-size:clamp(17px,1.35vw,20px);color:var(--muted);line-height:1.6;margin-top:20px;text-wrap:pretty}
+.contact-options>a,#contact summary{
+ display:flex;align-items:center;width:fit-content;max-width:100%;gap:.5em;
+ padding:10px 0;cursor:pointer;font:500 clamp(16px,1.4vw,20px)/1.45 "DM Sans",sans-serif;
+ color:var(--paper);letter-spacing:-.02em
+}
+#contact summary,.contact-options>a:hover{color:var(--accent)}
+#contact summary::-webkit-details-marker{display:none}
+#contact summary:before{content:'+'}
+#contact details[open] summary:before{content:'−'}
+#contact-form-container{margin-top:12px}
+@media(max-width:820px){
+ #folio #contact{grid-template-columns:minmax(0,1fr);gap:18px;max-width:540px}
+}
+
 #folio #tab-project-detail-content button[onclick]{background:var(--accent);color:var(--ink);box-shadow:none}
 #folio .case-kicker{color:var(--accent)}
 #folio dialog{position:fixed;inset:0;margin:auto;border:1px solid var(--line);padding:0;border-radius:14px;width:min(96vw,950px);max-height:96dvh;background:var(--surface);color:inherit}
@@ -180,20 +265,20 @@
  #menu a[aria-current]{color:var(--accent)}
  .spread{grid-template-columns:46% 50%}
  .actions{gap:8px}
- .transport{bottom:-6%}
+ .assembly-caption{bottom:-4%}
 }
 @media(max-width:820px){
- #folio .frame.spread{display:flex;flex-direction:column;align-items:center;padding-block:42px 32px;max-width:560px;min-height:0}
+ #folio .frame.spread{display:flex;flex-direction:column;align-items:center;padding-block:42px 78px;max-width:560px;min-height:0}
  .lead .story{text-align:center}
  .lead .story p:not(.kicker){margin:14px auto 0;text-wrap:balance}
  #folio .lead h1{font-size:clamp(53px,16vw,86px);margin:12px 0 0}
  .kicker,.actions{justify-content:center}
  .kicker{font-size:11px}
  .kicker:before{display:none}
- .hero-visual{width:100%;max-width:410px;margin-top:36px}
+ .hero-visual{width:100%;max-width:410px;margin-top:28px}
  .lead:before{mask-image:radial-gradient(ellipse 77% 40% at 50% 70%,black,transparent)}
- #folio .render{inset:-9% -8% 6%}
- .transport{bottom:0}
+ #folio .render{inset:-11% -8% 8%}
+ .assembly-caption{bottom:0}
  #folio .previews{grid-template-columns:1fr;max-width:540px;gap:52px}
  #folio .previews h2{margin-top:24px}
  .views{height:min(67vw,330px)}

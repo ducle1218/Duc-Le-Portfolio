@@ -10,7 +10,7 @@
   <link rel="alternate" type="application/json" href="data/portfolio.json" title="Public project facts">
   <link rel="alternate" type="text/markdown" href="data/portfolio.md" title="Readable project facts">
   <meta name="description" content="Portfolio of Duc Le, a mechanical engineering student specializing in CAD design and mechanical prototyping. Projects spanning VEX Robotics, launch vehicles, wind turbine systems, and embedded electronics.">
-  <link rel="stylesheet" href="src/styles/folio.css?v=scar-1">
+  <link rel="stylesheet" href="src/styles/folio.css?v=intro-4">
   <script src="src/scripts/site.bundle.js?v=folio-3" defer></script>
 </head>
 <body id="folio">
@@ -36,28 +36,46 @@
     <section class="feature lead" id="work" aria-labelledby="intro-title">
       <div class="frame spread">
         <div class="story">
-          <p class="kicker">Rutgers University</p>
           <h1 id="intro-title">Hi, I’m Duc<span>.</span></h1>
-          <p>I’m a mechanical engineering student who likes building things that move. I designed the chassis and intake for <a href="?project=box-6">Sprocket</a>, our VEX competition robot.</p>
+          <p class="intro-line">
+            I study <strong>mechanical engineering</strong><svg class="gears" viewBox="0 0 42 31" aria-hidden="true">
+              <defs><path id="cog" fill="currentColor" fill-rule="evenodd" d="M-2-12h4l.6 3.1 1.9.8 2.6-1.8 2.8 2.8-1.8 2.6.8 1.9L12-2v4l-3.1.6-.8 1.9 1.8 2.6-2.8 2.8-2.6-1.8-1.9.8L2 12h-4l-.6-3.1-1.9-.8-2.6 1.8-2.8-2.8 1.8-2.6-.8-1.9L-12 2v-4l3.1-.6.8-1.9-1.8-2.6 2.8-2.8 2.6 1.8 1.9-.8ZM0-4a4 4 0 1 0 0 8 4 4 0 1 0 0-8Z"/></defs>
+              <g transform="translate(13 18)"><use href="#cog"/></g>
+              <g transform="translate(32 10) scale(.75)"><use href="#cog"/></g>
+            </svg><br>
+            at Rutgers University.
+          </p>
+          <p>I spend a lot of time in CAD, but my favorite part is putting the first prototype together.</p>
           <div class="actions">
             <a href="projects.html">View projects <span aria-hidden="true">→</span></a>
             <button type="button" data-inspect><svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7ZM3 7l9 5 9-5m-9 5v10"/></svg>Inspect in 3D</button>
           </div>
+          <div class="profile-links" role="group" aria-label="Profile links">
+            <a href="https://www.linkedin.com/in/duc-le-35a330412/" target="_blank" rel="noopener">LinkedIn<span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/ducle1218" target="_blank" rel="noopener">GitHub<span aria-hidden="true">↗</span></a>
+            <a href="src/assets/resume/Duc_Le_Resume.pdf" target="_blank" rel="noopener">Résumé<span aria-hidden="true">↗</span></a>
+          </div>
         </div>
         <figure class="visual hero-visual">
           <button class="render" data-inspect aria-label="Inspect Sprocket in 3D">
-            <img id="assembled" src="src/assets/images/capstone/sprocket-graphite.webp?v=staged" alt="Sprocket with a satin black frame, red sprockets and a chain intake" fetchpriority="high" width="1560" height="1560">
+            <img id="assembled" draggable="false" src="src/assets/images/capstone/sprocket-graphite.webp?v=staged" alt="Sprocket with a satin black frame, red sprockets and a chain intake" fetchpriority="high" width="1560" height="1560">
             <video muted playsinline preload="none" id="sequence" aria-hidden="true"></video>
           </button>
-          <figcaption class="transport" hidden>
-            <button id="play" aria-label="Play assembly"><svg viewBox="0 0 24 24"><path d="M6 4 20 12 6 20Z"/></svg></button>
-            <input type="range" id="progress" aria-label="Assembly progress" min="0" max="100" value="100">
-            <label for="progress">Assembly</label>
+          <figcaption class="assembly-caption">
+            <a href="?project=box-6" aria-label="Read about Sprocket, my VEX robot">Sprocket <span aria-hidden="true">↗</span></a>
+            <div class="transport" hidden>
+              <button id="play" aria-label="Play assembly"><svg viewBox="0 0 24 24"><path d="M6 4 20 12 6 20Z"/></svg></button>
+              <input type="range" id="progress" aria-label="Assembly progress" min="0" max="100" value="100">
+              <label for="progress">Assembly</label>
+            </div>
           </figcaption>
         </figure>
       </div>
+      <a class="next-screen" href="#selected-work" draggable="false" title="Drag or click to see more projects">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg>More projects
+      </a>
     </section>
-    <div class="frame previews">
+    <div class="frame previews" id="selected-work" tabindex="-1" role="region" aria-label="More featured projects">
       <section class="feature" id="quadruped" aria-labelledby="quad-title">
         <div class="story">
           <h2 id="quad-title"><a href="?project=box-12">Folding quadruped <span aria-hidden="true">↗</span></a></h2>
@@ -123,8 +141,14 @@
   <!-- ======================== TAB: CONTACT ======================== -->
 
   <footer class="frame" id="contact">
-    <h2>Get in touch<span>.</span></h2>
-    <p>Mechanical engineering student at Rutgers. Seeking mechanical engineering internships and hands-on opportunities.</p>
+    <div class="contact-intro">
+      <h2>Let’s talk<span>.</span><svg class="flight" viewBox="0 0 66 35" aria-hidden="true">
+              <path class="trail" d="M2 20c4 17 27 15 23 4-3-9-15-1-5 5 7 4 15-1 22-9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="2.5 4"/>
+              <path class="plane" fill="currentColor" d="m36 13 28-11-8 27-8-9 11-14-14 12zm9 7 2 2-3 4z"/>
+            </svg></h2>
+      <p>I’m looking for a mechanical engineering internship for summer 2027. If you’re hiring or have a question about one of my projects, I’d love to hear from you.</p>
+    </div>
+    <div class="contact-options">
     <a href="mailto:ducle12182007@gmail.com">ducle12182007@gmail.com ↗</a>
     <a href="https://www.linkedin.com/in/duc-le-35a330412/">LinkedIn ↗</a>
     <details><summary>Send a message</summary>
@@ -150,7 +174,8 @@
             </button>
           </form></div>
     </details>
+    </div>
   </footer>
-  <script src="src/scripts/studio.js?v=staged" defer></script>
+  <script src="src/scripts/studio.js?v=intro-4" defer></script>
 </body>
 </html>

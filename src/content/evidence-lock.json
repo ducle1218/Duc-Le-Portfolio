@@ -3,7 +3,7 @@
   "reviewedOn": "2026-12-26",
   "reviewBasis": "Public source consistency check; not independent verification or owner approval.",
   "recordsSha256": "b9c8201a30de2bc6a71c089bd889cfcac18c73a86dba9ff67f91cf7788911952",
-  "profileSha256": "52b9d83124e0329fae30c6e66c703a5689a15d790c7b939596a7ba4f4fd748e8",
+  "profileSha256": "cfc93a5d90101153151fd921b64dfbaa37d38c2ad99b34457db939317d818ed1",
   "sources": {
     "src/content/projects/box-12.html": "b185ef97f9c691befa0ee74db8ea9253e0c76c09dab236220a3e07d2de6b2bef",
     "src/content/projects/box-7.html": "96e03c17016b721bacceac2613c4855ce14df1403e8da457926b5359dc8c479c",

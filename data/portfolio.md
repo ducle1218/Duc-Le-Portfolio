@@ -1,6 +1,6 @@
 # Duc Le — public experience record
 
-Snapshot: `e29cb47815c389e700bd69bec70aca74c1216a6f8a26782587c448c245a963ff`
+Snapshot: `a34ce8f01dd5d9299c479743cb1466b4bc74431685d403a087ca1d4ab2c871a5`
 
 Source audit: 2026-12-26. Public-source consistency only; not independent verification or permission to submit applications. Unknown values are not negative answers.
 
@@ -10,8 +10,8 @@ Mechanical engineering student at Rutgers University
 
 ## Profile facts
 
-- **education-current**: Mechanical engineering student at Rutgers University; no completed degree is asserted by this record. [Source](https://ducle1218.github.io/Duc-Le-Portfolio/index.html): “Mechanical engineering student at Rutgers.”
-- **career-interest**: Seeking mechanical engineering internships and hands-on opportunities. [Source](https://ducle1218.github.io/Duc-Le-Portfolio/index.html): “Seeking mechanical engineering internships and hands-on opportunities.”
+- **education-current**: Mechanical engineering student at Rutgers University; no completed degree is asserted by this record. [Source](https://ducle1218.github.io/Duc-Le-Portfolio/index.html): “I study mechanical engineering at Rutgers University.”
+- **career-interest**: Seeking mechanical engineering internships and hands-on opportunities. [Source](https://ducle1218.github.io/Duc-Le-Portfolio/index.html): “I’m looking for a mechanical engineering internship for summer 2027.”
 
 ## Quadruped Robot
 

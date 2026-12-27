@@ -1,7 +1,7 @@
 {
   "$schema": "https://ducle1218.github.io/Duc-Le-Portfolio/data/portfolio.schema.json",
   "schemaVersion": "1.0.0",
-  "snapshotId": "e29cb47815c389e700bd69bec70aca74c1216a6f8a26782587c448c245a963ff",
+  "snapshotId": "a34ce8f01dd5d9299c479743cb1466b4bc74431685d403a087ca1d4ab2c871a5",
   "siteUrl": "https://ducle1218.github.io/Duc-Le-Portfolio/",
   "sourceReviewedOn": "2026-12-26",
   "verification": {
@@ -19,7 +19,7 @@
         "text": "Mechanical engineering student at Rutgers University; no completed degree is asserted by this record.",
         "evidence": {
           "path": "index.html",
-          "quote": "Mechanical engineering student at Rutgers."
+          "quote": "I study mechanical engineering at Rutgers University."
         }
       },
       {
@@ -27,7 +27,7 @@
         "text": "Seeking mechanical engineering internships and hands-on opportunities.",
         "evidence": {
           "path": "index.html",
-          "quote": "Seeking mechanical engineering internships and hands-on opportunities."
+          "quote": "I’m looking for a mechanical engineering internship for summer 2027."
         }
       }
     ]

@@ -158,6 +158,53 @@ for(const figure of document.querySelectorAll('.comparison')){
  })
 }
 
+// Keep the normal scroll and link behavior. Only capture a deliberate drag.
+const lead=document.querySelector('.lead')
+const next=byId('selected-work')
+if(lead && next){
+ let drag=null
+ lead.addEventListener('pointerdown',event=>{
+  if(!event.isPrimary || event.button!==0 || drag)return
+  if(event.target.closest('input,button:not(.render),a:not(.next-screen),label,.story,.transport'))return
+  drag={id:event.pointerId,x:event.clientX,y:event.clientY,top:scrollY,
+   handle:!!event.target.closest('.next-screen'),distance:0}
+ })
+ lead.addEventListener('pointermove',event=>{
+  if(event.pointerId!==drag?.id)return
+  const up=drag.y-event.clientY, left=drag.x-event.clientX
+  if(!drag.axis){
+   if(Math.max(Math.abs(left),Math.abs(up))<9)return
+   drag.axis=Math.abs(left)>Math.abs(up)?'x':'y'
+   // Native vertical touch panning stays available outside the grab handle.
+   if(event.pointerType==='touch' && !drag.handle && drag.axis==='y'){drag=null;return}
+   lead.setPointerCapture(event.pointerId)
+   lead.classList.add('dragging')
+  }
+  const travel=drag.axis==='x'?left:up
+  drag.distance=drag.handle?Math.abs(travel):Math.max(0,travel)
+  const offset=Math.min(drag.distance,next.getBoundingClientRect().top+scrollY-drag.top)
+  window.scrollTo({top:drag.top+offset,behavior:'instant'})
+ })
+ function endDrag(event){
+  if(!drag || event.pointerId!==drag.id)return
+  const {axis,top,distance}=drag
+  drag=null
+  if(!axis)return
+  lead.classList.remove('dragging')
+  const behavior=motion.matches?'instant':'smooth'
+  if(event.type==='pointerup' && distance>=54){
+   next.scrollIntoView({block:'start',behavior})
+  }else{
+   window.scrollTo({top,behavior})
+  }
+ }
+ for(const type of ['pointerup','pointercancel'])window.addEventListener(type,endDrag)
+ lead.addEventListener('lostpointercapture',event=>{
+  if(event.target===lead)endDrag(event)
+ })
+ window.addEventListener('blur',()=>{if(drag)endDrag({pointerId:drag.id})})
+}
+
 const video=byId('sequence')
 if(!video||new URLSearchParams(location.search).has('project')||!video.canPlayType('video/webm; codecs="vp9"'))return
 const progress=byId('progress'),play=byId('play'),transport=play.parentElement

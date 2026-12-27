@@ -1,21 +1,22 @@
 {
   "schemaVersion": "1.0.0",
-  "reviewedOn": "2026-11-05",
+  "reviewedOn": "2026-12-26",
   "reviewBasis": "Public source consistency check; not independent verification or owner approval.",
-  "recordsSha256": "8ad45f3784eed42d94e5d8dfe4c3cf9c8f95293d75a65ed914f5f2b5de573ba7",
+  "recordsSha256": "b9c8201a30de2bc6a71c089bd889cfcac18c73a86dba9ff67f91cf7788911952",
   "profileSha256": "52b9d83124e0329fae30c6e66c703a5689a15d790c7b939596a7ba4f4fd748e8",
   "sources": {
-    "src/content/projects/box-12.html": "3c8bfb34ffd81abceb4e9364cb98edb39d599930465a13a9ad0fba04879a647a",
-    "src/content/projects/box-7.html": "528fa9e2b0a2eada5c88ecb8404f21befdd4123b4b3781655e575399bc2df9ca",
-    "src/content/projects/box-11.html": "40c6946dd03de36f2db1e54d882a77d233b3cd300191a6366f6fbf520be1236c",
-    "src/content/projects/box-3.html": "4c799222a804381cd60ef13b93417d8251bc311df98672d58e68d5affe5f824a",
-    "src/content/projects/box-6.html": "52709aad4d784b19ab4c5a6e5ef992f587f4c70bc34410a2ff9df9b5de159384",
-    "src/content/projects/box-4.html": "167c50e8766806edff839b759d863d205a5955fd64d72b1d4832716f96e2f298",
-    "src/content/projects/box-1.html": "21cbc08f4f966bd1f8337e347dfa1e975c5f078d43d934eddc75f3ff071e8463",
-    "src/content/projects/box-5.html": "5f00cec926458c328939e3cb9a312302db6f41b1dde7b23b82783dd41b150f82",
-    "src/content/projects/box-8.html": "9af239282490a8d77230115deeb35a797a15b361f18d8b46cb30a48f1df5e53d",
-    "src/content/projects/box-9.html": "eaf2615f2074c5441026919f0cadc01a93367559d579abd3d7558cdd06bacc72",
-    "src/content/projects/box-10.html": "be3e9b22dd52a252f7905b74d8dbb6869889cdf25026d66e7701f0e8f862a14f",
-    "src/content/projects/box-2.html": "40b5e5899551923a83e1327b4f1b6516b8aad17e3788c411473b15b1330b7d7b"
+    "src/content/projects/box-12.html": "b185ef97f9c691befa0ee74db8ea9253e0c76c09dab236220a3e07d2de6b2bef",
+    "src/content/projects/box-7.html": "96e03c17016b721bacceac2613c4855ce14df1403e8da457926b5359dc8c479c",
+    "src/content/projects/box-11.html": "057e3204ec8a2a35aec8afef58ce6b054f7084d2b71cc7b540d6c16689189285",
+    "src/content/projects/box-3.html": "a347e4c172c0a0437df368d13191e1e3b6ddebae73cdc2ca6f127e7875adb5c5",
+    "src/content/projects/box-13.html": "e671dbb3de0a331926df5d566e78e0349f21b5bd914ebbc9503c14cc374f2d84",
+    "src/content/projects/box-6.html": "36c7af31a70080f13c2dfb19f3900589becd4ab7c3ee60deecb00178accbf380",
+    "src/content/projects/box-4.html": "b66af9168ef897979e1444f657d773f7e5a442164dde92e1f006943e10f26a74",
+    "src/content/projects/box-1.html": "a6bebce905a27de7a4f6befff9c9d4fca4d4bb6fcd0d1320bfc4fe39446319ec",
+    "src/content/projects/box-5.html": "158ea178dfa859a1006b37a19816fa5fe95e5aeba124b15967622ff925284378",
+    "src/content/projects/box-8.html": "c448bf81b4045d2cf8219047c693cb09e2f91939a087754cb8fab8ad1f77d23b",
+    "src/content/projects/box-9.html": "896f424e8d8c5d84460abc064c0739104143e69bbf7daa0ca07ad85ce6362ab7",
+    "src/content/projects/box-10.html": "0c6ffb62f165baacbdf3666b101b96018ca690df5dfa5f3bf65045ff0301a97b",
+    "src/content/projects/box-2.html": "d87d96dc9f0445332825b2b0a0b26ee1640a73b5d4002b86c8f45671b16e66a1"
   }
 }

@@ -51,4 +51,4 @@ assert(doc.getElementById('project-detail-body').innerHTML.includes('Retry proje
 fail=false;const retry=context.showProjectDetail('box-6');resolveFetch();await retry;
 assert.equal(doc.getElementById('project-detail-body').innerHTML,'<article>Loaded</article>');
 new vm.Script(await read('src/scripts/site.bundle.js'));
-console.log('PASS: 12 project documents/assets, matching home/archive/detail chips, startup budgets, cache, stale-navigation and retry behavior, bundle syntax.');
+console.log('PASS: all project documents/assets, matching home/archive/detail chips, startup budgets, cache, stale-navigation and retry behavior, bundle syntax.');

@@ -10,19 +10,19 @@
           Sensor Challenge
         </h2>
         <p class="text-sm text-slate-500 dark:text-slate-400 max-w-2xl font-medium">
-          An autonomous, sensor-driven robot programmed to solve two independent challenges — warehouse line-following and sonar-guided parallel parking — with partner Sarah Lovullo.
+          Sarah Lovullo and I built a robot to follow a line between cones and parallel park between two boxes. I worked on the build and kept the notebook, including the first sensor adjustment that made things worse.
         </p>
       </div>
       <div class="flex flex-row md:flex-col items-start gap-2 self-start md:self-center">
         <span class="font-mono text-[10px] font-black px-3 py-1.5 rounded-xl bg-rose-50 dark:bg-rose-950/30 text-rose-600 dark:text-rose-400 border border-rose-100 dark:border-rose-900/30 uppercase tracking-wider flex items-center gap-1.5">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
-          Both Challenges Passed
+          Two autonomous tasks
         </span>
         <span class="font-mono text-[10px] font-bold px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200/50 dark:border-slate-700/50 uppercase tracking-wider block text-center">
-          4/5 Warehouse Runs
+          4 of 5 warehouse runs
         </span>
         <span class="font-mono text-[10px] font-bold px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200/50 dark:border-slate-700/50 uppercase tracking-wider block text-center">
-          Parked Clean on Test 7
+          First clean park · Run 7
         </span>
       </div>
     </div>
@@ -31,24 +31,24 @@
     <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pt-2">
       <div class="md:col-span-4 space-y-3 border-l-2 border-rose-500 pl-4">
         <h4 class="font-mono text-xs font-black text-slate-900 dark:text-white uppercase tracking-wider">
-          PROBLEM STATEMENT
+          TWO DIFFERENT PROBLEMS
         </h4>
         <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-          <strong>Warehouse:</strong> the robot couldn't navigate a tight obstacle path without hitting the obstacles. <strong>Parallel Parking:</strong> the robot couldn't park between two boxes without hitting them.
+          On the warehouse course we needed the robot to recover when it lost the line. For parking, it had to recognize the edge of a box and finish the turn without hitting either box.
         </p>
       </div>
       <div class="md:col-span-4 space-y-3 border-l-2 border-slate-300 dark:border-slate-700 pl-4">
         <h4 class="font-mono text-xs font-black text-slate-900 dark:text-white uppercase tracking-wider">
-          GUIDING QUESTIONS
+          WHAT COUNTED AS A PASS
         </h4>
         <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-1.5">
           <li class="flex items-center gap-1.5">
             <svg class="w-3.5 h-3.5 text-rose-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
-            <span>Can the robot finish the warehouse course <strong>50% of the time</strong>?</span>
+            <span>Finish at least <strong>half the warehouse runs</strong> without hitting a cone</span>
           </li>
           <li class="flex items-center gap-1.5">
             <svg class="w-3.5 h-3.5 text-rose-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" /></svg>
-            <span>Can it parallel park <strong>without hitting the boxes</strong> even once?</span>
+            <span>Park parallel to the boxes <strong>without touching either one</strong></span>
           </li>
         </ul>
       </div>
@@ -88,10 +88,10 @@
       Engineering Notebook, May 30 – June 6, 2023
     </span>
     <h3 class="font-sans text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-      Flowcharts, Code Iterations & Test Data
+      What Changed Between Runs
     </h3>
     <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-2xl mx-auto font-medium">
-      Both challenges were solved the same way: define the logic as a flowchart, code it, run it, read what went wrong, and change exactly one variable at a time until it worked.
+      The robot could lose the line by two inches and still finish the course. It could also make it into the parking space and still fail. I kept track of what happened during each run so I could tell why.
     </p>
   </div>
 
@@ -111,7 +111,7 @@
             </h4>
           </div>
           <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-            The Warehouse Challenge board is a winding black line squeezed between orange cone obstacles with very little clearance — the robot has to follow the line accurately or it clips a cone. The Parallel Parking board is a marked start box facing two blue box "cars" the robot has to slide between without contact. Both problems and their pass/fail questions were written out before any code was touched.
+            We started the robot on the black line and let it complete the warehouse course on its own. For parking, we started in a marked box, watched where the robot stopped and counted contacts with the two blue boxes.
           </p>
         </div>
         <div class="lg:col-span-5">
@@ -141,11 +141,11 @@
           <div class="space-y-1">
             <span class="font-mono text-xs font-black text-rose-500 uppercase tracking-widest">May 30 – June 1 — Flowcharts</span>
             <h4 class="text-lg font-extrabold text-slate-900 dark:text-white tracking-tight">
-              Mapping the Logic Before Writing Code
+              What to do when the sensor loses sight of something
             </h4>
           </div>
           <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-            The <strong>Warehouse</strong> flowchart is a simple decision loop: the light sensor checks for the black line — if detected, both drive motors run; if not, the robot reverses for 0.5 seconds and executes a 360° point turn to reacquire the line. The <strong>Parallel Parking</strong> flowchart is a state sequence: detect the wall and drive forward, stop once the wall is no longer detected, complete a 90° swing turn, move forward, then complete a second swing turn to settle parallel to the box.
+            On the warehouse course, losing the line meant reversing for half a second and turning in place to find it again. During parking, losing sight of the wall meant we’d reached the opening and could start the first turn.
           </p>
         </div>
         <div class="lg:col-span-5">
@@ -175,14 +175,14 @@
           <div class="space-y-1">
             <span class="font-mono text-xs font-black text-rose-500 uppercase tracking-widest">June 1 — Process for the Code (Warehouse)</span>
             <h4 class="text-lg font-extrabold text-slate-900 dark:text-white tracking-tight">
-              Five Versions to Tune the Line Sensor
+              I blamed the sensor first
             </h4>
           </div>
           <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-            First guess was to drop the light-sensor threshold from 45 to 25, on the theory that a lower value would be more sensitive to the darker line — that turned out to be backwards, and the robot ran too fast and shot off the line. Reverting the sensor value to 45 and instead cutting drive motor power (60% → 40% → 20% across V2–V5) was what actually fixed it: the sensor logic was already correct, the robot just needed to be slow enough to react to it.
+            I thought lowering the light threshold from 45 to 25 would help the robot see the black line. It missed the line and failed the first run. We put the threshold back at 45 and reduced motor power in stages from 60% to 40% to 20%.
           </p>
           <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/40 border border-slate-200/50 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400">
-            <strong>Key correction:</strong> "Reason V2" in the notebook explicitly flags Reason V1 as false — a documented example of catching your own wrong hypothesis mid-project.
+            <strong>Run 2 changed my mind.</strong> The robot still drifted two inches off course, but this time it turned back onto the line and finished in 47 seconds.
           </div>
         </div>
         <div class="lg:col-span-5">
@@ -212,11 +212,11 @@
           <div class="space-y-1">
             <span class="font-mono text-xs font-black text-rose-500 uppercase tracking-widest">June 1 — Process for the Code (Parallel) & Manufacturing</span>
             <h4 class="text-lg font-extrabold text-slate-900 dark:text-white tracking-tight">
-              Distance Tuning, Motor Asymmetry & Sensor Placement
+              Where we mounted the sensors
             </h4>
           </div>
           <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-            The parking code went through five versions: setting the sonar trigger distance to 23 cm (the measured distance from the wall at box-center), reversing motor polarity and extending the wait time when the robot undershot its backward move, adding a forward creep plus final turn sequence to square up in the box, then two rounds of shortening/rebalancing that final turn (500ms→1000ms wait, 100%→60% power on motor C) after it kept over-rotating. On the hardware side, a light sensor was added to the back of the chassis and then re-mounted closer to the ground after it failed to reliably detect the line; two sonar distance sensors were added front-left and front-right — one for parking, the second purely to balance the robot's weight.
+            We lowered the rear light sensor because it struggled to pick up the line from its first mounting height. For parking we added a distance sensor on the right and a second one on the left to balance the weight. We set the sonar trigger to 23 cm, the distance from the wall when the robot was centered in the box.
           </p>
         </div>
         <div class="lg:col-span-5">
@@ -246,14 +246,14 @@
           <div class="space-y-1">
             <span class="font-mono text-xs font-black text-amber-500 uppercase tracking-widest">May 31 – June 1 — Testing Data & Description</span>
             <h4 class="text-lg font-extrabold text-slate-900 dark:text-white tracking-tight">
-              Mistake: Six Failed Parking Attempts Before Test 7
+              Getting into the space was only half the problem
             </h4>
           </div>
           <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-            The Warehouse test log shows 4 of 5 runs succeeding in 44–50 seconds, with one early failure (V1's backwards sensor logic) and one run that finished despite a wheel falling off near the end. The Parallel Parking log is rougher: tests 1–6 each failed a different way — starting backward instead of forward, running straight into the first box and getting stuck, popping a wheel off mid-turn, or landing in the zone without being parallel and clipping the box anyway. Only on <strong>test 7</strong>, after rebalancing motor C's final-turn power down to 60%, did the robot park cleanly.
+            At first the robot drove backward. After we changed the motor direction, it drove into the first box and got stuck. We added a short forward move to pull it into the space. That got the robot inside, but the last turn still swung it too far.
           </p>
           <div class="p-4 rounded-2xl bg-amber-50/50 dark:bg-amber-950/20 border border-amber-100 dark:border-amber-900/30 text-xs text-amber-800 dark:text-amber-300">
-            <strong>Lesson learned:</strong> six back-to-back failures didn't mean the approach was wrong — each failed test isolated a different single variable (direction, wait time, turn power) to fix next, which is what eventually converged on a working sequence.
+            We cut motor C’s power from 100% to 60% for the last turn. <strong>On run 7</strong> the robot finished parallel without touching either box.
           </div>
         </div>
         <div class="lg:col-span-5">
@@ -283,11 +283,11 @@
           <div class="space-y-1">
             <span class="font-mono text-xs font-black text-rose-500 uppercase tracking-widest">June 6 — Analyze & Conclusion</span>
             <h4 class="text-lg font-extrabold text-slate-900 dark:text-white tracking-tight">
-              Tying Results Back to the Original Questions
+              Did it meet both targets?
             </h4>
           </div>
           <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-            For the Warehouse Challenge, the robot avoided the obstacles and finished the course in 4 of 5 runs — comfortably clearing the "50% of the time" bar from the original question. For Parallel Parking, the single clean run on test 7 was enough to satisfy the stricter "without hitting the boxes once" requirement. Both write-ups explicitly reference the test data tables and trace the fix (motor power for the line follower, final-turn power for parking) back to the specific problem it solved.
+            For the Warehouse Challenge, the robot avoided the obstacles and finished the course in 4 of 5 runs. Even the last run counted, though a front wheel fell off toward the end. In parking, only the seventh attempt met both conditions.
           </p>
         </div>
         <div class="lg:col-span-5">
@@ -313,25 +313,25 @@
   <div class="p-8 rounded-3xl border border-slate-200/50 dark:border-slate-800/80 bg-white dark:bg-slate-900 shadow-xs space-y-6">
     <h3 class="font-bold text-lg text-slate-900 dark:text-white flex items-center gap-2">
       <svg class="w-5 h-5 text-rose-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" /></svg>
-      Mistakes & What They Taught Me
+      What I’d Test Again
     </h3>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
       <div class="p-5 rounded-2xl bg-amber-50/50 dark:bg-amber-950/20 border border-amber-100 dark:border-amber-900/30 space-y-2">
-        <span class="font-mono text-[10px] font-black text-amber-600 dark:text-amber-400 uppercase tracking-widest">Wrong First Hypothesis</span>
+        <span class="font-mono text-[10px] font-black text-amber-600 dark:text-amber-400 uppercase tracking-widest">Line recovery</span>
         <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-          Assumed a lower light-sensor threshold would fix line detection; it didn't — the robot was just moving too fast to react. Logged the wrong guess and the correction openly instead of erasing it, which made the real fix (motor power) easier to justify.
+          I’d log how often the robot left the line and how long it took to find it again. Our finish times hide the difference between a smooth run and a good recovery.
         </p>
       </div>
       <div class="p-5 rounded-2xl bg-amber-50/50 dark:bg-amber-950/20 border border-amber-100 dark:border-amber-900/30 space-y-2">
         <span class="font-mono text-[10px] font-black text-amber-600 dark:text-amber-400 uppercase tracking-widest">Sensor Placement</span>
         <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-          The first light sensor mount didn't reliably see the black line at all. Moving it physically closer to the ground — a hardware fix, not a code fix — solved what looked at first like a software bug.
+          I’d check the sensor reading over both the line and the floor at different mounting heights before changing the threshold again.
         </p>
       </div>
       <div class="p-5 rounded-2xl bg-amber-50/50 dark:bg-amber-950/20 border border-amber-100 dark:border-amber-900/30 space-y-2">
-        <span class="font-mono text-[10px] font-black text-amber-600 dark:text-amber-400 uppercase tracking-widest">One Variable at a Time</span>
+        <span class="font-mono text-[10px] font-black text-amber-600 dark:text-amber-400 uppercase tracking-widest">Repeatability</span>
         <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-          Six straight parking failures each isolated a single cause — direction, wait time, or turn power — rather than changing everything at once. That discipline is what made test 7 the first clean run instead of a lucky one.
+          I’d run the final parking settings several more times from the same starting mark. One clean finish showed the maneuver was possible. I still want to know how often it would work.
         </p>
       </div>
     </div>
@@ -341,10 +341,10 @@
   <div class="space-y-4">
     <h3 class="font-bold text-lg text-slate-900 dark:text-white flex items-center gap-2">
       <svg class="w-5 h-5 text-rose-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2" /><rect x="9" y="9" width="6" height="6" /><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3" /></svg>
-      Final Results Reference
+      The Run Log
     </h3>
     <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
-      <strong>Warehouse Challenge:</strong> 4 of 5 runs completed successfully at 44–50 seconds each, meeting the "50% of the time" target with room to spare. <strong>Parallel Parking Challenge:</strong> 7 attempts logged, with the robot contacting a box on 2 of the first 6; test 7 completed the course with zero contact, meeting the "not once" requirement on the strength of that single clean run.
+      <strong>Warehouse</strong> · Run 1 failed. Runs 2–5 took 47, 44, 45 and 50 seconds. <strong>Parking</strong> · Runs 2 and 5 made contact. Runs 1, 3, 4 and 6 missed the parking target without touching a box. Run 7 passed.
     </p>
   </div>
 

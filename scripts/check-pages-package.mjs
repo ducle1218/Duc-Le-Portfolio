@@ -5,6 +5,10 @@ import {fileURLToPath} from 'node:url';
 
 export const SITE_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 export const EXCLUDED_PATHS = Object.freeze([
+  'src/scripts/local-projects.generated.js',
+  'src/styles/input.css',
+  'resume/generator/index.html',
+  'generator/index.html',
   'src/assets/resume/resume.html',
   'src/assets/resume/resume.json',
   'src/assets/resume/sync.json',
@@ -24,8 +28,15 @@ export const LEGACY_SCRIPT_NAMES = Object.freeze([
 export const RESUME_PATH = 'src/assets/resume/Duc_Le_Resume.pdf';
 export const REQUIRED_FILES = Object.freeze([
   'index.html',
-  'resume/generator/index.html',
-  'generator/index.html',
+  'lab.html', 'projects.html',
+  'src/styles/folio.css',
+  'src/styles/lab.css',
+  'src/scripts/studio.js',
+  'src/assets/video/sprocket-assembly.webm',
+  'src/scripts/lab.js',
+  'src/scripts/project-catalog.generated.js',
+  'src/scripts/assembly.bundle.js',
+  'src/assets/images/capstone/sprocket-graphite.webp',
   'applications/index.html',
   'resume/generator/applications.mjs',
   'resume/generator/extension-client.mjs',
@@ -62,7 +73,8 @@ export const REQUIRED_FILES = Object.freeze([
   'src/vendor/pdfjs/pdf.min.mjs',
   'src/vendor/pdfjs/pdf.worker.min.mjs',
   'src/vendor/pdfjs/LICENSE',
-  ...Array.from({length: 12}, (_, index) => `src/content/projects/box-${index + 1}.html`),
+  ...JSON.parse(await readFile(join(SITE_ROOT, 'src/content/project-facts.json'), 'utf8')).projects.map(({id}) => 'src/content/projects/' + id + '.html'),
+  'src/assets/video/scar-rollers.mp4', 'src/assets/video/scar-match.mp4',
 ]);
 export const REQUIRED_DIRECTORIES = Object.freeze([
   'src/vendor/pdfjs/cmaps',
@@ -112,11 +124,14 @@ export async function checkPagesPackage() {
   assert(info.isDirectory() && !info.isSymbolicLink(), '_site must be a real directory inside the site root');
   assert.equal(await realpath(destination), destination, '_site must not resolve outside its fixed location');
   const top = (await readdir(destination)).sort();
-  assert.deepEqual(top, ['applications', 'data', 'generator', 'index.html', 'resume', 'src'], 'Only index.html and the approved applications/, data/, generator/, resume/, and src/ directories may be published');
+  assert.deepEqual(top, ['applications', 'data', 'index.html', 'lab.html', 'projects.html', 'resume', 'src'], 'Unexpected top-level Pages content');
 
   await checkRequiredInputs(destination);
   const files = await packageFiles(destination);
   const names = new Set(files);
+  assert(!files.some(name => name.startsWith('generator/')), 'Retired generator route must stay offline');
+  const studio = await readFile(join(destination, 'applications/index.html'), 'utf8');
+  assert(studio.includes('applications.mjs') && !studio.includes('id="generate"'), 'Application Helper route or retired generator regressed');
   for (const name of EXCLUDED_PATHS) assert(!names.has(name), `Excluded historical/internal file was published: ${name}`);
   // Extra public data/schema documents are allowed; validate every JSON file
   // rather than requiring a fixed data-directory listing.
@@ -138,7 +153,7 @@ export async function checkPagesPackage() {
   ]);
   assert(original.subarray(0, 5).equals(Buffer.from('%PDF-')), 'Canonical resume is not a PDF');
   assert(original.equals(staged), 'The published resume must match the canonical PDF byte for byte');
-  console.log(`PASS: clean Pages artifact (${files.length} files); public data, 12 project pages, canonical resume, and PDF.js assets present.`);
+  console.log(`PASS: clean Pages artifact (${files.length} files); public data, all project pages, canonical resume, and PDF.js assets present.`);
   return {files: files.length};
 }
 

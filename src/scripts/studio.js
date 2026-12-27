@@ -1,105 +1,211 @@
-/* Small, optional motion enhancements; all portfolio content works without them. */
 (() => {
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const root = document.documentElement;
-  const theme = document.getElementById('theme-toggle');
-  theme.innerHTML = '<span class="theme-sky" aria-hidden="true"><span class="theme-sun">☀</span><span class="theme-moon">☾</span></span><span class="theme-label"></span>';
-  function applyTheme() {
-    const dark = root.classList.contains('dark');
-    theme.querySelector('.theme-label').textContent = dark ? 'Dark mode' : 'Light mode';
-    theme.setAttribute('aria-pressed',String(dark));
-    theme.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');
+const byId=id=>document.getElementById(id)
+const stage=byId('stage'),wipe=byId('wipe'),viewer=document.querySelector('.viewer')
+let failed=false,ready=false,loading=false,anim,pending=0,position=0
+const motion=matchMedia('(prefers-reduced-motion:reduce)')
+let opening=false,interacted=false
+function interrupt(){
+ interacted=true
+ if(opening){opening=false;cancelAnimationFrame(anim)}
+}
+viewer.addEventListener('pointerdown',interrupt)
+viewer.addEventListener('keydown',interrupt)
+function show(value){
+ wipe.value=value;position=Number(wipe.value)
+ const n=Number(wipe.value)
+ viewer.style.setProperty('--mix',n+'%')
+ viewer.classList.toggle('comparing',n>0&&n<100)
+ byId('mode').textContent=n===100?'3D CAD':n?'Compare':'Photo'
+ byId('reveal').hidden=n!==0
+ document.querySelector('.tools').hidden=n!==100
+ const hint=n===100?'Drag to rotate':n?'Slide to compare':'';if(byId('hint').textContent!==hint)byId('hint').textContent=hint
+ stage.inert=n!==100
+}
+function load(){
+ if(loading||ready)return
+ loading=true
+ byId('hint').textContent='Loading assembly…'
+ const script=document.createElement('script')
+ script.src='src/scripts/assembly.bundle.js?v=staged'
+ script.onerror=()=>stage.dispatchEvent(new Event('cad-error'))
+ document.body.append(script)
+}
+function reveal(target,smooth=true){
+ cancelAnimationFrame(anim)
+ pending=target
+ if(!ready){
+  if(target)load()
+  else show(0)
+  return
+ }
+ const start=performance.now(),from=position
+ if(!stage.inert&&target!==100)stage.dispatchEvent(new Event('reset-view'))
+ if(!smooth||matchMedia('(prefers-reduced-motion: reduce)').matches)return show(target)
+ function tick(now){
+  const t=Math.min(1,(now-start)/1250)
+  show(from+(target-from)*(.5-.5*Math.cos(Math.PI*t)))
+  if(t<1)anim=requestAnimationFrame(tick)
+  else if(opening){
+   opening=false
+   if(!motion.matches&&!interacted)stage.dispatchEvent(new Event('intro-turn'))
   }
-  theme.addEventListener('click',()=>{
-    root.classList.toggle('dark');
-    try { localStorage.setItem('portfolio-theme-v2',root.classList.contains('dark')?'dark':'light'); } catch(e) {}
-    applyTheme();
-  });
-  applyTheme();
-  const sound = document.getElementById('film-sound');
-  sound.addEventListener('click',()=>{
-    film.muted=!film.muted;
-    sound.textContent=film.muted?'Unmute sound':'Mute sound';
-    sound.setAttribute('aria-pressed',String(!film.muted));
-  });
-  const motion = document.getElementById('motion-toggle');
-  const film = document.getElementById('hero-bg-video');
-  const filmButton = document.getElementById('film-toggle');
-  let paused = reduced.matches;
-  let filmVisible = false;
-  let filmManuallyPaused = false;
-  function ensureFilmSource() {
-    const source = film.querySelector('source[data-src]');
-    if (!source || source.hasAttribute('src')) return;
-    source.src = source.dataset.src;
-    film.load();
-  }
-  function syncFilm() {
-    if (paused || filmManuallyPaused || !filmVisible || document.hidden) film.pause();
-    else { ensureFilmSource(); film.play().catch(updateFilmButton); }
-  }
-  function updateFilmButton() {
-    filmButton.innerHTML = film.paused ? 'Play film <span>▶</span>' : 'Pause film <span>Ⅱ</span>';
-    filmButton.setAttribute('aria-label',film.paused?'Play robot build video':'Pause robot build video');
-  }
-  function applyMotion() {
-    root.classList.toggle('motion-paused',paused);
-    motion.setAttribute('aria-pressed',String(paused));
-    motion.innerHTML = paused ? 'Enable animation <span>▶</span>' : 'Pause animation <span>Ⅱ</span>';
-    document.dispatchEvent(new CustomEvent("portfolio-motion",{detail:{paused}}));
-    syncFilm();
-  }
-  motion.addEventListener('click',()=>{paused=!paused;applyMotion();});
-  reduced.addEventListener('change',()=>{paused=reduced.matches;applyMotion();});
-  filmButton.addEventListener('click',()=>{
-    if (film.paused) {filmManuallyPaused=false;ensureFilmSource();film.play().catch(updateFilmButton);}
-    else {filmManuallyPaused=true;film.pause();}
-  });
-  film.addEventListener('play',updateFilmButton);
-  film.addEventListener('pause',updateFilmButton);
-  applyMotion();
-  const observer = new IntersectionObserver(entries=>entries.forEach(entry=>{
-    if (entry.isIntersecting) {entry.target.classList.add('is-revealed');observer.unobserve(entry.target);}
-  }),{threshold:.08});
-  document.querySelectorAll('.section-heading,.workbench-copy,.workbench-film,.studio-contact-cta').forEach(el=>{
-    if (!reduced.matches) el.classList.add('reveal-ready');
-    observer.observe(el);
-  });
-  new IntersectionObserver(entries=>entries.forEach(entry=>{
-    filmVisible=entry.isIntersecting;
-    syncFilm();
-  }),{threshold:.15}).observe(film);
-  const cadDemo=document.getElementById('demo-cad-video');
-  if(cadDemo){
-    let cadVisible=false;
-    const syncCad=()=>{
-      if(paused||!cadVisible||document.hidden) cadDemo.pause();
-      else{const s=cadDemo.querySelector('source[data-src]');if(s&&!s.hasAttribute('src')){s.src=s.dataset.src;cadDemo.load();}cadDemo.play().catch(()=>{});}
-    };
-    new IntersectionObserver(entries=>entries.forEach(entry=>{cadVisible=entry.isIntersecting;syncCad();}),{threshold:.15}).observe(cadDemo);
-    document.addEventListener('visibilitychange',syncCad);
-    document.addEventListener('portfolio-motion',syncCad);
-  }
-  document.addEventListener('visibilitychange',syncFilm);
-  const nav=document.querySelector('.site-nav-shell');
-  if(nav){
-    const syncScroll=()=>nav.classList.toggle('is-scrolled',window.scrollY>24);
-    window.addEventListener('scroll',syncScroll,{passive:true});
-    syncScroll();
-  }
-  const copyButtons=[...document.querySelectorAll('[data-copy-email]')];
-  let copyTimer=0;
-  copyButtons.forEach(btn=>btn.addEventListener('click',async()=>{
-    const email=btn.dataset.copyEmail||'';
-    if(!email)return;
-    try{
-      if(navigator.clipboard?.writeText) await navigator.clipboard.writeText(email);
-      else{const ta=document.createElement('textarea');ta.value=email;ta.style.position='fixed';ta.style.opacity='0';document.body.append(ta);ta.select();document.execCommand('copy');ta.remove();}
-      copyButtons.forEach(b=>{b.textContent='Copied ✓';b.classList.add('is-copied');});
-      clearTimeout(copyTimer);
-      copyTimer=setTimeout(()=>copyButtons.forEach(b=>{b.textContent='Copy email';b.classList.remove('is-copied');}),2200);
-    }catch{
-      window.location.href='mailto:'+email;
-    }
-  }));
-})();
+ }
+ anim=requestAnimationFrame(tick)
+}
+stage.addEventListener('cad-ready',()=>{
+ ready=true;show(0);if(!inspector.open)return
+ if(!interacted&&!motion.matches&&viewer.getBoundingClientRect().bottom>0){
+  opening=true;reveal(100)
+ }else if(pending) reveal(pending)
+})
+stage.addEventListener('cad-error',()=>{
+ failed=true
+ show(0)
+ byId('hint').textContent='3D unavailable · See case study'
+ wipe.disabled=byId('cad').disabled=byId('reveal').hidden=true
+})
+byId('reveal').onclick=byId('cad').onclick=()=>reveal(100)
+byId('photo').onclick=()=>reveal(0)
+wipe.oninput=()=>reveal(Number(wipe.value),false)
+show(0)
+
+
+const inspector=byId('inspector'), experiment=byId('experiment')
+for(const b of document.querySelectorAll('[data-inspect]')){
+ b.onclick=()=>{
+  byId('sequence')?.pause()
+  inspector.showModal()
+  if(failed)return
+  if(ready)reveal(100)
+  else {pending=100;load()}
+ }
+}
+inspector.onclose=()=>{
+ interrupt()
+ cancelAnimationFrame(anim)
+ if(ready)stage.dispatchEvent(new Event('reset-view'))
+ if(!failed)show(0)
+}
+for(const b of document.querySelectorAll('[data-demo]')){
+ b.onclick=()=>{
+  experiment.querySelector('iframe').src='lab.html?desk#'+b.dataset.demo
+  experiment.showModal()
+ }
+}
+if(experiment)experiment.onclose=()=>experiment.querySelector('iframe').src='about:blank'
+for(const dialog of [inspector,experiment].filter(Boolean)){
+ dialog.querySelector('.close').onclick=()=>dialog.close()
+ dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
+}
+motion.addEventListener('change',()=>{if(motion.matches){interrupt();if(ready)stage.dispatchEvent(new Event('reset-view'))}})
+
+const menu=byId('menu-toggle')
+document.addEventListener('click',e=>{
+ menu.setAttribute('aria-expanded',menu.contains(e.target)&&menu.getAttribute('aria-expanded')!=='true')
+})
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){
+  menu.setAttribute('aria-expanded','false')
+  menu.focus()
+ }
+})
+if(new URLSearchParams(location.search).has('project')){
+ byId('menu').querySelector('a').removeAttribute('aria-current')
+ byId('menu').querySelector('[href="projects.html"]').setAttribute('aria-current','page')
+}
+const theme=byId('theme')
+function updateTheme(){
+ const dark=document.documentElement.classList.contains('dark')
+ theme.querySelector('span').textContent=dark?'Dark mode':'Light mode'
+ theme.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode')
+}
+theme.onclick=()=>{
+ const dark=document.documentElement.classList.toggle('dark')
+ try{localStorage.setItem('folio-theme',dark?'dark':'light')}catch{}
+ updateTheme()
+}
+updateTheme()
+
+const copy=byId('copy-email')
+let feedback
+copy.onclick=async e=>{
+ e.stopPropagation()
+ const address=document.querySelector('#contact a[href^="mailto:"]').href.slice(7)
+ try{
+  await navigator.clipboard.writeText(address)
+  copy.textContent='Copied!'
+ }catch{
+  const temp=document.createElement('input')
+  temp.value=address
+  copy.after(temp)
+  temp.select()
+  if(document.execCommand('copy'))copy.textContent='Copied!'
+  else window.prompt('Copy email address',address)
+  temp.remove()
+  copy.focus()
+ }
+ clearTimeout(feedback)
+ feedback=setTimeout(()=>copy.textContent='Copy email',1900)
+}
+for(const figure of document.querySelectorAll('.comparison')){
+ const buttons=figure.querySelectorAll('button')
+ const photos=figure.querySelectorAll('img')
+ buttons.forEach((button,i)=>button.onclick=()=>{
+  buttons.forEach((item,j)=>{
+   item.setAttribute('aria-pressed',i===j)
+   photos[j].hidden=i!==j
+  })
+ })
+}
+
+const video=byId('sequence')
+if(!video||new URLSearchParams(location.search).has('project')||!video.canPlayType('video/webm; codecs="vp9"'))return
+const progress=byId('progress'),play=byId('play'),transport=play.parentElement
+const render=video.parentElement
+let started=false
+function updatePlayer(){
+ const finished=!started||video.ended||video.currentTime>=video.duration
+ const playing=!video.paused&&!finished
+ play.setAttribute('aria-label',playing?'Pause assembly':finished?'Replay assembly':'Play assembly')
+ play.querySelector('path').setAttribute('d',playing?'M5 4H10V20H5ZM14 4H19V20H14Z':'M6 4 20 12 6 20Z')
+ render.classList.toggle('animating',!finished&&video.readyState>=2)
+ progress.value=finished?100:Math.round(100*video.currentTime/video.duration)||0
+ const phase=finished?'Assembly':progress.value<40?'Metal frame':progress.value<81?'Components':'Fasteners'
+ transport.querySelector('label').textContent=phase
+ progress.setAttribute('aria-valuetext',phase+', '+progress.value+'%')
+ progress.style.setProperty('--pct',progress.value+'%')
+}
+function playFilm(){
+ started=true
+ if(video.ended||video.currentTime>=video.duration)video.currentTime=0
+ video.play().catch(error=>{
+  if(error.name==='NotAllowedError')started=false
+  if(video.paused)updatePlayer()
+ })
+}
+play.onclick=()=>video.paused?playFilm():video.pause()
+progress.oninput=()=>{
+ started=true
+ const time=progress.valueAsNumber*video.duration/100
+ video.pause()
+ video.currentTime=time
+ updatePlayer()
+}
+for(const event of ['playing','pause','timeupdate','ended','seeked'])video.addEventListener(event,updatePlayer)
+video.onloadedmetadata=()=>{
+ transport.hidden=false
+ if(!motion.matches&&!navigator.connection?.saveData&&!inspector.open&&render.getBoundingClientRect().bottom>0)playFilm()
+}
+video.onerror=()=>{
+ render.classList.remove('animating')
+ transport.hidden=true
+}
+motion.addEventListener('change',()=>{
+ if(motion.matches){
+  video.pause()
+  if(Number.isFinite(video.duration))video.currentTime=video.duration
+ }
+})
+video.preload=motion.matches||navigator.connection?.saveData?'metadata':'auto'
+video.src='src/assets/video/sprocket-assembly.webm?v=staged'
+})()

@@ -1,8 +1,8 @@
 # Duc Le — public experience record
 
-Snapshot: `136df41cdb7d7fcad0da6d243db3da87ff5863875fe092a7ba5089de94bf469e`
+Snapshot: `e29cb47815c389e700bd69bec70aca74c1216a6f8a26782587c448c245a963ff`
 
-Source audit: 2026-11-05. Public-source consistency only; not independent verification or permission to submit applications. Unknown values are not negative answers.
+Source audit: 2026-12-26. Public-source consistency only; not independent verification or permission to submit applications. Unknown values are not negative answers.
 
 Mechanical engineering student at Rutgers University
 
@@ -15,7 +15,7 @@ Mechanical engineering student at Rutgers University
 
 ## Quadruped Robot
 
-A collaborative quadruped prototype developed through CAD revisions, printed parts, and assembly fit checks.
+I wanted all four legs to fold under the robot so it could start in the same position each time.
 
 College · Oct 2026 — Present · prototype-in-progress
 
@@ -27,7 +27,7 @@ College · Oct 2026 — Present · prototype-in-progress
 
 Tools:
 - Onshape (individual): Body and head recreation, mechanism packaging, and clearance revisions. Evidence: box-12-role.
-- 3D Printing (unclear): Printed fit checks and a mirrored support reprint; printer operator is not identified. Evidence: box-12-printing.
+- 3D Printing (individual): Mirrored and reprinted the upper leg support to fit the left side. Evidence: box-12-printing.
 
 Individual work:
 - Onshape modeling, assembly clearances, and print-efficient revisions.
@@ -50,16 +50,16 @@ Needs review:
 - Confirm progress after the October 2–11 notebook entries.
 
 Evidence:
-- **box-12-role** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-12.html): “My work focuses on Onshape modeling, assembly clearances, and print-efficient revisions. I recreated the initial body and head from teammate Ethan’s SolidWorks dimensions, then developed the changes shown here.”
-- **box-12-body** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-12.html): “Increased body length from 160 to 225 mm while simplifying the frame for continued prototyping.”
-- **box-12-leg** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-12.html): “Reduced the link from 143 to 135 mm so the legs fit without further lengthening the body.”
-- **box-12-hardware** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-12.html): “The notebook later records all four legs attached and one leg actuated.”
-- **box-12-folding** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-12.html): “Latest CAD configuration shows all four legs packaged below the body. Physical folding validation is next.”
-- **box-12-printing** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-12.html): “A right-hand support did not fit the left side. Mirroring and reprinting corrected the mismatch.”
+- **box-12-role** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-12.html): “Ethan sent me the SolidWorks dimensions for the body and head. I recreated both in Onshape so we could work on the same assembly. I was responsible for getting the servos to line up, making the parts easier to print and figuring out how all four legs could fold underneath.”
+- **box-12-body** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-12.html): “I lengthened the body from 160 to 225 mm and removed some of the material we didn’t need for a fit check.”
+- **box-12-leg** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-12.html): “I shortened the upper leg from 143 to 135 mm so I could still print the body flat.”
+- **box-12-hardware** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-12.html): “By October 5, we had all four legs attached and I got one leg moving.”
+- **box-12-folding** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-12.html): “The four legs fit under the body in Onshape. I still need to check the full fold on the printed robot.”
+- **box-12-printing** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-12.html): “The holes on the right-hand support wouldn’t line up on the left. I mirrored the part in Onshape and printed it again.”
 
 ## Volumetric Display
 
-Mechanical CAD and preliminary structural studies for a swept-volume display.
+My first rotor spun in CAD, but I hadn’t figured out how to attach it to the shaft. I ended up designing 20 snap-in arms.
 
 College · Aug 2026 — Present · cad-and-preliminary-analysis
 
@@ -92,18 +92,18 @@ Needs review:
 - Confirm progress after the August 4–12 notebook entries.
 
 Evidence:
-- **box-7-rotor** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-7.html): “Twenty radial supports replace the broad rotating wall in the revised CAD model.”
-- **box-7-arm** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-7.html): “The arm plot reports about 23 psi peak stress under a modeled 0.28 lbf load. Three support arms approximate the center constraint.”
-- **box-7-shaft** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-7.html): “The notebook specifies approximately 4,500°/s for the shaft model.”
-- **box-7-status** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-7.html): “The notebook does not yet document a functioning display.”
-- **box-7-printing** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-7.html): “The center shaft was split into printable sections to fit the Prusa Mini’s approximately 7-inch build envelope.”
+- **box-7-rotor** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-7.html): “I replaced the wall with 20 radial arms in SolidWorks. I expect less drag with the gaps between them, but I haven’t measured it yet.”
+- **box-7-arm** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-7.html): “I had trouble mating the arm to the shaft in the simulation, so I approximated the support with three arms. Under an estimated 0.28 lbf load, the model showed about 23 psi of peak stress.”
+- **box-7-shaft** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-7.html): “I used 4,500°/s as the input for the shaft simulation. I haven’t run a physical rotor at that speed.”
+- **box-7-status** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-7.html): “I haven’t built a working display yet. I want to check how securely one arm snaps in before I print all 20. After that I’ll need to check the balance, test the rotor inside a guard and time the LEDs to its position.”
+- **box-7-printing** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-7.html): “I split the shaft into two pieces to fit the Prusa Mini. The matching ends help them turn together, but I still need to check what keeps them from pulling apart.”
 - **box-7-solidworks** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-7.html): “SolidWorks”
 - **box-7-onshape** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-7.html): “Onshape FEA”
-- **box-7-personal-contribution** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-7.html): “My contributions include the SolidWorks rotor and printable-shaft revisions and the preliminary Onshape analysis described here.”
+- **box-7-personal-contribution** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-7.html): “I redesigned the rotor and shaft in SolidWorks and used Onshape to check the stress near the connections.”
 
 ## FEA & GD&T
 
-A preliminary load-path study of a two-plate robot aligner, with validation and toleranced drawings still to develop.
+I wanted to know where the aligner on our VEX robot might crack. I modeled both plates and looked at the holes around the spacers.
 
 College · 2026 · preliminary-analysis
 
@@ -134,16 +134,16 @@ Needs review:
 - Verify material inputs, constraint warnings, stress units, and mesh sensitivity before using quantitative conclusions.
 
 Evidence:
-- **box-11-forces** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-11.html): “Each selected plate has a separate force definition: X = 0 lbf, Y = −200 lbf, Z = 0 lbf. These are model inputs, not a demonstrated load rating.”
-- **box-11-distribution** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-11.html): “The contour highlights local variation around the holes, cutout corners, and spacer interfaces.”
-- **box-11-next** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-11.html): “Document the load rationale and material inputs, resolve model warnings, check mesh sensitivity, and define the critical plate-and-spacer fits in a toleranced drawing.”
-- **box-11-status** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-11.html): “This is a preliminary model. The setup screenshots show warnings, and the supplied evidence does not establish resolved constraints, mesh convergence, or a factor of safety.”
-- **box-11-source** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-11.html): “Evidence: owner-supplied Onshape stress contour and Force 1 / Force 2 setup screenshots. GD&T drawing work remains in progress.”
-- **box-11-personal-contribution** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-11.html): “I defined the Onshape assembly loads and examined the stress contours in this independent study.”
+- **box-11-forces** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-11.html): “I gave each plate its own force in Onshape, with X = 0 lbf, Y = −200 lbf and Z = 0 lbf.”
+- **box-11-distribution** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-11.html): “The color changes are most noticeable around the holes, the inside corners of the cutouts and the spacers.”
+- **box-11-next** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-11.html): “I'd start the drawing with the faces that seat against the spacers, then locate the holes from the same references on both plates.”
+- **box-11-status** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-11.html): “Onshape still flags warnings in the assembly. I need to check the constraints and see how the results change with a finer mesh before I can calculate a factor of safety.”
+- **box-11-source** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-11.html): “The Onshape screenshots show both force settings and the stress contour. I'm still working on the GD&T drawing.”
+- **box-11-personal-contribution** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-11.html): “I took the aligner into Onshape for an independent study, set up the loads and looked at where the stress changed across the plates.”
 
 ## SolidWorks CAD to Manufacturing Readiness
 
-SolidWorks practice models, with selected parts intended for toleranced drawings and manufacturing reviews.
+I’ve paired 80 SolidWorks models with the drawings I worked from. Here’s how I decided which dimensions should change together.
 
 College · 2025 — Present · practice-in-progress
 
@@ -171,12 +171,47 @@ Needs review:
 - Confirm which models, drawings, and manufacturing reviews are complete; verify certification separately.
 
 Evidence:
-- **box-3-practice** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-3.html): “I'm working through the official SOLIDWORKS CSWA practice problem set to build real CAD fluency, then pushing select parts further with full GD&T-toleranced drawings and DFM/DFA reviews to practice designing with manufacturing in mind.”
-- **box-3-unfinished** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-3.html): “Each problem below links to its official practice drawing PDF — I'll add the CAD files as I finish them.”
+- **box-3-practice** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-3.html): “I'm working through the official SOLIDWORKS CSWA practice set. My goal is to build parts I can change later without redrawing them.”
+- **box-3-unfinished** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-3.html): “I've paired 80 of my models with their practice drawings so far. I'm still working through the set.”
+
+## SCAR Robotics · VEX U
+
+I spent most of my time building Rutgers’ red robot. I also designed the elevator spool, its shaft supports and a pivoting battery mount.
+
+College · Oct – Nov 2026 · built-and-tested
+
+[View project](https://ducle1218.github.io/Duc-Le-Portfolio/?project=box-13)
+
+- **box-13-assembly** (individual; built): Helped assemble the red competition robot with Rutgers SCAR Robotics. Evidence: box-13-source-assembly.
+- **box-13-spool** (individual; modeled): Designed a split elevator spool with a tie point for the string. Evidence: box-13-source-spool.
+- **box-13-shaft** (individual; modeled): Designed a spool shaft support with a bearing recess. Evidence: box-13-source-shaft.
+- **box-13-mount** (individual; modeled): Designed a pivoting battery mount for access between the elevator and controller. Evidence: box-13-source-mount.
+- **box-13-competition** (team; built): The Rutgers team brought both robots to the November C2C qualifier. Evidence: box-13-source-competition.
+
+Tools:
+- CAD (individual): Modeled the spool, support plates and pivoting battery mount. Evidence: box-13-source-spool, box-13-source-shaft, box-13-source-mount.
+
+Individual work:
+- Hands-on assembly of the red robot with the team.
+- Elevator spool, shaft support and battery mount designs.
+
+Team work:
+- Competition robot and roller claw.
+
+Ownership limits:
+- Sole design of the robot or its claw.
+- No measured change in lift performance or battery swap time.
+
+Evidence:
+- **box-13-source-assembly** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-13.html): “I spent most of my time at Rutgers’ VEX U meetings building the red bot with the team.”
+- **box-13-source-spool** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-13.html): “I added a hole to tie the string to the spool and split the model in half so it would be easier to print.”
+- **box-13-source-shaft** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-13.html): “I cut a shallow recess in the top hole for the bearing.”
+- **box-13-source-mount** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-13.html): “I changed the mount so it could pivot around that same channel for a battery swap.”
+- **box-13-source-competition** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-13.html): “We got both robots to C2C”
 
 ## Sprocket · VEX Pushback
 
-Mechanical design and hardware integration for a four-person VEX Pushback team.
+I designed the chassis and intake for our VEX Pushback robot. Our last skills run came down to the 15 points it scored on its own.
 
 High school · Sept 2025 — Apr 2026 · built-and-tested
 
@@ -209,17 +244,17 @@ Needs review:
 - Confirm any later progress beyond the final recorded trial and report.
 
 Evidence:
-- **box-6-cad** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-6.html): “Led CAD development of the chassis and intake assembly in Onshape.”
-- **box-6-sensor** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-6.html): “I redesigned the sensor mounts in CAD to accommodate the tracking hardware while preserving the robot’s envelope.”
-- **box-6-controls** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-6.html): “Ethan led C++ programming, odometry, and PID control. My contribution was the mechanical design and hardware integration supporting that system.”
-- **box-6-team** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-6.html): “Assembly, competition testing, and documentation were team efforts. The scores below are team results.”
-- **box-6-score** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-6.html): “The final recorded trial totaled 60 points: 45 driver + 15 autonomous , exceeding the team’s 50-point skills target.”
-- **box-6-mechanism** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-6.html): “Developed the pneumatic tongue mechanism and packaged the scoring hardware.”
-- **box-6-award** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-6.html): “The team earned the Judge’s Award and left behind a full CAD assembly and engineering notebook.”
+- **box-6-cad** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-6.html): “I led the chassis and intake design in Onshape.”
+- **box-6-sensor** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-6.html): “I redesigned the sensor mounts in Onshape to fit inside the 18-inch starting limit. We exported the sketch for the horizontal tracking wheel and laser-cut its mount out of plastic.”
+- **box-6-controls** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-6.html): “Ethan wrote the C++ code for odometry and PID control. I had to find room underneath the robot for two tracking wheels that could stay in contact with the floor.”
+- **box-6-team** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-6.html): “All four of us helped assemble the robot, test it at competitions and keep the engineering notebook.”
+- **box-6-score** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-6.html): “We finished the seventh trial with 60 points overall. We scored 45 driving and another 15 in autonomous.”
+- **box-6-mechanism** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-6.html): “I designed the pneumatic tongue that feeds blocks from the loader into the intake.”
+- **box-6-award** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-6.html): “Our team earned the Judge’s Award. We left the next ACIT team our CAD assembly and engineering notebook. In March we also helped them reinforce their drivetrain and start keeping a record of their own changes.”
 
 ## Launch Vehicle Project
 
-A student two-stage launch vehicle concept supported by trajectory work and preliminary structural calculations.
+I ran the flight simulations for our two-stage rocket. One problem showed up in the drawings. Our 46.44-inch nozzle had to fit through a 42-inch opening.
 
 High school · Sept 2024 — May 2025 · concept-study
 
@@ -252,15 +287,15 @@ Needs review:
 - Identify CAD authorship and distinguish cost estimates from actual expenditure.
 
 Evidence:
-- **box-4-role** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-4.html): “I was lead designer on this EGR 101 launch vehicle project through Embry-Riddle — I handled the core math, trajectory sims, and structural analysis for the team.”
-- **box-4-target** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-4.html): “The goal was a medium-lift, two-stage orbital rocket (we named it "The Crayon") that could carry a 4,500 lb satellite payload safely into low Earth orbit.”
-- **box-4-matlab** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-4.html): “Formulated propulsion staging parameters in MATLAB to select a solid Castor-120 booster for Stage 1”
-- **box-4-calculator** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-4.html): “A working version of the spreadsheet I used to size each bulkhead — pick a load case (or enter your own numbers) and it recomputes the applied stress live and checks it against the material's allowable stress.”
+- **box-4-role** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-4.html): “As lead designer on our four-person EGR 101 team, I ran the trajectory simulations and worked out the structural calculations.”
+- **box-4-target** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-4.html): “Our goal was to design a two-stage rocket that could carry a 4,500 lb satellite into low Earth orbit.”
+- **box-4-matlab** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-4.html): “I used MATLAB and a trajectory spreadsheet to model how the two stages would work together.”
+- **box-4-calculator** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-4.html): “I built a spreadsheet to size the three bulkheads and compare the calculated stress with an assumed allowable stress.”
 - **box-4-solidworks** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-4.html): “SolidWorks”
 
 ## High Stakes Competition Robot Build
 
-A VEX High Stakes team robot developed around ground pickup, a conveyor, and mobile-goal capture.
+I led assembly on our High Stakes robot. A bracket under the conveyor helped us hold the goal steady while we scored rings.
 
 High school · Jan 2025 · built-and-tested
 
@@ -295,15 +330,15 @@ Needs review:
 Evidence:
 - **box-1-cad-role** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-1.html): “CAD & Lead Assembly: Duc Le”
 - **box-1-controls-role** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-1.html): “Controls Programmer: Ethan Tran”
-- **box-1-intake** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-1.html): “Remodeled the initial intake to support direct ground pickups, eliminating manual loading.”
-- **box-1-capture** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-1.html): “Added a horizontal shaft bracket below the conveyor to lock the goal base at a stable angle and prevent conveyor jams.”
-- **box-1-trials** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-1.html): “We conducted 7 match trials to measure consistency. In Trial 6 , we reached peak performance, scoring 12 points with fast pickups and smooth ring loading!”
+- **box-1-intake** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-1.html): “We rebuilt the intake around two motors so it could pick up rings without anyone hand-loading them. Guide wheels kept rings from rolling back down the conveyor.”
+- **box-1-capture** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-1.html): “The pneumatic clamp held the mobile goal. We added a horizontal shaft bracket below the conveyor to keep the goal base at a steady angle as each ring slid onto the stake.”
+- **box-1-trials** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-1.html): “Our best run was trial 6 of 7. We picked up rings quickly, loaded them smoothly and scored 12 points.”
 - **box-1-onshape** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-1.html): “Onshape”
 - **box-1-autocad** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-1.html): “AutoCAD”
 
 ## Arduino Electronics
 
-An eight-key Arduino keyboard using a resistor ladder to read button inputs through one analog pin.
+I wired eight keys to one Arduino input. Each key changes the voltage, so the same pin can tell which one I pressed.
 
 High school · Date under review · built-prototype
 
@@ -335,22 +370,22 @@ Needs review:
 - Clarify the partner’s contributions and individual code authorship.
 
 Evidence:
-- **box-5-own-build** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-5.html): “I built an 8-key musical keyboard on an Arduino Uno — designed the circuit, worked out the math behind it, and prototyped the electronics myself.”
-- **box-5-ladder** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-5.html): “Instead of burning eight digital pins polling each button separately, the resistor ladder feeds a different voltage into a single analog pin (A0) depending on which key's pressed.”
-- **box-5-decoder** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-5.html): “Programmed a high-performance Arduino loop utilizing customized logic brackets to map analog values (0 to 1023 resolution) to specific musical note frequencies.”
+- **box-5-own-build** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-5.html): “I designed the circuit, worked out the resistor values and built the eight-key prototype on a breadboard with an Arduino Uno.”
+- **box-5-ladder** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-5.html): “I used a resistor ladder so each key would send a different voltage to the same analog input, A0”
+- **box-5-decoder** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-5.html): “The sketch reads a number from 0 to 1023 on A0 and uses that reading to pick a tone for the buzzer.”
 - **box-5-cpp** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-5.html): “Source Code (Arduino C++)”
-- **box-5-notebook** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-5.html): “Before the keyboard, four Arduino tutorials — 31 logged notebook pages — built up the exact skills the resistor ladder needed.”
+- **box-5-notebook** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-5.html): “My 31-page notebook covers four Arduino tutorials.”
 
 ## Tower Design Project
 
-An 11-inch balsa tower developed and tested against dimensional and structural requirements.
+Our balsa tower held 1,200 times its own weight. When it finally gave out, several uprights cracked at the same layer.
 
 High school · Jan 2024 · tested-with-unmet-requirement
 
 [View project](https://ducle1218.github.io/Duc-Le-Portfolio/?project=box-8)
 
 - **box-8-drawing-role** (individual; documented): Handled design and notebook work and rebuilt the AutoCAD model when the original file was unavailable. Evidence: box-8-role, box-8-cad.
-- **box-8-load-test** (team; tested): The team’s tower held 45 lb before failure, while visible bending at 67 N left the stated 100 N criterion unmet. Evidence: box-8-ultimate, box-8-spec-result. Reported compressive force before failure: 45 lbf (Ultimate test result, not a working-load rating.). First reported visible bending: 67 N (The exact allowable deflection criterion needs confirmation.).
+- **box-8-load-test** (team; tested): The tower first bent visibly at 67 N and failed at 45 lb. The team estimated about ¼ inch of deflection at 100 N by eye. Evidence: box-8-ultimate, box-8-spec-result. Reported compressive force before failure: 45 lbf (Ultimate test result, not a working-load rating.). First reported visible bending: 67 N (First visible bend during compression. Deflection at 100 N was estimated visually.).
 - **box-8-bracing-next** (unclear; planned): Proposed diagonal bracing between layers to address twisting in a next iteration. Evidence: box-8-bracing-plan.
 
 Tools:
@@ -368,24 +403,22 @@ Ownership limits:
 - Completed diagonal torsional bracing; it is proposed for a later iteration.
 - Sole physical construction.
 - Visible bending and ultimate failure are separate events.
-- The record says three of four specifications were met.
-- Published cut-list and 100 N deflection descriptions are inconsistent.
+- Three specifications were confirmed. The estimated deflection was too close to the limit to confirm the fourth.
 
 Needs review:
-- Confirm the precise 100 N deflection criterion; the page alternates between a deflection allowance and no bending.
-- Reconcile cut-list quantities and remove the older card’s implication that diagonal bracing was already incorporated.
+- A deflection gauge would be needed to check the 100 N deflection criterion in a repeat test.
 
 Evidence:
 - **box-8-role** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-8.html): “Design & Notebook: Duc Le”
-- **box-8-cad** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-8.html): “Gabriel was absent and had the only copy of the CAD file, so the AutoCAD model had to be rebuilt from zero to keep the project moving.”
-- **box-8-build-credit** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-8.html): “Gabriel handled the physical construction of the tower”
-- **box-8-ultimate** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-8.html): “The tower ultimately held 45 lbs of compressive force before failing”
-- **box-8-spec-result** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-8.html): “Result: 3 of 4 specifications met (height, footprint, material); the 100 N no-bend spec was not met — first visible bending occurred at 67 N.”
-- **box-8-bracing-plan** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-8.html): “Diagonal bracing connecting each layer — so twisting beams put diagonals into torsion instead — is the proposed fix for a next iteration.”
+- **box-8-cad** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-8.html): “I rebuilt the front and top views in AutoCAD, dimensioned them and exported a PDF so I could start cutting.”
+- **box-8-build-credit** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-8.html): “Gabriel handled the tower assembly while I revised our proposal and drawings. Each layer used two squares, one rotated 45° over the other. That gave us eight corners for the eight vertical supports.”
+- **box-8-ultimate** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-8.html): “The tower failed at 45 lb. It weighed just 0.0375 lb, so the load at failure was 1,200 times its weight”
+- **box-8-spec-result** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-8.html): “The height, footprint and material met the requirements. At 100 N we estimated about ¼ inch of deflection by eye. We never measured it closely enough to confirm the fourth requirement.”
+- **box-8-bracing-plan** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-8.html): “I’d add diagonals between layers and repeat the test with a deflection gauge. I’d watch the second layer closely to see whether the braces reduce twisting there.”
 
 ## Sensor Challenge
 
-A team robot developed for line-following and sonar-guided parallel-parking challenges.
+We got our robot through the warehouse course four times in five runs. It took seven tries to parallel park without touching either box.
 
 High school · June 2023 · built-and-tested
 
@@ -418,14 +451,14 @@ Needs review:
 
 Evidence:
 - **box-9-role** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-9.html): “Notebook & Build: Duc Le”
-- **box-9-partner** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-9.html): “An autonomous, sensor-driven robot programmed to solve two independent challenges — warehouse line-following and sonar-guided parallel parking — with partner Sarah Lovullo.”
+- **box-9-partner** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-9.html): “Sarah Lovullo and I built a robot to follow a line between cones and parallel park between two boxes. I worked on the build and kept the notebook, including the first sensor adjustment that made things worse.”
 - **box-9-warehouse** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-9.html): “For the Warehouse Challenge, the robot avoided the obstacles and finished the course in 4 of 5 runs”
-- **box-9-parking** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-9.html): “Only on test 7 , after rebalancing motor C's final-turn power down to 60%, did the robot park cleanly.”
-- **box-9-sonar** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-9.html): “setting the sonar trigger distance to 23 cm”
+- **box-9-parking** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-9.html): “We cut motor C’s power from 100% to 60% for the last turn. On run 7 the robot finished parallel without touching either box.”
+- **box-9-sonar** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-9.html): “We lowered the rear light sensor because it struggled to pick up the line from its first mounting height. For parking we added a distance sensor on the right and a second one on the left to balance the weight. We set the sonar trigger to 23 cm, the distance from the wall when the robot was centered in the box.”
 
 ## Putt-Putt Boat: Straight-Line Redesign
 
-An independent twin-straw redesign of a class-built candle-powered boat, evaluated in five gutter trials.
+The boat we built in class kept veering into the wall. I added two straws and measured how far it drifted on five runs down a 33-inch gutter.
 
 High school · May 2023 · built-and-tested
 
@@ -433,7 +466,7 @@ High school · May 2023 · built-and-tested
 
 - **box-10-twin-straws** (individual; built): Independently added twin paper-straw exhaust extensions to a class-built boat for straighter travel. Evidence: box-10-solo, box-10-attachment.
 - **box-10-assembly-jig** (individual; built): Used a removable wooden spacer to hold straw spacing and angle while the adhesive set. Evidence: box-10-solo, box-10-jig.
-- **box-10-gutter-tests** (individual; tested): Five trials over a 33-inch course averaged about 13.7 seconds, compared with the recorded 33.07-second baseline. Evidence: box-10-solo, box-10-five-trials, box-10-timing, box-10-test-method. Redesign trial count: 5 trials (Each timed from first movement to the end of the gutter.). Test course length: 33 inches (Gutter course.). Approximate mean redesign travel time: 13.7 seconds (Rounded page summary from five trials; measurement uncertainty not established.). Recorded baseline travel time: 33.07 seconds (Baseline boat was a class-team build; comparison conditions require confirmation.).
+- **box-10-gutter-tests** (individual; tested): Five trials over a 33-inch course averaged 13.65 seconds, compared with the recorded 33.07-second baseline. Evidence: box-10-solo, box-10-five-trials, box-10-timing, box-10-test-method. Redesign trial count: 5 trials (Each timed from first movement to the end of the gutter.). Test course length: 33 inches (Gutter course.). Approximate mean redesign travel time: 13.65 seconds (Rounded page summary from five trials; measurement uncertainty not established.). Recorded baseline travel time: 33.07 seconds (Baseline boat was a class-team build; comparison conditions require confirmation.).
 
 Tools:
 - Hand Fabrication (individual): Twin-straw attachment and removable alignment spacer. Evidence: box-10-solo, box-10-attachment, box-10-jig.
@@ -449,7 +482,7 @@ Ownership limits:
 - A 58% increase in speed; the cited percentage refers to shorter travel time.
 - Completion of proposed stabilization fins or pressure dampeners.
 - Five short-course trials do not establish broad operating reliability.
-- The summary rounds the mean travel time to approximately 13.7 seconds.
+- The summary rounds the mean travel time to 13.65 seconds.
 - Baseline comparability and timing uncertainty are not fully established.
 
 Needs review:
@@ -457,16 +490,16 @@ Needs review:
 - Keep percentage wording as travel-time reduction rather than speed increase.
 
 Evidence:
-- **box-10-solo** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-10.html): “The original boat that motivated this project was built as a class-wide team exercise; the straight-line redesign, testing, and analysis were done independently.”
-- **box-10-attachment** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-10.html): “The attachment is two 6"-long paper straws (0.25" diameter), each glued 1" from the boat's existing center exhaust straw and angled 10° downward.”
-- **box-10-jig** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-10.html): “A loose wooden stick was clamped between the two new straws to hold that spacing and angle while the adhesive set, then pulled out once it dried”
+- **box-10-solo** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-10.html): “Team Blue built the original boat in class. I designed, built and tested the exhaust modification on my own.”
+- **box-10-attachment** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-10.html): “I used two 6-inch paper straws, each ¼ inch in diameter. I positioned them an inch to either side of the center exhaust and angled them 10° down. A removable wooden spacer held the straws in place while the glue dried.”
+- **box-10-jig** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-10.html): “I needed the spacer while the glue set. Once the straws held their angle, I could take the stick out and leave its weight off the boat.”
 - **box-10-five-trials** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-10.html): “5 Trials on the 33" Gutter”
-- **box-10-timing** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-10.html): “average run time ≈13.7s vs. a 33.07s baseline”
-- **box-10-test-method** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-10.html): “Each trial primed and lit the boiler, timed the run from first movement to the end of the 33" gutter, and measured sideways displacement from a straight line.”
+- **box-10-timing** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-10.html): “The five runs averaged 13.65 seconds against the original 33.07 seconds.”
+- **box-10-test-method** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-10.html): “I primed the boiler, set the boat on the centerline and lit the candle. I started the timer at the first movement and stopped it at the end of the 33-inch gutter. That kept the warm-up time out of the comparison. I measured drift from the same line on all five runs.”
 
 ## Wind Turbine Competition
 
-A team wind-turbine study comparing blade geometry and materials through prototypes and wind-tunnel tests.
+We doubled the number of blades on our wind turbine and got the same power. I documented what we changed before trying three blades again.
 
 High school · Mar 2023 · built-and-tested
 

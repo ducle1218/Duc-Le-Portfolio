@@ -1,3 +1,4 @@
+<div class="space-y-6 text-left">
 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start text-left">
   <!-- Left: narrative, tech summary, metrics -->
   <div class="lg:col-span-7 space-y-8">
@@ -6,7 +7,7 @@
         Arduino Electronics
       </h2>
       <p class="font-mono text-xs text-rose-500 font-bold uppercase tracking-wider">
-        Interactive 1-Wire Resistor Ladder Synthesizer
+        Eight keys on one Arduino input
       </p>
     </div>
 
@@ -42,13 +43,13 @@
     <div class="space-y-4">
       <h3 class="font-bold text-lg text-slate-900 dark:text-white flex items-center gap-2">
         <svg class="w-5 h-5 text-rose-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2" /><rect x="9" y="9" width="6" height="6" /><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 15h3M1 9h3M1 15h3" /></svg>
-        Project Overview
+        How could I tell which key I pressed?
       </h3>
       <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
-        I built an 8-key musical keyboard on an Arduino Uno — designed the circuit, worked out the math behind it, and prototyped the electronics myself. To read all eight buttons through one analog input, I designed and built an <strong>analog resistor ladder (voltage divider)</strong>.
+        I designed the circuit, worked out the resistor values and built the eight-key prototype on a breadboard with an Arduino Uno. The part I was most interested in was getting all eight keys to share <strong>one input</strong>.
       </p>
       <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
-        Instead of burning eight digital pins polling each button separately, the resistor ladder feeds a different voltage into a <strong>single analog pin (A0)</strong> depending on which key's pressed. The Arduino reads that voltage in real time and maps each range to its own frequency on a piezo buzzer.
+        I used a resistor ladder so each key would send a different voltage to the same analog input, <strong>A0</strong>. The Arduino could then tell which key I pressed by how high the reading was.
       </p>
     </div>
 
@@ -56,10 +57,10 @@
     <div class="space-y-4">
       <h3 class="font-bold text-lg text-slate-900 dark:text-white flex items-center gap-2">
         <svg class="w-5 h-5 text-rose-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s4.332.477 5.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
-        Foundations: The Notebook Behind the Build
+        Where I got the idea
       </h3>
       <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
-        Before the keyboard, four Arduino tutorials &mdash; 31 logged notebook pages &mdash; built up the exact skills the resistor ladder needed. Tap a tutorial to expand it, then tap any page for its circuit photo, video, and copyable code.
+        My 31-page notebook covers four Arduino tutorials. The last one helped me the most with the keyboard. I used two equal resistors to divide 5 volts in half and measured 2.49 volts. For the keyboard, I needed eight voltages that I could tell apart.
       </p>
       <div class="space-y-2.5">
         <details data-group="tutorial-group" class="group/tut rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/30 overflow-hidden">
@@ -1195,7 +1196,7 @@ void loop() {
 </details>
       </div>
       <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed italic">
-        Tutorial 4's voltage-divider math &mdash; splitting 5V across paired resistors and checking the result against <code class="text-xs">analogRead()</code> &mdash; is exactly the technique scaled up below into an 8-key resistor ladder on a single analog pin.
+        In Tutorial 4, I checked the voltage divider by comparing the result from <code class="text-xs">analogRead()</code> with my calculation. I used that same idea to choose the resistors for each key.
       </p>
     </div>
 
@@ -1203,20 +1204,20 @@ void loop() {
     <div class="space-y-4">
       <h3 class="font-bold text-lg text-slate-900 dark:text-white flex items-center gap-2">
         <svg class="w-5 h-5 text-rose-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><circle cx="12" cy="12" r="3" /></svg>
-        Core Prototyping Achievements
+        How the keyboard works
       </h3>
       <ul class="space-y-3 text-slate-600 dark:text-slate-300 text-sm">
         <li class="flex items-start gap-2.5">
           <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0"></span>
-          <span><strong>Mathematical Voltage Scaling:</strong> Calculated optimal resistor values to split the 5V reference into eight distinct, highly spaced voltage brackets. This guarantees noise immunity and eliminates incorrect note triggering due to resistor tolerance margins.</span>
+          <span><strong>Resistance.</strong> I chose resistor values that would spread the readings apart. If two were too close, a small change in voltage could make the wrong note play.</span>
         </li>
         <li class="flex items-start gap-2.5">
           <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0"></span>
-          <span><strong>1-Pin Analog Keypad Decoder:</strong> Programmed a high-performance Arduino loop utilizing customized logic brackets to map analog values (0 to 1023 resolution) to specific musical note frequencies.</span>
+          <span><strong>Reading a key.</strong> The sketch reads a number from 0 to 1023 on A0 and uses that reading to pick a tone for the buzzer.</span>
         </li>
         <li class="flex items-start gap-2.5">
           <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0"></span>
-          <span><strong>Piezo Buzzer Integration:</strong> Designed a debounce-free hardware trigger circuit which immediately cuts off tones ('noTone(8)') when no buttons are closed, providing crisp, clean acoustic output.</span>
+          <span><strong>Releasing a key.</strong> When the reading falls outside the eight ranges, the sketch calls noTone(8) to stop the buzzer.</span>
         </li>
       </ul>
     </div>
@@ -1287,7 +1288,7 @@ void loop() {
         />
       </div>
       <div class="p-4 bg-slate-50/30 dark:bg-slate-900/30 text-xs text-slate-500 dark:text-slate-400">
-        A physical, dynamic breadboard wiring setup featuring mechanical switches cascading along a load-sharing resistor ladder.
+        Each pushbutton connects to a different point along the row of resistors on the breadboard.
       </div>
     </div>
 
@@ -1305,7 +1306,7 @@ void loop() {
         />
       </div>
       <div class="p-4 bg-slate-50/30 dark:bg-slate-900/30 text-xs text-slate-500 dark:text-slate-400">
-        Fritzing schematic modeling the parallel voltage-divider circuit loops connecting standard tactical feedback push triggers.
+        My Fritzing drawing shows the buzzer on pin 9. The sketch above uses pin 8, so the wiring and code need to agree before running it.
       </div>
     </div>
 
@@ -1339,4 +1340,5 @@ void loop() {
       </div>
     </div>
   </div>
+</div>
 </div>

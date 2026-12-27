@@ -1,3 +1,4 @@
+<div class="space-y-6 text-left">
 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start text-left">
   <!-- Left: narrative, tech summary, specs -->
   <div class="lg:col-span-7 space-y-8">
@@ -6,7 +7,7 @@
         Launch Vehicle Project
       </h2>
       <p class="font-mono text-xs text-rose-500 font-bold uppercase tracking-wider">
-        EGR 101 – High-Precision Space Engineering Project
+        EGR 101 · Two-stage launch vehicle concept
       </p>
     </div>
 
@@ -25,8 +26,8 @@
         <span class="text-sm font-bold text-slate-800 dark:text-slate-200">May 2025</span>
       </div>
       <div>
-        <span class="block text-[10px] font-mono text-slate-400 dark:text-slate-500 uppercase font-black tracking-widest">BUDGET</span>
-        <span class="text-sm font-bold text-slate-800 dark:text-slate-200">$37.26 Million</span>
+        <span class="block text-[10px] font-mono text-slate-400 dark:text-slate-500 uppercase font-black tracking-widest">COST ESTIMATE</span>
+        <span class="text-sm font-bold text-slate-800 dark:text-slate-200">$37.26 million</span>
       </div>
     </div>
 
@@ -42,13 +43,13 @@
     <div class="space-y-4">
       <h3 class="font-bold text-lg text-slate-900 dark:text-white flex items-center gap-2">
         <svg class="w-5 h-5 text-rose-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" /></svg>
-        Project Overview
+        Would it fit the launch mount?
       </h3>
       <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
-        I was lead designer on this EGR 101 launch vehicle project through Embry-Riddle — I handled the core math, trajectory sims, and structural analysis for the team. The goal was a medium-lift, two-stage orbital rocket (we named it "The Crayon") that could carry a 4,500 lb satellite payload safely into low Earth orbit.
+        Our goal was to design a two-stage rocket that could carry a 4,500 lb satellite into low Earth orbit. We called it “The Crayon” because it had straight sides and a pointed nose. As lead designer on our four-person EGR 101 team, I ran the trajectory simulations and worked out the structural calculations.
       </p>
       <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
-        I ran the structural calcs to make sure the airframe could survive max dynamic pressure (Max-Q). That meant landing on a 1/16-inch skin in <strong>Aluminum 6063-T5</strong>, with bulkheads made from a lightweight, high-strength <strong>Titanium Matrix Composite (TMC)</strong>.
+        After all that math, one of the most useful checks came down to two dimensions. Our first-stage nozzle was <strong>46.44 inches wide</strong>. The launch mount had <strong>about 42 inches</strong> between its arms. We had enough clearance vertically, but the nozzle wouldn't fit between the brackets. I'd check that opening before settling on a motor next time.
       </p>
     </div>
 
@@ -56,22 +57,25 @@
     <div class="space-y-4">
       <h3 class="font-bold text-lg text-slate-900 dark:text-white flex items-center gap-2">
         <svg class="w-5 h-5 text-rose-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><circle cx="12" cy="12" r="3" /></svg>
-        Core Calculations & Mathematical Model
+        What the calculations told us
       </h3>
       <ul class="space-y-3 text-slate-600 dark:text-slate-300 text-sm">
         <li class="flex items-start gap-2.5">
           <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0"></span>
-          <span><strong>Staging Optimization:</strong> Formulated propulsion staging parameters in MATLAB to select a solid Castor-120 booster for Stage 1 (providing 394,000 lbs of thrust) coupled with a high-efficiency liquid oxygen/hydrogen J-2 vacuum engine for Stage 2.</span>
+          <span>I used MATLAB and a trajectory spreadsheet to model how the two stages would work together. The spreadsheet called for a <strong>79.4-second</strong> first-stage burn. The Castor-120 motor we chose was listed at 81 seconds.</span>
         </li>
         <li class="flex items-start gap-2.5">
           <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0"></span>
-          <span><strong>Vehicle Proportions:</strong> Defined a 125 ft vehicle concept with a 10.35 ft diameter for the preliminary sizing study.</span>
+          <span>We aimed for <strong>130 nautical miles</strong>. The model put the end of the second-stage burn at 102.83 nautical miles, inside the satellite's specified 100–200 range. We'd still need to verify the resulting orbit.</span>
         </li>
         <li class="flex items-start gap-2.5">
           <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0"></span>
-          <span><strong>Trajectory Modeling:</strong> Handled the delta-V orbital trajectory budget, mapping rocket thrust-to-weight transitions and fuel burning profiles to reach a target LEO altitude of 102.83 Nautical Miles.</span>
+          <span>We proposed a 1/16-inch aluminum fairing and titanium matrix composite bulkheads. The hard part was keeping the structure light enough while allowing each bulkhead to carry a different load.</span>
         </li>
       </ul>
+      <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+        Looking back at our report, I'd rerun the model with one consistent payload. The brief calls for 4,500 lb, but the MATLAB screenshot on page 40 shows 5,000 lb. I'd resolve that difference before using the simulation to predict how much the vehicle could carry. We stopped at the design study.
+      </p>
     </div>
   </div>
 
@@ -86,48 +90,48 @@
       <div class="relative overflow-hidden aspect-4/3 bg-slate-100 dark:bg-slate-950 flex items-center justify-center">
         <img loading="lazy" decoding="async"
           src="src/assets/images/launch_vehicle_cross_section.png"
-          alt="Rocket CAD Cross-Section"
-          class="w-full h-full object-cover group-hover:scale-102 transition-transform duration-500"
+          alt="Section A–A of the two-stage rocket, with the payload, interstage and motor mounting bulkheads labeled"
+          class="w-full h-full object-contain group-hover:scale-102 transition-transform duration-500"
         />
       </div>
       <div class="p-4 bg-slate-50/30 dark:bg-slate-900/30 text-xs text-slate-500 dark:text-slate-400">
-        Comprehensive CAD profile cross-section demonstrating Stage-1 boosters, Stage-2 thrust chambers, payload fairing structures, and fuel load volumes.
+        My teammate Dennis Quinn drew this cross-section. From the nose down, you can see the three bulkheads I sized for the payload, the joint between stages and the motor mount.
       </div>
     </div>
 
     <!-- Technical Specs table -->
     <div class="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-4 shadow-sm font-sans">
       <h4 class="font-mono text-xs font-black text-slate-900 dark:text-white uppercase tracking-wider pb-2 border-b border-slate-100 dark:border-slate-800/80">
-        System Specifications
+        Proposed vehicle
       </h4>
       <div class="space-y-3 text-xs font-mono">
         <div class="flex justify-between py-1 border-b border-slate-100 dark:border-slate-800/50">
-          <span class="text-slate-400">TOTAL HEIGHT</span>
-          <span class="text-slate-800 dark:text-slate-200 font-bold">125 ft</span>
+          <span class="text-slate-400">OVERALL HEIGHT</span>
+          <span class="text-slate-800 dark:text-slate-200 font-bold">About 125 ft</span>
         </div>
         <div class="flex justify-between py-1 border-b border-slate-100 dark:border-slate-800/50">
-          <span class="text-slate-400">TOTAL DIAMETER</span>
+          <span class="text-slate-400">BODY DIAMETER</span>
           <span class="text-slate-800 dark:text-slate-200 font-bold">10.35 ft</span>
         </div>
         <div class="flex justify-between py-1 border-b border-slate-100 dark:border-slate-800/50">
-          <span class="text-slate-400">H/D RATIO</span>
-          <span class="text-slate-800 dark:text-slate-200 font-bold">11.42</span>
+          <span class="text-slate-400">FAIRING</span>
+          <span class="text-slate-800 dark:text-slate-200 font-bold">6063-T5 aluminum</span>
         </div>
         <div class="flex justify-between py-1 border-b border-slate-100 dark:border-slate-800/50">
           <span class="text-slate-400">VEHICLE MASS</span>
           <span class="text-slate-800 dark:text-slate-200 font-bold">200,000 lbm</span>
         </div>
         <div class="flex justify-between py-1 border-b border-slate-100 dark:border-slate-800/50">
-          <span class="text-slate-400">PAYLOAD CAP</span>
-          <span class="text-slate-800 dark:text-slate-200 font-bold">4,500 lbs to LEO</span>
+          <span class="text-slate-400">PAYLOAD GOAL</span>
+          <span class="text-slate-800 dark:text-slate-200 font-bold">4,500 lb</span>
         </div>
         <div class="flex justify-between py-1 border-b border-slate-100 dark:border-slate-800/50">
-          <span class="text-slate-400">BOOSTER STAGE 1</span>
-          <span class="text-slate-800 dark:text-slate-200 font-bold">Castor-120 Solid</span>
+          <span class="text-slate-400">FIRST STAGE</span>
+          <span class="text-slate-800 dark:text-slate-200 font-bold">Castor-120 solid motor</span>
         </div>
         <div class="flex justify-between py-1">
-          <span class="text-slate-400">BOOSTER STAGE 2</span>
-          <span class="text-slate-800 dark:text-slate-200 font-bold">Liquid J-2 Vacuum</span>
+          <span class="text-slate-400">SECOND STAGE</span>
+          <span class="text-slate-800 dark:text-slate-200 font-bold">J-2 liquid engine</span>
         </div>
       </div>
     </div>
@@ -143,7 +147,10 @@
       Applied Bulkhead Stress Calculator
     </h3>
     <p class="text-slate-500 dark:text-slate-400 text-xs leading-relaxed max-w-2xl pt-1">
-      A working version of the spreadsheet I used to size each bulkhead — pick a load case (or enter your own numbers) and it recomputes the applied stress live and checks it against the material's allowable stress.
+      I built a spreadsheet to size the three bulkheads and compare the calculated stress with an assumed allowable stress. Try the first aluminum preset and change the thickness from 0.78 to 0.77 inches. That hundredth of an inch takes the calculated stress over the preset limit.
+    </p>
+    <p class="text-slate-500 dark:text-slate-400 text-xs leading-relaxed max-w-2xl pt-1">
+      The presets use different dimensions, loads and material assumptions. To isolate the effect of one change, keep the other inputs fixed. The result only applies to this preliminary calculation.
     </p>
   </div>
 
@@ -226,4 +233,5 @@
       </div>
     </div>
   </div>
+</div>
 </div>

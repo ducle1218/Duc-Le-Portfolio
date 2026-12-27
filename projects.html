@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>if(new URLSearchParams(location.search).get("performance")==="1"){const s=document.createElement("script");s.src="src/scripts/performance-probe.js";document.head.append(s)}</script>
+  <meta charset="UTF-8">
+  <script>try { document.documentElement.classList.toggle("dark", localStorage.getItem("folio-theme") !== "light") } catch { document.documentElement.classList.add("dark") }</script>
+  <link rel="stylesheet" href="src/styles/site.min.css?v=20261104-1">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects | Duc Le</title>
+  <link rel="alternate" type="application/json" href="data/portfolio.json" title="Public project facts">
+  <link rel="alternate" type="text/markdown" href="data/portfolio.md" title="Readable project facts">
+  <meta name="description" content="Portfolio of Duc Le, a mechanical engineering student specializing in CAD design and mechanical prototyping. Projects spanning VEX Robotics, launch vehicles, wind turbine systems, and embedded electronics.">
+  <link rel="stylesheet" href="src/styles/folio.css?v=scar-1">
+  <script src="src/scripts/site.bundle.js?v=folio-3" defer></script>
+</head>
+<body id="folio">
+  <header class="rail" id="top">
+    <a class="identity" href="index.html">
+      <span class="monogram" aria-hidden="true">DL</span>
+      <span>Duc Le<small>Mechanical engineering</small></span>
+    </a>
+    <button id="theme" type="button" aria-label="Switch to light mode">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M15 2a10 10 0 1 0 0 20q-8-2-8-10t8-10Z"/><g class="sun"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></g></svg>
+      <span>Dark mode</span>
+    </button>
+    <button id="menu-toggle" type="button" aria-label="Navigation menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+    <nav id="menu" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a target="_blank" rel="noopener" id="resume-download" href="src/assets/resume/Duc_Le_Resume.pdf">Resume</a>
+      <a href="#contact">Contact</a>
+      <button id="copy-email" aria-live="polite">Copy email</button>
+    </nav>
+  </header>
+  <main class="tab-pane" id="tab-home-content">
+    <section id="work" class="frame">
+      <div class="eyebrow">01 &nbsp; / &nbsp; Design &amp; fabrication</div>
+
+      <div class="toolbar">
+        <h1>Projects <sup aria-live="polite">13</sup></h1>
+        <div role="group" aria-label="Filter projects"><button aria-pressed="true">All</button><button aria-pressed="false">Robotics</button><button aria-pressed="false">Design</button><button aria-pressed="false">Analysis</button><button aria-pressed="false">Electronics</button></div>
+      </div>
+      <div class="studies">
+      <a class="study featured" data-group="Robotics" href="index.html?project=box-12">
+        <div data-category="Robotics"><img src="src/assets/images/optimized/quadruped-hero-1280.webp" loading="lazy" alt=""><img class="evidence" src="src/assets/images/quadruped-robot/assembled-prototype.webp" loading="lazy" alt=""></div>
+        <h3>Quadruped Robot <span aria-hidden="true">↗</span></h3>
+        <p>I wanted all four legs to fold under the robot so it could start in the same position each time.</p>
+      </a>
+      <a class="study featured" data-group="Design" href="index.html?project=box-7">
+        <div data-category="Design"><img src="src/assets/images/optimized/volumetric-display-hero-960.webp" loading="lazy" alt=""><img class="evidence" src="src/assets/images/volumetric-display/arm-simulation.webp" loading="lazy" alt=""></div>
+        <h3>Volumetric Display <span aria-hidden="true">↗</span></h3>
+        <p>My first rotor spun in CAD, but I hadn’t figured out how to attach it to the shaft. I ended up designing 20 snap-in arms.</p>
+      </a>
+      <a class="study featured" data-group="Analysis" href="index.html?project=box-11">
+        <div data-category="Analysis"><img src="src/assets/images/optimized/fea-hero-960.webp" loading="lazy" alt=""><img class="evidence" src="src/assets/images/fea/aligner-load-stress.png" loading="lazy" alt=""></div>
+        <h3>Robot Aligner Analysis <span aria-hidden="true">↗</span></h3>
+        <p>I wanted to know where the aligner on our VEX robot might crack. I modeled both plates and looked at the holes around the spacers.</p>
+      </a>
+      <a class="study featured" data-group="Robotics" href="index.html?project=box-6">
+        <div data-category="Robotics"><img src="src/assets/images/capstone/sprocket-graphite.webp?v=staged" loading="lazy" alt=""><img class="evidence" src="src/assets/images/capstone/sprocket_robot_closeup_mechanism.jpg" loading="lazy" alt=""></div>
+        <h3>Sprocket · VEX Pushback <span aria-hidden="true">↗</span></h3>
+        <p>I designed the chassis and intake for our VEX Pushback robot. Our last skills run came down to the 15 points it scored on its own.</p>
+      </a>
+      <a class="study" data-group="Robotics" href="index.html?project=box-13">
+        <div><img src="src/assets/images/scar/c2c-912.webp" loading="lazy" alt="SCAR’s red robot on the field"><img class="evidence" src="src/assets/images/scar/rollers.webp" loading="lazy" alt=""></div>
+        <h3>SCAR Robotics · VEX U <span aria-hidden="true">↗</span></h3>
+        <p>I spent most of my time building Rutgers’ red robot. I also designed the elevator spool, its shaft supports and a pivoting battery mount.</p>
+      </a>
+      <a class="study" data-group="Analysis" href="index.html?project=box-4">
+        <div><img src="src/assets/images/optimized/launch-vehicle-card-620.webp" srcset="src/assets/images/optimized/launch-vehicle-card-620.webp 620w, src/assets/images/optimized/launch-vehicle-card-637.webp 637w" sizes="(max-width:640px) 90vw, (max-width:940px) 45vw, 380px" loading="lazy" alt=""></div>
+        <h3>Two-Stage Launch Vehicle <span aria-hidden="true">↗</span></h3>
+        <p>I ran the flight simulations for our two-stage rocket. One problem showed up in the drawings. Our 46.44-inch nozzle had to fit through a 42-inch opening.</p>
+      </a>
+      <a class="study" data-group="Electronics" href="index.html?project=box-5">
+        <div><img src="src/assets/images/optimized/arduino-card-640.webp" srcset="src/assets/images/optimized/arduino-card-640.webp 640w, src/assets/images/optimized/arduino-card-960.webp 960w" sizes="(max-width:640px) 90vw, (max-width:940px) 45vw, 380px" loading="lazy" alt=""></div>
+        <h3>Arduino Keyboard <span aria-hidden="true">↗</span></h3>
+        <p>I wired eight keys to one Arduino input. Each key changes the voltage, so the same pin can tell which one I pressed.</p>
+      </a>
+      <a class="study" data-group="Robotics" href="index.html?project=box-1">
+        <div><img src="src/assets/images/optimized/high-stakes-card-640.webp" srcset="src/assets/images/optimized/high-stakes-card-640.webp 640w, src/assets/images/optimized/high-stakes-card-960.webp 960w" sizes="(max-width:640px) 90vw, (max-width:940px) 45vw, 380px" loading="lazy" alt=""></div>
+        <h3>High Stakes Robot <span aria-hidden="true">↗</span></h3>
+        <p>I led assembly on our High Stakes robot. A bracket under the conveyor helped us hold the goal steady while we scored rings.</p>
+      </a>
+      <a class="study" data-group="Design" href="index.html?project=box-10">
+        <div><img src="src/assets/images/optimized/putt-putt-card-640.webp" srcset="src/assets/images/optimized/putt-putt-card-640.webp 640w, src/assets/images/optimized/putt-putt-card-960.webp 960w" sizes="(max-width:640px) 90vw, (max-width:940px) 45vw, 380px" loading="lazy" alt=""></div>
+        <h3>Putt-Putt Boat <span aria-hidden="true">↗</span></h3>
+        <p>The boat we built in class kept veering into the wall. I added two straws and measured how far it drifted on five runs down a 33-inch gutter.</p>
+      </a>
+      <a class="study" data-group="Design" href="index.html?project=box-3">
+        <div><img src="src/assets/images/optimized/solidworks-card-640.webp" srcset="src/assets/images/optimized/solidworks-card-640.webp 640w, src/assets/images/optimized/solidworks-card-960.webp 960w" sizes="(max-width:640px) 90vw, (max-width:940px) 45vw, 380px" loading="lazy" alt=""></div>
+        <h3>SolidWorks Part Studies <span aria-hidden="true">↗</span></h3>
+        <p>I’ve paired 80 SolidWorks models with the drawings I worked from. Here’s how I decided which dimensions should change together.</p>
+      </a>
+      <a class="study" data-group="Analysis" href="index.html?project=box-8">
+        <div><img src="src/assets/images/optimized/tower-card-308.webp" srcset="src/assets/images/optimized/tower-card-308.webp 308w" sizes="(max-width:640px) 90vw, (max-width:940px) 45vw, 380px" loading="lazy" alt=""></div>
+        <h3>Balsa Tower <span aria-hidden="true">↗</span></h3>
+        <p>Our balsa tower held 1,200 times its own weight. When it finally gave out, several uprights cracked at the same layer.</p>
+      </a>
+      <a class="study" data-group="Robotics" href="index.html?project=box-9">
+        <div><img src="src/assets/images/optimized/sensor-challenge-card-463.webp" srcset="src/assets/images/optimized/sensor-challenge-card-463.webp 463w" sizes="(max-width:640px) 90vw, (max-width:940px) 45vw, 380px" loading="lazy" alt=""></div>
+        <h3>Sensor Challenge <span aria-hidden="true">↗</span></h3>
+        <p>We got our robot through the warehouse course four times in five runs. It took seven tries to parallel park without touching either box.</p>
+      </a>
+      <a class="study" data-group="Analysis" href="index.html?project=box-2">
+        <div><img src="src/assets/images/optimized/wind-turbine-card-640.webp" srcset="src/assets/images/optimized/wind-turbine-card-640.webp 640w, src/assets/images/optimized/wind-turbine-card-960.webp 960w" sizes="(max-width:640px) 90vw, (max-width:940px) 45vw, 380px" loading="lazy" alt=""></div>
+        <h3>Wind Turbine <span aria-hidden="true">↗</span></h3>
+        <p>We doubled the number of blades on our wind turbine and got the same power. I documented what we changed before trying three blades again.</p>
+      </a>
+      </div>
+    </section>
+
+    <section id="lab" class="frame">
+      <div class="eyebrow">02 &nbsp; / &nbsp; Interactive lab</div>
+      <h2>Mechanisms in motion<span>.</span></h2>
+      <div class="experiments">
+        <button data-inspect><svg viewBox="0 0 60 60"><path d="m5 30 25 13 25-13M5 42l25 13 25-13M5 18 30 5l25 13-25 13Z"/></svg>
+          <strong>Sprocket assembly ↗</strong>Slide from the real build to CAD, then separate the parts.</button>
+        <button data-demo="drive"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" stroke-width="5" stroke-dasharray="4 3.71"/><circle cx="32" cy="32" r="24"/><circle cx="32" cy="32" r="8"/><circle cx="32" cy="16" r="8"/><circle cx="18" cy="40" r="8"/><circle cx="46" cy="40" r="8"/></svg>
+          <strong>Planetary gearbox ↗</strong>Drive the sun gear and watch the carrier turn at a lower speed.</button>
+        <button data-demo="test"><svg viewBox="0 0 60 60"><path d="M3 30h54L44 44H13ZM16 30V19h26v11M25 19V7h9v12M2 52q7-7 14 0t14 0 14 0 14 0"/></svg>
+          <strong>Boat trials ↗</strong>Compare the original boat with my twin-straw redesign.</button>
+      </div>
+    </section>
+    <dialog id="inspector" aria-label="Sprocket assembly">
+      <button class="close" aria-label="Close assembly">×</button>
+      <div class="viewer">
+  <div class="cap"><a href="index.html?project=box-6">Sprocket <span> / VEX Pushback</span> ↗</a><span id="mode">Photo</span></div>
+  <div class="window">
+   <div id="stage"><img src="src/assets/images/capstone/view-0.webp" alt="Sprocket CAD model"></div>
+   <img class="real" loading="lazy" src="src/assets/images/capstone/sprocket_final_robot_angle_2.jpg" alt="Sprocket on the competition field">
+   <div class="scan"></div>
+   <button id="reveal">Reveal CAD　→</button>
+  </div>
+  <div class="mix"><button id="photo">Photo</button><input type="range" aria-label="Photo to CAD comparison" id="wipe" min="0" max="100" value="0"><button id="cad">3D CAD</button></div>
+  <div class="tools" hidden><label>Explode<input type="range" id="explode" min="0" max="100" value="0"></label><button id="film">Play assembly</button></div>
+  <span id="hint" role="status"></span>
+ </div>
+
+    </dialog>
+    <dialog id="experiment" aria-label="Interactive study"><button class="close">← Back to portfolio</button><iframe title="Interactive engineering study"></iframe></dialog>
+  </main>
+  <footer class="frame" id="contact">
+    <h2>Get in touch<span>.</span></h2>
+    <p>Mechanical engineering student at Rutgers. Seeking mechanical engineering internships and hands-on opportunities.</p>
+    <a href="mailto:ducle12182007@gmail.com">ducle12182007@gmail.com ↗</a>
+    <a href="https://www.linkedin.com/in/duc-le-35a330412/">LinkedIn ↗</a>
+    <details><summary>Send a message</summary>
+        <div id="contact-form-container">
+          <form id="contact-form" onsubmit="handleStaticContactSubmit(event)" class="space-y-4">
+            <div>
+              <label for="contact-name" class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">Your Name *</label>
+              <input type="text" id="contact-name" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-hidden focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500 text-sm" placeholder="Your Name" />
+            </div>
+            <div>
+              <label for="contact-email" class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">Email *</label>
+              <input type="email" id="contact-email" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-hidden focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500 text-sm" placeholder="your.email@example.com" />
+            </div>
+            <div>
+              <label for="contact-message" class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">Message *</label>
+              <textarea rows="4" id="contact-message" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-hidden focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500 text-sm" placeholder="Your Message"></textarea>
+            </div>
+
+            <div id="contact-status-container" class="hidden"></div>
+
+            <button type="submit" id="contact-submit-btn" class="w-full bg-[#ff1756] hover:bg-[#e0104a] text-white font-mono uppercase text-xs py-3 rounded-xl font-black tracking-widest transition-all cursor-pointer">
+              SEND MESSAGE
+            </button>
+          </form></div>
+    </details>
+  </footer>
+  <script src="src/scripts/studio.js?v=staged" defer></script>
+</body>
+</html>

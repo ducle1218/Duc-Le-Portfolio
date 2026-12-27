@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {readFile,writeFile,mkdir,stat} from 'node:fs/promises';
+import {readFile,writeFile,mkdir,stat,readdir} from 'node:fs/promises';
 
 export const root = new URL('../',import.meta.url);
 export const siteUrl = 'https://ducle1218.github.io/Duc-Le-Portfolio/';
@@ -48,7 +48,8 @@ export async function loadRecords(){
   const profile=JSON.parse(await read('src/content/profile-facts.json'));
   validate(profile,object({name:string,headline:string,facts:list(object({id:string,text:string,evidence:object({path:{const:'index.html'},quote:string})}),1)}));
   const presentation=JSON.parse(await read('src/content/project-presentation.json'));
-  assert.equal(facts.projects.length,12,'Expected all twelve portfolio projects');
+  const documents=(await readdir(new URL('src/content/projects/',root))).filter(name=>/^box-\d+\.html$/.test(name));
+  assert.deepEqual(facts.projects.map(p=>p.id+'.html').sort(),documents.sort(),'Expected facts for every project document');
   const hashes={},ids=new Set();
   for(const project of facts.projects){
     assert(!ids.has(project.id),'Duplicate project '+project.id);ids.add(project.id);validateReferences(project);

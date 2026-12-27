@@ -8,7 +8,10 @@
     </p>
   </div>
   <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed max-w-3xl">
-    I'm working through the official SOLIDWORKS CSWA practice problem set to build real CAD fluency, then pushing select parts further with full GD&amp;T-toleranced drawings and DFM/DFA reviews to practice designing with manufacturing in mind. Each problem below links to its official practice drawing PDF — I'll add the CAD files as I finish them.
+    I'm working through the official SOLIDWORKS CSWA practice set. My goal is to build parts I can change later without redrawing them. Take the ring in Problem 3.8. If I change the diameter, I want all six holes to move with the ring and stay evenly spaced. That's the difference a sketch pattern makes.
+  </p>
+  <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed max-w-3xl">
+    I've paired 80 of my models with their practice drawings so far. I'm still working through the set. You can rotate each model, compare it with the original drawing or download the SolidWorks part to see how I built it.
   </p>
 
   <!-- Skills Demonstrated Strip -->
@@ -21,7 +24,13 @@
 
   <div class="flex items-center gap-2.5">
     <span class="flex items-center justify-center w-5 h-5 rounded-full bg-rose-100 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 text-[10px] font-mono font-black shrink-0">1</span>
-    <span class="text-[11px] font-mono font-black text-slate-500 dark:text-slate-400 uppercase tracking-widest">Act 1 &middot; Foundations</span>
+    <span class="text-[11px] font-mono font-black text-slate-500 dark:text-slate-400 uppercase tracking-widest">Three drawings worth a closer look</span>
+  </div>
+
+  <div class="space-y-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+    <p><a class="font-bold underline" href="src/assets/files/pdf/level2/PracticeProblems_2_20_ENG.pdf" target="_blank" rel="noopener">2.20 · Locating the tabs (PDF)</a> The hexagonal base makes the two tabs easy to misplace. The top view shows which edges they sit on. The rotated view gives me the 35 mm height to the center of each hole.</p>
+    <p><a class="font-bold underline" href="src/assets/files/pdf/level3/PracticeProblems_3_8_ENG.pdf" target="_blank" rel="noopener">3.8 · Keeping the holes together (PDF)</a> Each 9 mm hole sits inside a 16 mm boss. Pairing the hole and boss lets me repeat both every 60° around the center of the ring.</p>
+    <p><a class="font-bold underline" href="src/assets/files/pdf/level4/PracticeProblems_4_28_ENG.pdf" target="_blank" rel="noopener">4.28 · Reading the pocket (PDF)</a> The end view shows a 50 mm square opening. I need the front view to see that the cut stops 40 mm into the block. A through-cut would look the same from the end.</p>
   </div>
 
   <details data-group="cswa-act" class="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden">
@@ -3210,29 +3219,30 @@
 
   <div class="flex items-start gap-3 pl-2 border-l-2 border-dashed border-slate-200 dark:border-slate-700 ml-2.5">
     <p class="text-xs text-slate-500 dark:text-slate-400 italic leading-relaxed py-1">
-      Once a part is fully modeled above, select pieces move into a manufacturing-readiness pass below &mdash; a full GD&amp;T-toleranced drawing plus a DFM/DFA review.
+      The practice drawings tell me where the features go. The next question is how far they can move before the part stops fitting.
     </p>
   </div>
 
   <div class="flex items-center gap-2.5">
     <span class="flex items-center justify-center w-5 h-5 rounded-full bg-emerald-100 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-[10px] font-mono font-black shrink-0">2</span>
-    <span class="text-[11px] font-mono font-black text-slate-500 dark:text-slate-400 uppercase tracking-widest">Act 2 &middot; Manufacturing Readiness</span>
+    <span class="text-[11px] font-mono font-black text-slate-500 dark:text-slate-400 uppercase tracking-widest">Next steps for the ring</span>
   </div>
 
   <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
     <div class="rounded-xl border border-dashed border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/20 p-4 flex flex-col items-start gap-2 opacity-70">
       <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
       <p class="text-xs font-bold text-slate-500 dark:text-slate-400">GD&amp;T drawing</p>
-      <p class="text-[11px] text-slate-400 dark:text-slate-500 leading-relaxed">Datums and feature control frames on a completed part. Coming soon.</p>
+      <p class="text-[11px] text-slate-400 dark:text-slate-500 leading-relaxed">I'd start by deciding how the ring sits on its mating part. That would tell me which surfaces to use as references for the hole pattern.</p>
     </div>
     <div class="rounded-xl border border-dashed border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/20 p-4 flex flex-col items-start gap-2 opacity-70">
       <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /></svg>
       <p class="text-xs font-bold text-slate-500 dark:text-slate-400">DFM / DFA review</p>
-      <p class="text-[11px] text-slate-400 dark:text-slate-500 leading-relaxed">Manufacturability critique and redesign notes. Coming soon.</p>
+      <p class="text-[11px] text-slate-400 dark:text-slate-500 leading-relaxed">I'd check how to hold the ring for drilling and whether a tool can reach all six fasteners once the parts are together.</p>
     </div>
     <div class="rounded-xl border border-dashed border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/20 p-4 flex flex-col items-center justify-center gap-1 opacity-60">
       <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" /></svg>
-      <p class="text-[11px] text-slate-400 dark:text-slate-500">More case studies coming</p>
+      <p class="text-xs font-bold text-slate-500 dark:text-slate-400">Fit check</p>
+      <p class="text-[11px] text-slate-400 dark:text-slate-500">I'd use the mating part and fastener sizes to work out how much misalignment the assembly could tolerate.</p>
     </div>
   </div>
 

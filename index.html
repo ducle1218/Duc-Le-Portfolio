@@ -3,241 +3,109 @@
 <head>
   <script>if(new URLSearchParams(location.search).get("performance")==="1"){const s=document.createElement("script");s.src="src/scripts/performance-probe.js";document.head.append(s)}</script>
   <meta charset="UTF-8">
-  <script>try{document.documentElement.classList.toggle("dark",localStorage.getItem("portfolio-theme-v2")!=="light")}catch(e){document.documentElement.classList.add("dark")}</script>
-  <style>
-    html,body{margin:0;background:#f4f7fb;color:#0f172a;font-family:'DM Sans',system-ui,-apple-system,sans-serif}
-    html.dark,html.dark body{background:#05070b;color:#f1f5f9}
-    .hidden,[hidden]{display:none!important}
-    .site-nav-shell{position:sticky;top:0;z-index:40;padding:14px 4vw 0}
-    .site-pill-nav{max-width:1380px;margin:0 auto;padding:9px 18px;border-radius:999px;display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid rgba(148,163,184,.15);background:rgba(255,255,255,.86)}
-    html.dark .site-pill-nav{background:rgba(10,14,22,.78)}
-    .brand-controls,.nav-links-group{display:flex;align-items:center;gap:14px}
-    .studio-brand{display:inline-flex;align-items:center;gap:11px;background:none;border:0;color:inherit;text-align:left;padding:0}
-    .studio-brand small{display:block;font-size:10px;opacity:.7}
-    .brand-monogram{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#0f172a;color:#f4f7fb;font-weight:700;font-size:11.5px;font-style:normal}
-    html.dark .brand-monogram{background:#f1f5f9;color:#05070b}
-    .tab-btn{background:none;border:0;color:#94a3b8;font:600 11px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;padding:6px 2px}
-    #btn-home{color:inherit}
-    .sculpture-hero{display:grid;grid-template-columns:.88fr 1.18fr;gap:4vw;padding:26px 5vw 20px;align-items:center;max-width:1520px;margin:auto;min-height:520px}
-    .hero-intro h1{font-size:clamp(54px,6.2vw,104px);font-weight:500;line-height:.95;letter-spacing:-.06em;margin:6px 0 20px}
-    .spotlight-image{width:100%;height:clamp(290px,28vw,430px);display:grid;place-items:center;background:transparent;border:0;position:relative}
-    .spotlight-image>img{max-width:92%;max-height:90%;object-fit:contain}
-    .spotlight-summary-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-    .-left-8{left:calc(var(--spacing,.25rem)*-8)}.bottom-2{bottom:calc(var(--spacing,.25rem)*2)}.top-0\.5{top:calc(var(--spacing,.25rem)*.5)}.left-\[9px\]{left:9px}.h-\[19px\]{height:19px}.w-\[19px\]{width:19px}.w-px{width:1px}.border-white{border-color:#fff}.dark\:border-slate-950:where(.dark,.dark *){border-color:var(--color-slate-950,#020617)}
-    @media(max-width:650px){.sculpture-hero{grid-template-columns:1fr}.site-pill-nav{border-radius:20px;flex-wrap:wrap}}
-  </style>
-  <link rel="preload" href="src/styles/site.min.css?v=20261220-1" as="style">
-  <link rel="stylesheet" href="src/styles/site.min.css?v=20261220-1" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="src/styles/site.min.css?v=20261220-1"></noscript>
-  <link rel="preload" href="src/assets/fonts/space-grotesk-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="src/assets/fonts/dm-sans-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <script>try { document.documentElement.classList.toggle("dark", localStorage.getItem("folio-theme") !== "light") } catch { document.documentElement.classList.add("dark") }</script>
+  <link rel="stylesheet" href="src/styles/site.min.css?v=20261104-1">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Duc Le | Mechanical Engineer</title>
+  <title>Duc Le | Mechanical Engineering</title>
   <link rel="alternate" type="application/json" href="data/portfolio.json" title="Public project facts">
   <link rel="alternate" type="text/markdown" href="data/portfolio.md" title="Readable project facts">
   <meta name="description" content="Portfolio of Duc Le, a mechanical engineering student specializing in CAD design and mechanical prototyping. Projects spanning VEX Robotics, launch vehicles, wind turbine systems, and embedded electronics.">
-  <script src="src/scripts/site.bundle.js?v=20261220-1" defer></script>
+  <link rel="stylesheet" href="src/styles/folio.css?v=scar-1">
+  <script src="src/scripts/site.bundle.js?v=folio-3" defer></script>
 </head>
-<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-200 font-sans antialiased min-h-screen flex flex-col">
-  <div class="contour-terrain" aria-hidden="true"></div>
-  <div class="portfolio-atmosphere" aria-hidden="true"></div>
-
-  <!-- Page-wide drafting-sheet texture: sits behind every tab -->
-
-  <!-- Header Navigation -->
-  <nav class="no-print sticky top-0 z-40 site-nav-shell">
-    <div class="site-pill-nav max-w-6xl mx-auto flex items-center justify-between gap-2">
-      <div class="brand-controls"><button class="studio-brand" onclick="switchTab('home')" aria-label="Duc Le home"><i class="brand-monogram" aria-hidden="true">DL</i><span>Duc Le<small>Mechanical engineering</small></span></button><button id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">Light mode ☀</button></div>
-      <div class="nav-links-group flex items-center gap-3 sm:gap-8 overflow-x-auto">
-        <button onclick="switchTab('home')" class="tab-btn font-mono text-xs sm:text-sm tracking-widest font-black uppercase text-rose-500 border-b-2 border-rose-500 py-1 whitespace-nowrap shrink-0" id="btn-home">Home</button>
-        <button onclick="switchTab('project')" class="tab-btn font-mono text-xs sm:text-sm tracking-widest font-black uppercase text-slate-500 border-b-2 border-transparent py-1 whitespace-nowrap shrink-0" id="btn-project">Projects</button>
-        <button onclick="switchTab('resume')" class="tab-btn font-mono text-xs sm:text-sm tracking-widest font-black uppercase text-slate-500 border-b-2 border-transparent py-1 whitespace-nowrap shrink-0" id="btn-resume">Resume</button>
-        <button onclick="switchTab('contact')" class="tab-btn font-mono text-xs sm:text-sm tracking-widest font-black uppercase text-slate-500 border-b-2 border-transparent py-1 whitespace-nowrap shrink-0" id="btn-contact">Contact</button>
-        <button id="nav-copy-email" type="button" class="nav-email-pill" data-copy-email="ducle12182007@gmail.com">Copy email</button>
-      </div>
-    </div>
-  </nav>
-
-
-  <!-- ======================== TAB: HOME ======================== -->
-  <div id="tab-home-content" class="tab-pane relative flex-1 flex flex-col">
-
-    <section id="hero-fold" class="sculpture-hero">
-      <div class="hero-intro">
-        <p class="sculpture-label"><span class="status-dot" aria-hidden="true"></span>DUC LE · RUTGERS MECHANICAL ENG.</p>
-        <h1>Ideas into<br><span>motion.</span></h1>
-        <div class="intro-bottom">
-          <p>Mechanical engineering student at Rutgers. Mechanisms, prototypes, and tested hardware.</p>
-          <div class="hero-cta-row">
-            <button class="sculpture-link" onclick="switchTab('project')">Explore work <span>↘</span></button>
-            <button class="hero-ghost-link" onclick="switchTab('resume')">Resume ↗</button>
+<body id="folio">
+  <header class="rail" id="top">
+    <a class="identity" href="index.html">
+      <span class="monogram" aria-hidden="true">DL</span>
+      <span>Duc Le<small>Mechanical engineering</small></span>
+    </a>
+    <button id="theme" type="button" aria-label="Switch to light mode">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M15 2a10 10 0 1 0 0 20q-8-2-8-10t8-10Z"/><g class="sun"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></g></svg>
+      <span>Dark mode</span>
+    </button>
+    <button id="menu-toggle" type="button" aria-label="Navigation menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+    <nav id="menu" aria-label="Main">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="projects.html">Projects</a>
+      <a target="_blank" rel="noopener" id="resume-download" href="src/assets/resume/Duc_Le_Resume.pdf">Resume</a>
+      <a href="#contact">Contact</a>
+      <button id="copy-email" aria-live="polite">Copy email</button>
+    </nav>
+  </header>
+  <main class="tab-pane" id="tab-home-content">
+    <section class="feature lead" id="work" aria-labelledby="intro-title">
+      <div class="frame spread">
+        <div class="story">
+          <p class="kicker">Rutgers University</p>
+          <h1 id="intro-title">Hi, I’m Duc<span>.</span></h1>
+          <p>I’m a mechanical engineering student who likes building things that move. I designed the chassis and intake for <a href="?project=box-6">Sprocket</a>, our VEX competition robot.</p>
+          <div class="actions">
+            <a href="projects.html">View projects <span aria-hidden="true">→</span></a>
+            <button type="button" data-inspect><svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7ZM3 7l9 5 9-5m-9 5v10"/></svg>Inspect in 3D</button>
           </div>
         </div>
+        <figure class="visual hero-visual">
+          <button class="render" data-inspect aria-label="Inspect Sprocket in 3D">
+            <img id="assembled" src="src/assets/images/capstone/sprocket-graphite.webp?v=staged" alt="Sprocket with a satin black frame, red sprockets and a chain intake" fetchpriority="high" width="1560" height="1560">
+            <video muted playsinline preload="none" id="sequence" aria-hidden="true"></video>
+          </button>
+          <figcaption class="transport" hidden>
+            <button id="play" aria-label="Play assembly"><svg viewBox="0 0 24 24"><path d="M6 4 20 12 6 20Z"/></svg></button>
+            <input type="range" id="progress" aria-label="Assembly progress" min="0" max="100" value="100">
+            <label for="progress">Assembly</label>
+          </figcaption>
+        </figure>
       </div>
-      <div class="project-console" role="region" aria-roledescription="carousel" aria-label="Selected engineering projects">
-        <div class="stage-orbit stage-orbit-outer" aria-hidden="true"></div>
-        <div class="stage-orbit stage-orbit-inner" aria-hidden="true"></div>
-        <button class="spotlight-image" id="spotlight-open" onclick="showProjectDetail('box-12')" aria-label="View Quadruped Robot project"><img id="spotlight-image" src="src/assets/images/optimized/quadruped-hero-640.webp" srcset="src/assets/images/optimized/quadruped-hero-640.webp 640w, src/assets/images/optimized/quadruped-hero-960.webp 960w, src/assets/images/optimized/quadruped-hero-1280.webp 1280w" sizes="(max-width: 650px) 90vw, 43vw" width="1727" height="911" decoding="async" alt="Quadruped robot" fetchpriority="high"><span class="image-open">Inspect <i aria-hidden="true">↗</i></span></button>
-        <div class="spotlight-footer">
-          <div class="spotlight-caption" aria-live="off" aria-atomic="true"><span class="sculpture-label" id="spotlight-tag">ROBOTICS / PROTOTYPE IN PROGRESS</span><h2 id="spotlight-title">Quadruped Robot</h2><p id="spotlight-summary" class="spotlight-summary-hidden">A collaborative quadruped prototype developed through CAD revisions, printed parts, and assembly fit checks.</p></div>
-          <div class="spotlight-controls-bar"><span id="spotlight-count">01 / 04</span><button id="spotlight-toggle" class="spotlight-toggle" aria-label="Pause project rotation" aria-pressed="false"><i aria-hidden="true">Ⅱ</i></button></div>
+    </section>
+    <div class="frame previews">
+      <section class="feature" id="quadruped" aria-labelledby="quad-title">
+        <div class="story">
+          <h2 id="quad-title"><a href="?project=box-12">Folding quadruped <span aria-hidden="true">↗</span></a></h2>
+          <p>I wanted all four legs to fold under the robot so it could start in the same position each time.</p>
         </div>
-        <div class="spotlight-select" aria-label="Choose spotlight project"><button aria-pressed="true" data-spotlight="0"><span>01</span>Quadruped<i class="spotlight-progress" aria-hidden="true"></i></button><button aria-pressed="false" data-spotlight="1"><span>02</span>Volumetric<i class="spotlight-progress" aria-hidden="true"></i></button><button aria-pressed="false" data-spotlight="2"><span>03</span>FEA<i class="spotlight-progress" aria-hidden="true"></i></button><button aria-pressed="false" data-spotlight="3"><span>04</span>VEX<i class="spotlight-progress" aria-hidden="true"></i></button></div>
-      </div>
-      <button id="motion-toggle" hidden aria-pressed="false">Pause animation</button>
-    </section>
-    <section class="proof-strip" aria-label="Engineering snapshot">
-      <div class="proof-item"><span class="proof-num">12</span><strong>Hardware builds</strong></div>
-      <div class="proof-item"><span class="proof-num">04</span><strong>CAD &amp; FEA tools</strong></div>
-      <div class="proof-item"><span class="proof-num">256<abbr>mm</abbr></span><strong>FDM print envelope</strong></div>
-      <div class="proof-item"><span class="proof-num">60<abbr>pts</abbr></span><strong>VEX match trial</strong></div>
-    </section>
-    <div class="discipline-strip" aria-hidden="true"></div>
-    <section id="featured-projects-section" class="studio-section">
-      <div class="section-heading"><div><p class="sculpture-label">SELECTED WORK</p><h2>Engineering in practice.</h2></div><button class="studio-button" onclick="switchTab('project')">All 12 projects <span>↗</span></button></div>
-      <div id="home-project-list"></div>
-    </section>
-    <section class="workbench-section">
-      <div class="workbench-header">
-        <div><p class="studio-eyebrow">02 / LIVE DEMONSTRATION</p><h2>From CAD iteration to physical hardware.</h2></div>
-        <button class="studio-button" onclick="showProjectDetail('box-12')">Explore iterations <span>↗</span></button>
-      </div>
-      <div class="demo-bento">
-        <figure class="demo-tile demo-tile--wide workbench-film">
-          <video id="hero-bg-video" muted loop playsinline preload="none" poster="src/assets/video/Portfolio_Background_Video_poster.jpg" aria-label="Competition robot in action"><source data-src="src/assets/video/Portfolio_Background_Video.mp4" type="video/mp4"></video>
-          <div class="film-controls"><button id="film-toggle" aria-label="Play robot build video">Play film <span>▶</span></button><button id="film-sound" aria-pressed="false">Unmute sound</button></div>
-          <figcaption><span>COMPETITION ROBOT</span><span>VEX PUSHBACK · LIVE TEST</span></figcaption>
+        <figure class="visual comparison">
+          <div class="views">
+            <img src="src/assets/images/optimized/quadruped-hero-1280.webp" alt="The four legs folded into the chassis in CAD" loading="lazy">
+            <img class="physical" src="src/assets/images/quadruped-robot/assembled-prototype.webp" alt="Four-leg printed prototype during a static check" loading="lazy" hidden>
+          </div>
+          <figcaption><button aria-pressed="true">Folded CAD</button><button aria-pressed="false">Prototype</button></figcaption>
         </figure>
-        <figure class="demo-tile demo-cad-loop">
-          <video id="demo-cad-video" muted loop playsinline preload="none" poster="src/assets/video/cad-evolution/upper-leg-support.webp" aria-label="Upper leg CAD evolution across 6 STEP exports"><source data-src="src/assets/video/cad-evolution/upper-leg-support.mp4" type="video/mp4"></video>
-          <figcaption><span>CAD EVOLUTION</span><span>6 STEP REVISIONS</span></figcaption>
+      </section>
+      <section class="feature" id="display" aria-labelledby="display-title">
+        <div class="story">
+          <h2 id="display-title"><a href="?project=box-7">Volumetric display <span aria-hidden="true">↗</span></a></h2>
+          <p>I’m designing a rotor that spins 20 strips of LEDs to draw an image in midair.</p>
+        </div>
+        <figure class="visual comparison">
+          <div class="views">
+            <img src="src/assets/images/optimized/volumetric-display-hero-960.webp" loading="lazy" alt="Swept-volume display with horizontal arms and a ventilated cylindrical base">
+            <img class="physical" src="src/assets/images/volumetric-display/arm-simulation.webp" loading="lazy" alt="Preliminary stress study of a display arm" hidden>
+          </div>
+          <figcaption><button aria-pressed="true">Rotor CAD</button><button aria-pressed="false">Stress study</button></figcaption>
         </figure>
-        <button type="button" onclick="showProjectDetail('box-12')" class="demo-tile bench-snap"><img src="src/assets/images/quadruped-robot/standing-prototype.webp" alt="Printed quadruped robot prototype" loading="lazy" decoding="async"><span>QUADRUPED · PRINTED FIT CHECK ↗</span></button>
-        <button type="button" onclick="showProjectDetail('box-6')" class="demo-tile bench-snap"><img src="src/assets/images/capstone/sprocket_final_robot_angle_2.jpg" alt="VEX Pushback competition robot" loading="lazy" decoding="async"><span>SPROCKET · PNEUMATIC INTAKE ↗</span></button>
-      </div>
-    </section>
-    <section class="studio-contact-cta"><div class="contact-flow" aria-hidden="true"><svg viewBox="0 0 1000 500" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
-  <defs>
-    <linearGradient id="contact-flow-fade" x1="0" y1="0" x2="1000" y2="0" gradientUnits="userSpaceOnUse">
-      <stop stop-color="white" stop-opacity="0"/>
-      <stop offset=".12" stop-color="white"/>
-      <stop offset=".86" stop-color="white"/>
-      <stop offset="1" stop-color="white" stop-opacity="0"/>
-    </linearGradient>
-    <mask id="contact-flow-mask"><rect width="1000" height="500" fill="url(#contact-flow-fade)"/></mask>
-    <linearGradient id="contact-airfoil-surface" x1="370" y1="155" x2="580" y2="340" gradientUnits="userSpaceOnUse">
-      <stop style="stop-color:var(--contact-wing-top)"/>
-      <stop offset="1" style="stop-color:var(--contact-wing-bottom)"/>
-    </linearGradient>
-    <path id="contact-stream-01" pathLength="1000" d="M-20 88 C205 89 286 64 432 62 S772 76 1020 78"/>
-    <path id="contact-stream-02" pathLength="1000" d="M-20 117 C201 117 278 83 425 81 S774 100 1020 105"/>
-    <path id="contact-stream-03" pathLength="1000" d="M-20 146 C178 147 280 102 421 100 S774 125 1020 132"/>
-    <path id="contact-stream-04" pathLength="1000" d="M-20 175 C158 178 263 128 402 121 S768 154 1020 161"/>
-    <path id="contact-stream-05" pathLength="1000" d="M-20 204 C167 211 223 158 380 145 S750 182 1020 194"/>
-    <path id="contact-stream-06" pathLength="1000" d="M-20 233 C154 250 188 198 346 176 S756 214 1020 227"/>
-    <path id="contact-stream-07" pathLength="1000" d="M-20 282 C135 286 125 364 264 378 S770 278 1020 265"/>
-    <path id="contact-stream-08" pathLength="1000" d="M-20 311 C124 315 121 384 269 397 S765 314 1020 302"/>
-    <path id="contact-stream-09" pathLength="1000" d="M-20 340 C125 348 128 406 278 417 S761 350 1020 339"/>
-    <path id="contact-stream-10" pathLength="1000" d="M-20 369 C129 381 148 426 294 436 S772 389 1020 377"/>
-    <path id="contact-stream-11" pathLength="1000" d="M-20 398 C147 418 168 445 318 453 S791 425 1020 414"/>
-    <path id="contact-stream-12" pathLength="1000" d="M-20 427 C160 449 200 463 344 469 S815 460 1020 451"/>
-  </defs>
-  <g mask="url(#contact-flow-mask)">
-    <g class="cf-stream">
-      <use href="#contact-stream-01"/><use href="#contact-stream-02"/>
-      <use href="#contact-stream-03"/><use href="#contact-stream-04"/>
-      <use href="#contact-stream-05"/><use href="#contact-stream-06"/>
-      <use href="#contact-stream-07"/><use href="#contact-stream-08"/>
-      <use href="#contact-stream-09"/><use href="#contact-stream-10"/>
-      <use href="#contact-stream-11"/><use href="#contact-stream-12"/>
-    </g>
-    <g>
-      <use class="cf-streak" href="#contact-stream-03"/>
-      <use class="cf-streak" href="#contact-stream-05"/>
-      <use class="cf-streak" href="#contact-stream-08"/>
-      <use class="cf-streak" href="#contact-stream-10"/>
-    </g>
-  </g>
-  <g>
-    <path class="cf-wing" d="M210 330 C216 267 351 285 605 347 L855 187 C601 125 466 107 460 170 Z"/>
-    <g class="cf-rib">
-      <path d="M241.25 310 C247.25 247 382.25 265 636.25 327"/>
-      <path d="M272.5 290 C278.5 227 413.5 245 667.5 307"/>
-      <path d="M303.75 270 C309.75 207 444.75 225 698.75 287"/>
-      <path d="M335 250 C341 187 476 205 730 267"/>
-      <path d="M366.25 230 C372.25 167 507.25 185 761.25 247"/>
-      <path d="M397.5 210 C403.5 147 538.5 165 792.5 227"/>
-      <path d="M428.75 190 C434.75 127 569.75 145 823.75 207"/>
-    </g>
-    <g class="cf-seam">
-      <path d="M238 293 L488 133"/>
-      <path d="M298 292 L548 132"/>
-      <path d="M389 304 L639 144"/>
-      <path d="M494 323 L744 163"/>
-    </g>
-    <path class="cf-wing-face" d="M210 330 C216 267 351 285 605 347 C408 343 237 370 210 330 Z"/>
-    <path class="cf-rib" d="M225 328 C250 303 370 312 565 343"/>
-  </g>
-</svg>
-</div><p class="studio-eyebrow">03 / CAREER OPPORTUNITIES</p><h2>Let’s build<br><em>what comes next.</em></h2><button onclick="switchTab('contact')" class="contact-orbit"><span>Let&#8217;s talk</span><span aria-hidden="true">&#8599;</span><small>Discuss an engineering opportunity</small></button><p>Seeking mechanical engineering internships and hands-on opportunities.<br>Let’s talk about how I could contribute to your team.</p></section>
+      </section>
+    </div>
+    <div class="frame more"><a href="projects.html">View all 13 projects <span>→</span></a></div>
+    <dialog id="inspector" aria-label="Sprocket assembly">
+      <button class="close" aria-label="Close assembly">×</button>
+      <div class="viewer">
+  <div class="cap"><a href="index.html?project=box-6">Sprocket <span> / VEX Pushback</span> ↗</a><span id="mode">Photo</span></div>
+  <div class="window">
+   <div id="stage"><img src="src/assets/images/capstone/view-0.webp" alt="Sprocket CAD model"></div>
+   <img class="real" loading="lazy" src="src/assets/images/capstone/sprocket_final_robot_angle_2.jpg" alt="Sprocket on the competition field">
+   <div class="scan"></div>
+   <button id="reveal">Reveal CAD　→</button>
   </div>
+  <div class="mix"><button id="photo">Photo</button><input type="range" aria-label="Photo to CAD comparison" id="wipe" min="0" max="100" value="0"><button id="cad">3D CAD</button></div>
+  <div class="tools" hidden><label>Explode<input type="range" id="explode" min="0" max="100" value="0"></label><button id="film">Play assembly</button></div>
+  <span id="hint" role="status"></span>
+ </div>
 
-  <!-- ======================== TAB: RESUME ======================== -->
-  <div id="tab-resume-content" class="tab-pane hidden flex-1 max-w-[95vw] mx-auto px-6 py-12 space-y-8">
-    <div class="no-print flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800 p-6 rounded-2xl shadow-xs">
-      <div>
-        <h1 class="text-2xl font-black text-slate-900 dark:text-white tracking-tight">Professional Resume</h1>
-      </div>
-      <div class="flex flex-wrap items-center gap-3">
-        <a id="resume-download" href="src/assets/resume/Duc_Le_Resume.pdf" download="Duc_Le_Resume.pdf" class="px-5 py-2.5 bg-rose-500 hover:bg-rose-600 text-white text-xs font-black uppercase font-mono rounded-xl shadow-md cursor-pointer transition-all active:scale-95 flex items-center gap-2">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
-          <span>Download Resume PDF</span>
-        </a>
-      </div>
-    </div>
-
-    <div id="resume-preview" class="live-resume-paper" aria-busy="true" aria-label="Duc Le resume">
-      <p class="resume-status" role="status">Loading resume…</p>
-      <div class="resume-pages"></div>
-    </div>
-    <noscript><p><a href="src/assets/resume/Duc_Le_Resume.pdf">Open or download the resume PDF</a>.</p></noscript>
-
-  </div>
-
-  <!-- ======================== TAB: PROJECT ======================== -->
-  <div id="tab-project-content" class="tab-pane hidden flex-1 max-w-[95vw] xl:max-w-7xl mx-auto px-6 py-12 space-y-10">
-    <div class="project-page-heading">
-      <p class="project-eyebrow">THE BUILDS. THE EXPERIMENTS. THE PROCESS.</p>
-      <h1 class="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white">The project <em>archive.</em></h1>
-      <p class="project-page-intro">Robotics, mechanisms, and ideas brought into the physical world.<br>Pick a project. Follow the process.</p>
-    </div>
-
-    <div class="project-stage-filter"><label for="project-stage">Project stage</label><select id="project-stage" onchange="filterProjects()"><option value="ALL">All stages</option><option value="College">College</option><option value="High school">High school</option></select><span id="project-count" role="status">12 projects</span></div>
-    <div class="project-filter-bar flex flex-wrap items-center gap-2">
-      <button onclick="filterProjects('ALL')" aria-pressed="true" class="proj-filter-btn px-4 py-2 bg-rose-500 text-white font-mono text-xs uppercase rounded-xl">ALL</button>
-      <button onclick="filterProjects('INTERNSHIPS')" aria-pressed="false" class="proj-filter-btn px-4 py-2 bg-white dark:bg-slate-900 border font-mono text-xs uppercase rounded-xl text-slate-500">INTERNSHIPS</button>
-      <button onclick="filterProjects('PERSONAL')" aria-pressed="false" class="proj-filter-btn px-4 py-2 bg-white dark:bg-slate-900 border font-mono text-xs uppercase rounded-xl text-slate-500">PERSONAL</button>
-      <button onclick="filterProjects('STUDENT TEAMS')" aria-pressed="false" class="proj-filter-btn px-4 py-2 bg-white dark:bg-slate-900 border font-mono text-xs uppercase rounded-xl text-slate-500">STUDENT TEAMS</button>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-start" id="projects-grid">
-    </div>
-    <div id="projects-empty-state" class="hidden text-center py-12 text-sm text-slate-400 dark:text-slate-500 font-mono">
-      No projects match these filters. Try another stage or category.
-    </div>
-
-    <div class="no-print text-center pt-4">
-      <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="group relative px-8 py-3.5 bg-[#ff1756] hover:bg-[#ff1756]/90 text-white font-mono text-[10px] font-black uppercase tracking-wider rounded-full shadow-lg shadow-[#ff1756]/20 hover:shadow-[#ff1756]/40 hover:scale-103 active:scale-97 transition-all cursor-pointer inline-flex items-center gap-2 border-0">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18" /></svg>
-        <span>BACK TO TOP</span>
-      </button>
-    </div>
-  </div>
-
-  <!-- ======================== TAB: PROJECT DETAIL ======================== -->
+    </dialog>
+  </main>
   <div id="tab-project-detail-content" class="tab-pane hidden max-w-[95vw] xl:max-w-7xl mx-auto px-6 py-12 space-y-10">
     <div class="no-print text-left">
-      <button onclick="hideProjectDetail()" class="group relative px-8 py-3.5 bg-[#ff1756] hover:bg-[#ff1756]/90 text-white font-mono text-[10px] font-black uppercase tracking-wider rounded-full shadow-lg shadow-[#ff1756]/20 hover:shadow-[#ff1756]/40 hover:scale-103 active:scale-97 transition-all cursor-pointer flex items-center gap-2 w-fit border-0">
+      <button onclick="location.href='projects.html'" class="group relative px-8 py-3.5 bg-[#ff1756] hover:bg-[#ff1756]/90 text-white font-mono text-[10px] font-black uppercase tracking-wider rounded-full shadow-lg shadow-[#ff1756]/20 hover:shadow-[#ff1756]/40 hover:scale-103 active:scale-97 transition-all cursor-pointer flex items-center gap-2 w-fit border-0">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
         <span>BACK TO PROJECTS</span>
       </button>
@@ -253,22 +121,25 @@
   </div>
 
   <!-- ======================== TAB: CONTACT ======================== -->
-  <div id="tab-contact-content" class="tab-pane hidden flex-1 max-w-[95vw] xl:max-w-[90rem] mx-auto px-6 py-12 space-y-12">
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-[6.5rem] bg-white dark:bg-slate-900 border rounded-3xl p-6 sm:p-8 md:p-12 relative shadow-2xl">
-      <div class="space-y-6 relative z-10">
-        <h2 class="text-3xl font-black text-slate-900 dark:text-white">Let’s Talk</h2>
+
+  <footer class="frame" id="contact">
+    <h2>Get in touch<span>.</span></h2>
+    <p>Mechanical engineering student at Rutgers. Seeking mechanical engineering internships and hands-on opportunities.</p>
+    <a href="mailto:ducle12182007@gmail.com">ducle12182007@gmail.com ↗</a>
+    <a href="https://www.linkedin.com/in/duc-le-35a330412/">LinkedIn ↗</a>
+    <details><summary>Send a message</summary>
         <div id="contact-form-container">
           <form id="contact-form" onsubmit="handleStaticContactSubmit(event)" class="space-y-4">
             <div>
-              <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">Your Name *</label>
+              <label for="contact-name" class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">Your Name *</label>
               <input type="text" id="contact-name" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-hidden focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500 text-sm" placeholder="Your Name" />
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">Email *</label>
+              <label for="contact-email" class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">Email *</label>
               <input type="email" id="contact-email" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-hidden focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500 text-sm" placeholder="your.email@example.com" />
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">Message *</label>
+              <label for="contact-message" class="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">Message *</label>
               <textarea rows="4" id="contact-message" required class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-white focus:outline-hidden focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500 text-sm" placeholder="Your Message"></textarea>
             </div>
 
@@ -277,78 +148,9 @@
             <button type="submit" id="contact-submit-btn" class="w-full bg-[#ff1756] hover:bg-[#e0104a] text-white font-mono uppercase text-xs py-3 rounded-xl font-black tracking-widest transition-all cursor-pointer">
               SEND MESSAGE
             </button>
-          </form>
-        </div>
-      </div>
-
-      <div class="flex flex-col justify-between border-t-2 md:border-t-0 md:border-l-2 border-slate-100 dark:border-slate-800 pt-8 md:pt-0 md:pl-10 relative z-10">
-        <div class="space-y-6">
-          <span class="font-mono text-xs font-black text-rose-500 uppercase tracking-widest">
-            CONTACT CHANNELS
-          </span>
-          <h2 class="text-3xl font-black text-slate-900 dark:text-white tracking-tight">
-            Contact Info
-          </h2>
-
-          <div class="space-y-4">
-            <div class="flex items-center gap-3">
-              <div class="w-9 h-9 rounded-xl bg-rose-50 dark:bg-rose-950/20 border border-rose-100 dark:border-rose-900/50 flex items-center justify-center text-[#ff1756]">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
-              </div>
-              <div>
-                <p class="text-[10px] font-mono text-slate-400 uppercase">Email Me Directly</p>
-                <a href="mailto:ducle12182007@gmail.com" target="_blank" rel="noopener noreferrer" class="text-sm font-extrabold text-slate-900 dark:text-white hover:text-rose-500 transition-colors">
-                  ducle12182007@gmail.com
-                </a>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-3">
-              <div class="w-9 h-9 rounded-xl bg-rose-50 dark:bg-rose-950/20 border border-rose-100 dark:border-rose-900/50 flex items-center justify-center text-[#ff1756]">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z" /><circle cx="4" cy="4" r="2" /></svg>
-              </div>
-              <div>
-                <p class="text-[10px] font-mono text-slate-400 uppercase">Connect on LinkedIn</p>
-                <a href="https://www.linkedin.com/in/duc-le-35a330412/" target="_blank" rel="noopener noreferrer" class="text-sm font-extrabold text-slate-900 dark:text-white hover:text-rose-500 transition-colors">
-                  linkedin.com/in/duc-le
-                </a>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-3">
-              <div class="w-9 h-9 rounded-xl bg-rose-50 dark:bg-rose-950/20 border border-rose-100 dark:border-rose-900/50 flex items-center justify-center text-[#ff1756]">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" /></svg>
-              </div>
-              <div>
-                <p class="text-[10px] font-mono text-slate-400 uppercase">Source Code Repositories</p>
-                <a href="https://github.com/ducle1218" target="_blank" rel="noopener noreferrer" class="text-sm font-extrabold text-slate-900 dark:text-white hover:text-rose-500 transition-colors">
-                  github.com/ducle1218
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-    <div class="text-center">
-      <button onclick="switchTab('home')" class="bg-[#ff1756] text-white font-mono uppercase tracking-widest px-12 py-3 rounded-full text-xs font-bold">HOME</button>
-    </div>
-  </div>
-
-  <footer class="no-print border-t border-slate-100 dark:border-slate-900 text-center py-8 text-[10px] font-mono text-slate-400">
-    <p>Duc Le © 2026 <span class="footer-note">Mechanical engineering · Rutgers University</span></p>
+          </form></div>
+    </details>
   </footer>
-
-
-
-
-
-  <!-- CSWA CAD 3D preview: Three.js + STLLoader + OrbitControls (pinned r128, classic global builds).
-       These are now LAZY-LOADED (see loadThreeJsThenRun below) instead of being fetched on every
-       single page load — most visitors never click "View 3D", so there's no reason to make everyone
-       download ~600KB+ of 3D engine JS up front. -->
-
-
+  <script src="src/scripts/studio.js?v=staged" defer></script>
 </body>
 </html>

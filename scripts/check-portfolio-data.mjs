@@ -55,4 +55,4 @@ linkContext.window.updateProjectUrl(null);
 assert.equal(linkContext.location.href,'https://example.test/portfolio/?lang=en','Leaving project detail clears its deep link');
 linkContext.window.updateProjectUrl('box-12');
 assert.equal(new URL(linkContext.location.href).searchParams.get('project'),'box-12');
-console.log('PASS: 12 sourced project records; schema, evidence, freshness, shared cards/spotlight, resume fingerprint, and unsafe-claim regressions.');
+console.log('PASS: all sourced project records; schema, evidence, freshness, shared cards/spotlight, resume fingerprint, and unsafe-claim regressions.');

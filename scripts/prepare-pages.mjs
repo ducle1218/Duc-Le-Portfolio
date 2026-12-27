@@ -43,8 +43,10 @@ async function include(source) {
   return true;
 }
 
-await copyFile(join(root, 'index.html'), join(destination, 'index.html'));
-for (const name of ['data', 'src', 'resume', 'generator', 'applications']) {
+for (const page of ['index.html', 'lab.html', 'projects.html']) {
+  await copyFile(join(root, page), join(destination, page));
+}
+for (const name of ['data', 'src', 'resume', 'applications']) {
   await cp(join(root, name), join(destination, name), {
     recursive: true, force: false, errorOnExist: true, dereference: false, filter: include,
   });

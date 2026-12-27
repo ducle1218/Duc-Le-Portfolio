@@ -40,7 +40,7 @@ assert.equal(bundled.state,'bundled');assert.deepEqual(bundled.knowledge,knowled
 for(const [question,expected] of [
  ['How have you used CAD on an engineering project?',/Onshape|SolidWorks/],
  ['Tell us about a team project.',/assembly/],
- ['Give an example of testing.',/13.7 seconds/],
+ ['Give an example of testing.',/13\.65 seconds/],
  ['Describe a design constraint.',/printable|envelope/],
  ['Describe your technical documentation.',/notebook/i],
  ['What skills would you bring to this internship?',/Arduino/],

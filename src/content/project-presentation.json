@@ -114,5 +114,14 @@
     "imageWidth": 640,
     "imageHeight": 480,
     "imageFit": "cover"
+  },
+  "box-13": {
+    "icon": "orbit",
+    "iconImage": "",
+    "image": "src/assets/images/scar/c2c-912.webp",
+    "imageSet": "src/assets/images/scar/c2c-912.webp 1680w",
+    "imageWidth": 1680,
+    "imageHeight": 1120,
+    "imageFit": "cover"
   }
 }

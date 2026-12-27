@@ -1,3 +1,7 @@
 /node_modules/
 /src/vendor/pdfjs/
 /_site/
+/applications/
+/generator/
+/output.css
+/src/scripts/local-projects.generated.js

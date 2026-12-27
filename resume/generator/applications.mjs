@@ -254,7 +254,7 @@ async function originalDescription(job){
  if(job.description)return job.description;
  const response=await fetch('../../data/jobs.json',{signal:AbortSignal.timeout(15000)});if(response.ok){const feed=await response.json();const found=feed.jobs?.find(j=>canonical(j.url)===canonical(job.url));if(found)return found.description;}
  if(connected()){let cursor='',seen=new Set();do{const page=await cloudRequest('/jobs'+(cursor?'?cursor='+encodeURIComponent(cursor):''));const found=page.jobs.find(j=>canonical(j.url)===canonical(job.url));if(found)return found.description;cursor=page.nextCursor||'';if(seen.has(cursor))break;seen.add(cursor);}while(cursor);}
- throw new Error('The saved posting text is no longer available. Import its link again, or paste its description in the resume section.');
+ throw new Error('The saved posting text is no longer available. Import the posting link again.');
 }
 async function openApplication(job){
  if(dialog){dialog.focus();return;}const postingKey=value=>{

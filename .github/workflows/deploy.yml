@@ -36,12 +36,13 @@ jobs:
 
       - name: Build CSS
         run: |
-          npx @tailwindcss/cli -i ./input.css -o ./output.css --minify
+          npx @tailwindcss/cli -i ./src/styles/input.css -o ./output.css --minify
           node scripts/build-site-css.mjs
           node scripts/build-site-js.mjs
           node scripts/check-loading.mjs
           node scripts/check-spotlight.mjs
           node scripts/check-portfolio-data.mjs
+          node scripts/build-studio-route.mjs
           node scripts/check-resume-generator.mjs
           node scripts/build-application-helper.mjs
           node scripts/check-portfolio-answers.mjs

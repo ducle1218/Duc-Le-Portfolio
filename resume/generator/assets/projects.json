@@ -346,7 +346,7 @@
         },
         {
           "id": "box-8-load-test",
-          "text": "The team’s tower held 45 lb before failure, while visible bending at 67 N left the stated 100 N criterion unmet.",
+          "text": "The tower first bent visibly at 67 N and failed at 45 lb. The team estimated about ¼ inch of deflection at 100 N by eye.",
           "owner": "team",
           "state": "tested"
         },
@@ -430,7 +430,7 @@
         },
         {
           "id": "box-10-gutter-tests",
-          "text": "Five trials over a 33-inch course averaged about 13.7 seconds, compared with the recorded 33.07-second baseline.",
+          "text": "Five trials over a 33-inch course averaged 13.65 seconds, compared with the recorded 33.07-second baseline.",
           "owner": "individual",
           "state": "tested"
         }

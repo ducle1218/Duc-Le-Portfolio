@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duc Le — Mechanical design studies</title>
+<link rel="stylesheet" href="src/styles/lab.css">
+<body>
+<header><a class="brand" href="index.html">Duc Le</a><span>Mechanical Engineering<br>Rutgers University</span><a href="#projects">Projects</a><a href="src/assets/resume/Duc_Le_Resume.pdf">Résumé ↗</a><a href="mailto:ducle12182007@gmail.com">Contact</a></header>
+<nav aria-label="Design demos"><a href="#drive">01　Motion</a><a href="#build">02　Assembly</a><a href="#test">03　Testing</a></nav>
+<main>
+<section id="drive">
+ <div class="copy"><small>Interactive study　 /　 Power transmission</small>
+ <h1>Inside the<br><em>gearbox.</em></h1>
+ <p>One input, three planets, a fixed outer ring. Turn the sun gear and watch the carrier slow the output by a factor of 3.5.</p>
+ <div class="readings"><div>Sun · 24 teeth<b id="in"></b></div><div>Carrier output<b id="out"></b></div></div>
+ <label>Drive speed <input type="range" min="-70" max="70" value="24" id="speed"></label>
+ <button id="pause">Pause</button><button id="trace">Show pitch circles</button></div>
+ <canvas id="gears" width="1300" height="1300" aria-label="Animated planetary gearbox with three orbiting pinions"></canvas>
+</section>
+<section id="build" hidden>
+ <div class="copy"><small>VEX Pushback　 /　 Team of four</small><h1>Sprocket</h1>
+ <p>I led chassis and intake design in Onshape. I developed the pneumatic tongue and revised the sensor mounts to fit the tracking hardware.</p>
+ <label>Assembly separation<input type="range" min="0" max="100" value="0" id="explode"></label>
+ <button id="film">Replay sequence</button><a href="index.html?project=box-6">Project notes ↗</a>
+ </div>
+ <div id="stage"><img src="src/assets/images/capstone/view-0.webp" alt="Sprocket CAD assembly"><small id="hint">Loading CAD…</small></div>
+</section>
+<section id="test" hidden>
+ <div class="copy"><small>Experimental design　 /　 Marine propulsion</small><h1>Running<br><em>straight.</em></h1>
+ <p>I added twin straw extensions to a class-built boat to keep it on course. Over 33 inches, the redesign cut average travel time by <strong>about 59%</strong>.</p>
+ <a href="index.html?project=box-10">See the redesign ↗</a></div>
+ <div class="tank"><small>33 in course　 /　 time comparison</small>
+ <div class="lane">Original <b>33.07 s</b><div><i></i></div></div>
+ <div class="lane">Redesign <b id="time"></b><div><i></i></div></div>
+ <label>Compare run<select id="trial"><option>Five-run mean</option></select></label><button id="play">Replay at 5×</button>
+ <p>Timing simulation using measured finish times. Motion assumes constant speed.</p></div>
+</section>
+</main>
+<footer id="projects"><h2>Project archive</h2></footer>
+<script src="src/scripts/project-catalog.generated.js"></script>
+<script src="src/scripts/lab.js"></script>
+</body></html>

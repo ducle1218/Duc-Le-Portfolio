@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "reviewedOn": "2026-11-05",
+  "reviewedOn": "2026-12-26",
   "reviewBasis": "existing-public-portfolio",
   "projects": [
     {
@@ -10,7 +10,7 @@
       "category": "PERSONAL",
       "dateLabel": "Oct 2026 — Present",
       "location": "Collaborative Build",
-      "summary": "A collaborative quadruped prototype developed through CAD revisions, printed parts, and assembly fit checks.",
+      "summary": "I wanted all four legs to fold under the robot so it could start in the same position each time.",
       "completionState": "prototype-in-progress",
       "ownership": {
         "individual": [
@@ -38,8 +38,8 @@
         },
         {
           "name": "3D Printing",
-          "usage": "Printed fit checks and a mirrored support reprint; printer operator is not identified.",
-          "owner": "unclear",
+          "usage": "Mirrored and reprinted the upper leg support to fit the left side.",
+          "owner": "individual",
           "evidenceIds": [
             "box-12-printing"
           ]
@@ -121,32 +121,32 @@
         {
           "id": "box-12-role",
           "path": "src/content/projects/box-12.html",
-          "quote": "My work focuses on Onshape modeling, assembly clearances, and print-efficient revisions. I recreated the initial body and head from teammate Ethan’s SolidWorks dimensions, then developed the changes shown here."
+          "quote": "Ethan sent me the SolidWorks dimensions for the body and head. I recreated both in Onshape so we could work on the same assembly. I was responsible for getting the servos to line up, making the parts easier to print and figuring out how all four legs could fold underneath."
         },
         {
           "id": "box-12-body",
           "path": "src/content/projects/box-12.html",
-          "quote": "Increased body length from 160 to 225 mm while simplifying the frame for continued prototyping."
+          "quote": "I lengthened the body from 160 to 225 mm and removed some of the material we didn’t need for a fit check."
         },
         {
           "id": "box-12-leg",
           "path": "src/content/projects/box-12.html",
-          "quote": "Reduced the link from 143 to 135 mm so the legs fit without further lengthening the body."
+          "quote": "I shortened the upper leg from 143 to 135 mm so I could still print the body flat."
         },
         {
           "id": "box-12-hardware",
           "path": "src/content/projects/box-12.html",
-          "quote": "The notebook later records all four legs attached and one leg actuated."
+          "quote": "By October 5, we had all four legs attached and I got one leg moving."
         },
         {
           "id": "box-12-folding",
           "path": "src/content/projects/box-12.html",
-          "quote": "Latest CAD configuration shows all four legs packaged below the body. Physical folding validation is next."
+          "quote": "The four legs fit under the body in Onshape. I still need to check the full fold on the printed robot."
         },
         {
           "id": "box-12-printing",
           "path": "src/content/projects/box-12.html",
-          "quote": "A right-hand support did not fit the left side. Mirroring and reprinting corrected the mismatch."
+          "quote": "The holes on the right-hand support wouldn’t line up on the left. I mirrored the part in Onshape and printed it again."
         }
       ],
       "limitations": [
@@ -167,7 +167,7 @@
       "category": "PERSONAL",
       "dateLabel": "Aug 2026 — Present",
       "location": "Collaborative Build",
-      "summary": "Mechanical CAD and preliminary structural studies for a swept-volume display.",
+      "summary": "My first rotor spun in CAD, but I hadn’t figured out how to attach it to the shaft. I ended up designing 20 snap-in arms.",
       "completionState": "cad-and-preliminary-analysis",
       "ownership": {
         "individual": [
@@ -281,27 +281,27 @@
         {
           "id": "box-7-rotor",
           "path": "src/content/projects/box-7.html",
-          "quote": "Twenty radial supports replace the broad rotating wall in the revised CAD model."
+          "quote": "I replaced the wall with 20 radial arms in SolidWorks. I expect less drag with the gaps between them, but I haven’t measured it yet."
         },
         {
           "id": "box-7-arm",
           "path": "src/content/projects/box-7.html",
-          "quote": "The arm plot reports about 23 psi peak stress under a modeled 0.28 lbf load. Three support arms approximate the center constraint."
+          "quote": "I had trouble mating the arm to the shaft in the simulation, so I approximated the support with three arms. Under an estimated 0.28 lbf load, the model showed about 23 psi of peak stress."
         },
         {
           "id": "box-7-shaft",
           "path": "src/content/projects/box-7.html",
-          "quote": "The notebook specifies approximately 4,500°/s for the shaft model."
+          "quote": "I used 4,500°/s as the input for the shaft simulation. I haven’t run a physical rotor at that speed."
         },
         {
           "id": "box-7-status",
           "path": "src/content/projects/box-7.html",
-          "quote": "The notebook does not yet document a functioning display."
+          "quote": "I haven’t built a working display yet. I want to check how securely one arm snaps in before I print all 20. After that I’ll need to check the balance, test the rotor inside a guard and time the LEDs to its position."
         },
         {
           "id": "box-7-printing",
           "path": "src/content/projects/box-7.html",
-          "quote": "The center shaft was split into printable sections to fit the Prusa Mini’s approximately 7-inch build envelope."
+          "quote": "I split the shaft into two pieces to fit the Prusa Mini. The matching ends help them turn together, but I still need to check what keeps them from pulling apart."
         },
         {
           "id": "box-7-solidworks",
@@ -316,7 +316,7 @@
         {
           "id": "box-7-personal-contribution",
           "path": "src/content/projects/box-7.html",
-          "quote": "My contributions include the SolidWorks rotor and printable-shaft revisions and the preliminary Onshape analysis described here."
+          "quote": "I redesigned the rotor and shaft in SolidWorks and used Onshape to check the stress near the connections."
         }
       ],
       "limitations": [
@@ -336,7 +336,7 @@
       "category": "PERSONAL",
       "dateLabel": "2026",
       "location": "Independent Build",
-      "summary": "A preliminary load-path study of a two-plate robot aligner, with validation and toleranced drawings still to develop.",
+      "summary": "I wanted to know where the aligner on our VEX robot might crack. I modeled both plates and looked at the holes around the spacers.",
       "completionState": "preliminary-analysis",
       "ownership": {
         "individual": [
@@ -408,32 +408,32 @@
         {
           "id": "box-11-forces",
           "path": "src/content/projects/box-11.html",
-          "quote": "Each selected plate has a separate force definition: X = 0 lbf, Y = −200 lbf, Z = 0 lbf. These are model inputs, not a demonstrated load rating."
+          "quote": "I gave each plate its own force in Onshape, with X = 0 lbf, Y = −200 lbf and Z = 0 lbf."
         },
         {
           "id": "box-11-distribution",
           "path": "src/content/projects/box-11.html",
-          "quote": "The contour highlights local variation around the holes, cutout corners, and spacer interfaces."
+          "quote": "The color changes are most noticeable around the holes, the inside corners of the cutouts and the spacers."
         },
         {
           "id": "box-11-next",
           "path": "src/content/projects/box-11.html",
-          "quote": "Document the load rationale and material inputs, resolve model warnings, check mesh sensitivity, and define the critical plate-and-spacer fits in a toleranced drawing."
+          "quote": "I'd start the drawing with the faces that seat against the spacers, then locate the holes from the same references on both plates."
         },
         {
           "id": "box-11-status",
           "path": "src/content/projects/box-11.html",
-          "quote": "This is a preliminary model. The setup screenshots show warnings, and the supplied evidence does not establish resolved constraints, mesh convergence, or a factor of safety."
+          "quote": "Onshape still flags warnings in the assembly. I need to check the constraints and see how the results change with a finer mesh before I can calculate a factor of safety."
         },
         {
           "id": "box-11-source",
           "path": "src/content/projects/box-11.html",
-          "quote": "Evidence: owner-supplied Onshape stress contour and Force 1 / Force 2 setup screenshots. GD&T drawing work remains in progress."
+          "quote": "The Onshape screenshots show both force settings and the stress contour. I'm still working on the GD&T drawing."
         },
         {
           "id": "box-11-personal-contribution",
           "path": "src/content/projects/box-11.html",
-          "quote": "I defined the Onshape assembly loads and examined the stress contours in this independent study."
+          "quote": "I took the aligner into Onshape for an independent study, set up the loads and looked at where the stress changed across the plates."
         }
       ],
       "limitations": [
@@ -453,7 +453,7 @@
       "category": "PERSONAL",
       "dateLabel": "2025 — Present",
       "location": "Independent Build",
-      "summary": "SolidWorks practice models, with selected parts intended for toleranced drawings and manufacturing reviews.",
+      "summary": "I’ve paired 80 SolidWorks models with the drawings I worked from. Here’s how I decided which dimensions should change together.",
       "completionState": "practice-in-progress",
       "ownership": {
         "individual": [
@@ -503,12 +503,12 @@
         {
           "id": "box-3-practice",
           "path": "src/content/projects/box-3.html",
-          "quote": "I'm working through the official SOLIDWORKS CSWA practice problem set to build real CAD fluency, then pushing select parts further with full GD&T-toleranced drawings and DFM/DFA reviews to practice designing with manufacturing in mind."
+          "quote": "I'm working through the official SOLIDWORKS CSWA practice set. My goal is to build parts I can change later without redrawing them."
         },
         {
           "id": "box-3-unfinished",
           "path": "src/content/projects/box-3.html",
-          "quote": "Each problem below links to its official practice drawing PDF — I'll add the CAD files as I finish them."
+          "quote": "I've paired 80 of my models with their practice drawings so far. I'm still working through the set."
         }
       ],
       "limitations": [
@@ -521,13 +521,131 @@
       "updatedOn": null
     },
     {
+      "id": "box-13",
+      "title": "SCAR Robotics · VEX U",
+      "stage": "College",
+      "category": "STUDENT TEAMS",
+      "dateLabel": "Oct – Nov 2026",
+      "location": "Rutgers University–New Brunswick",
+      "summary": "I spent most of my time building Rutgers’ red robot. I also designed the elevator spool, its shaft supports and a pivoting battery mount.",
+      "completionState": "built-and-tested",
+      "ownership": {
+        "individual": [
+          "Hands-on assembly of the red robot with the team.",
+          "Elevator spool, shaft support and battery mount designs."
+        ],
+        "team": [
+          "Competition robot and roller claw."
+        ],
+        "notClaimed": [
+          "Sole design of the robot or its claw."
+        ]
+      },
+      "tools": [
+        {
+          "name": "CAD",
+          "usage": "Modeled the spool, support plates and pivoting battery mount.",
+          "owner": "individual",
+          "evidenceIds": [
+            "box-13-source-spool",
+            "box-13-source-shaft",
+            "box-13-source-mount"
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "id": "box-13-assembly",
+          "text": "Helped assemble the red competition robot with Rutgers SCAR Robotics.",
+          "owner": "individual",
+          "state": "built",
+          "evidenceIds": [
+            "box-13-source-assembly"
+          ],
+          "metrics": []
+        },
+        {
+          "id": "box-13-spool",
+          "text": "Designed a split elevator spool with a tie point for the string.",
+          "owner": "individual",
+          "state": "modeled",
+          "evidenceIds": [
+            "box-13-source-spool"
+          ],
+          "metrics": []
+        },
+        {
+          "id": "box-13-shaft",
+          "text": "Designed a spool shaft support with a bearing recess.",
+          "owner": "individual",
+          "state": "modeled",
+          "evidenceIds": [
+            "box-13-source-shaft"
+          ],
+          "metrics": []
+        },
+        {
+          "id": "box-13-mount",
+          "text": "Designed a pivoting battery mount for access between the elevator and controller.",
+          "owner": "individual",
+          "state": "modeled",
+          "evidenceIds": [
+            "box-13-source-mount"
+          ],
+          "metrics": []
+        },
+        {
+          "id": "box-13-competition",
+          "text": "The Rutgers team brought both robots to the November C2C qualifier.",
+          "owner": "team",
+          "state": "built",
+          "evidenceIds": [
+            "box-13-source-competition"
+          ],
+          "metrics": []
+        }
+      ],
+      "evidence": [
+        {
+          "id": "box-13-source-assembly",
+          "path": "src/content/projects/box-13.html",
+          "quote": "I spent most of my time at Rutgers’ VEX U meetings building the red bot with the team."
+        },
+        {
+          "id": "box-13-source-spool",
+          "path": "src/content/projects/box-13.html",
+          "quote": "I added a hole to tie the string to the spool and split the model in half so it would be easier to print."
+        },
+        {
+          "id": "box-13-source-shaft",
+          "path": "src/content/projects/box-13.html",
+          "quote": "I cut a shallow recess in the top hole for the bearing."
+        },
+        {
+          "id": "box-13-source-mount",
+          "path": "src/content/projects/box-13.html",
+          "quote": "I changed the mount so it could pivot around that same channel for a battery swap."
+        },
+        {
+          "id": "box-13-source-competition",
+          "path": "src/content/projects/box-13.html",
+          "quote": "We got both robots to C2C"
+        }
+      ],
+      "limitations": [
+        "No measured change in lift performance or battery swap time."
+      ],
+      "reviewNeeded": [],
+      "updatedOn": "2026-12-26"
+    },
+    {
       "id": "box-6",
       "title": "Sprocket · VEX Pushback",
       "stage": "High school",
       "category": "STUDENT TEAMS",
       "dateLabel": "Sept 2025 — Apr 2026",
       "location": "Atlantic County Institute of Technology",
-      "summary": "Mechanical design and hardware integration for a four-person VEX Pushback team.",
+      "summary": "I designed the chassis and intake for our VEX Pushback robot. Our last skills run came down to the 15 points it scored on its own.",
       "completionState": "built-and-tested",
       "ownership": {
         "individual": [
@@ -636,37 +754,37 @@
         {
           "id": "box-6-cad",
           "path": "src/content/projects/box-6.html",
-          "quote": "Led CAD development of the chassis and intake assembly in Onshape."
+          "quote": "I led the chassis and intake design in Onshape."
         },
         {
           "id": "box-6-sensor",
           "path": "src/content/projects/box-6.html",
-          "quote": "I redesigned the sensor mounts in CAD to accommodate the tracking hardware while preserving the robot’s envelope."
+          "quote": "I redesigned the sensor mounts in Onshape to fit inside the 18-inch starting limit. We exported the sketch for the horizontal tracking wheel and laser-cut its mount out of plastic."
         },
         {
           "id": "box-6-controls",
           "path": "src/content/projects/box-6.html",
-          "quote": "Ethan led C++ programming, odometry, and PID control. My contribution was the mechanical design and hardware integration supporting that system."
+          "quote": "Ethan wrote the C++ code for odometry and PID control. I had to find room underneath the robot for two tracking wheels that could stay in contact with the floor."
         },
         {
           "id": "box-6-team",
           "path": "src/content/projects/box-6.html",
-          "quote": "Assembly, competition testing, and documentation were team efforts. The scores below are team results."
+          "quote": "All four of us helped assemble the robot, test it at competitions and keep the engineering notebook."
         },
         {
           "id": "box-6-score",
           "path": "src/content/projects/box-6.html",
-          "quote": "The final recorded trial totaled 60 points: 45 driver + 15 autonomous , exceeding the team’s 50-point skills target."
+          "quote": "We finished the seventh trial with 60 points overall. We scored 45 driving and another 15 in autonomous."
         },
         {
           "id": "box-6-mechanism",
           "path": "src/content/projects/box-6.html",
-          "quote": "Developed the pneumatic tongue mechanism and packaged the scoring hardware."
+          "quote": "I designed the pneumatic tongue that feeds blocks from the loader into the intake."
         },
         {
           "id": "box-6-award",
           "path": "src/content/projects/box-6.html",
-          "quote": "The team earned the Judge’s Award and left behind a full CAD assembly and engineering notebook."
+          "quote": "Our team earned the Judge’s Award. We left the next ACIT team our CAD assembly and engineering notebook. In March we also helped them reinforce their drivetrain and start keeping a record of their own changes."
         }
       ],
       "limitations": [
@@ -685,7 +803,7 @@
       "category": "STUDENT TEAMS",
       "dateLabel": "Sept 2024 — May 2025",
       "location": "Atlantic County Institute of Technology",
-      "summary": "A student two-stage launch vehicle concept supported by trajectory work and preliminary structural calculations.",
+      "summary": "I ran the flight simulations for our two-stage rocket. One problem showed up in the drawings. Our 46.44-inch nozzle had to fit through a 42-inch opening.",
       "completionState": "concept-study",
       "ownership": {
         "individual": [
@@ -764,22 +882,22 @@
         {
           "id": "box-4-role",
           "path": "src/content/projects/box-4.html",
-          "quote": "I was lead designer on this EGR 101 launch vehicle project through Embry-Riddle — I handled the core math, trajectory sims, and structural analysis for the team."
+          "quote": "As lead designer on our four-person EGR 101 team, I ran the trajectory simulations and worked out the structural calculations."
         },
         {
           "id": "box-4-target",
           "path": "src/content/projects/box-4.html",
-          "quote": "The goal was a medium-lift, two-stage orbital rocket (we named it \"The Crayon\") that could carry a 4,500 lb satellite payload safely into low Earth orbit."
+          "quote": "Our goal was to design a two-stage rocket that could carry a 4,500 lb satellite into low Earth orbit."
         },
         {
           "id": "box-4-matlab",
           "path": "src/content/projects/box-4.html",
-          "quote": "Formulated propulsion staging parameters in MATLAB to select a solid Castor-120 booster for Stage 1"
+          "quote": "I used MATLAB and a trajectory spreadsheet to model how the two stages would work together."
         },
         {
           "id": "box-4-calculator",
           "path": "src/content/projects/box-4.html",
-          "quote": "A working version of the spreadsheet I used to size each bulkhead — pick a load case (or enter your own numbers) and it recomputes the applied stress live and checks it against the material's allowable stress."
+          "quote": "I built a spreadsheet to size the three bulkheads and compare the calculated stress with an assumed allowable stress."
         },
         {
           "id": "box-4-solidworks",
@@ -805,7 +923,7 @@
       "category": "STUDENT TEAMS",
       "dateLabel": "Jan 2025",
       "location": "Atlantic County Institute of Technology",
-      "summary": "A VEX High Stakes team robot developed around ground pickup, a conveyor, and mobile-goal capture.",
+      "summary": "I led assembly on our High Stakes robot. A bracket under the conveyor helped us hold the goal steady while we scored rings.",
       "completionState": "built-and-tested",
       "ownership": {
         "individual": [
@@ -901,17 +1019,17 @@
         {
           "id": "box-1-intake",
           "path": "src/content/projects/box-1.html",
-          "quote": "Remodeled the initial intake to support direct ground pickups, eliminating manual loading."
+          "quote": "We rebuilt the intake around two motors so it could pick up rings without anyone hand-loading them. Guide wheels kept rings from rolling back down the conveyor."
         },
         {
           "id": "box-1-capture",
           "path": "src/content/projects/box-1.html",
-          "quote": "Added a horizontal shaft bracket below the conveyor to lock the goal base at a stable angle and prevent conveyor jams."
+          "quote": "The pneumatic clamp held the mobile goal. We added a horizontal shaft bracket below the conveyor to keep the goal base at a steady angle as each ring slid onto the stake."
         },
         {
           "id": "box-1-trials",
           "path": "src/content/projects/box-1.html",
-          "quote": "We conducted 7 match trials to measure consistency. In Trial 6 , we reached peak performance, scoring 12 points with fast pickups and smooth ring loading!"
+          "quote": "Our best run was trial 6 of 7. We picked up rings quickly, loaded them smoothly and scored 12 points."
         },
         {
           "id": "box-1-onshape",
@@ -941,7 +1059,7 @@
       "category": "PERSONAL",
       "dateLabel": "Date under review",
       "location": "Project context under review",
-      "summary": "An eight-key Arduino keyboard using a resistor ladder to read button inputs through one analog pin.",
+      "summary": "I wired eight keys to one Arduino input. Each key changes the voltage, so the same pin can tell which one I pressed.",
       "completionState": "built-prototype",
       "ownership": {
         "individual": [
@@ -1033,17 +1151,17 @@
         {
           "id": "box-5-own-build",
           "path": "src/content/projects/box-5.html",
-          "quote": "I built an 8-key musical keyboard on an Arduino Uno — designed the circuit, worked out the math behind it, and prototyped the electronics myself."
+          "quote": "I designed the circuit, worked out the resistor values and built the eight-key prototype on a breadboard with an Arduino Uno."
         },
         {
           "id": "box-5-ladder",
           "path": "src/content/projects/box-5.html",
-          "quote": "Instead of burning eight digital pins polling each button separately, the resistor ladder feeds a different voltage into a single analog pin (A0) depending on which key's pressed."
+          "quote": "I used a resistor ladder so each key would send a different voltage to the same analog input, A0"
         },
         {
           "id": "box-5-decoder",
           "path": "src/content/projects/box-5.html",
-          "quote": "Programmed a high-performance Arduino loop utilizing customized logic brackets to map analog values (0 to 1023 resolution) to specific musical note frequencies."
+          "quote": "The sketch reads a number from 0 to 1023 on A0 and uses that reading to pick a tone for the buzzer."
         },
         {
           "id": "box-5-cpp",
@@ -1053,7 +1171,7 @@
         {
           "id": "box-5-notebook",
           "path": "src/content/projects/box-5.html",
-          "quote": "Before the keyboard, four Arduino tutorials — 31 logged notebook pages — built up the exact skills the resistor ladder needed."
+          "quote": "My 31-page notebook covers four Arduino tutorials."
         }
       ],
       "limitations": [
@@ -1073,7 +1191,7 @@
       "category": "STUDENT TEAMS",
       "dateLabel": "Jan 2024",
       "location": "Atlantic County Institute of Technology",
-      "summary": "An 11-inch balsa tower developed and tested against dimensional and structural requirements.",
+      "summary": "Our balsa tower held 1,200 times its own weight. When it finally gave out, several uprights cracked at the same layer.",
       "completionState": "tested-with-unmet-requirement",
       "ownership": {
         "individual": [
@@ -1114,7 +1232,7 @@
         },
         {
           "id": "box-8-load-test",
-          "text": "The team’s tower held 45 lb before failure, while visible bending at 67 N left the stated 100 N criterion unmet.",
+          "text": "The tower first bent visibly at 67 N and failed at 45 lb. The team estimated about ¼ inch of deflection at 100 N by eye.",
           "owner": "team",
           "state": "tested",
           "evidenceIds": [
@@ -1132,7 +1250,7 @@
               "value": 67,
               "unit": "N",
               "meaning": "First reported visible bending",
-              "conditions": "The exact allowable deflection criterion needs confirmation."
+              "conditions": "First visible bend during compression. Deflection at 100 N was estimated visually."
             }
           ]
         },
@@ -1156,37 +1274,35 @@
         {
           "id": "box-8-cad",
           "path": "src/content/projects/box-8.html",
-          "quote": "Gabriel was absent and had the only copy of the CAD file, so the AutoCAD model had to be rebuilt from zero to keep the project moving."
+          "quote": "I rebuilt the front and top views in AutoCAD, dimensioned them and exported a PDF so I could start cutting."
         },
         {
           "id": "box-8-build-credit",
           "path": "src/content/projects/box-8.html",
-          "quote": "Gabriel handled the physical construction of the tower"
+          "quote": "Gabriel handled the tower assembly while I revised our proposal and drawings. Each layer used two squares, one rotated 45° over the other. That gave us eight corners for the eight vertical supports."
         },
         {
           "id": "box-8-ultimate",
           "path": "src/content/projects/box-8.html",
-          "quote": "The tower ultimately held 45 lbs of compressive force before failing"
+          "quote": "The tower failed at 45 lb. It weighed just 0.0375 lb, so the load at failure was 1,200 times its weight"
         },
         {
           "id": "box-8-spec-result",
           "path": "src/content/projects/box-8.html",
-          "quote": "Result: 3 of 4 specifications met (height, footprint, material); the 100 N no-bend spec was not met — first visible bending occurred at 67 N."
+          "quote": "The height, footprint and material met the requirements. At 100 N we estimated about ¼ inch of deflection by eye. We never measured it closely enough to confirm the fourth requirement."
         },
         {
           "id": "box-8-bracing-plan",
           "path": "src/content/projects/box-8.html",
-          "quote": "Diagonal bracing connecting each layer — so twisting beams put diagonals into torsion instead — is the proposed fix for a next iteration."
+          "quote": "I’d add diagonals between layers and repeat the test with a deflection gauge. I’d watch the second layer closely to see whether the braces reduce twisting there."
         }
       ],
       "limitations": [
         "Visible bending and ultimate failure are separate events.",
-        "The record says three of four specifications were met.",
-        "Published cut-list and 100 N deflection descriptions are inconsistent."
+        "Three specifications were confirmed. The estimated deflection was too close to the limit to confirm the fourth."
       ],
       "reviewNeeded": [
-        "Confirm the precise 100 N deflection criterion; the page alternates between a deflection allowance and no bending.",
-        "Reconcile cut-list quantities and remove the older card’s implication that diagonal bracing was already incorporated."
+        "A deflection gauge would be needed to check the 100 N deflection criterion in a repeat test."
       ],
       "updatedOn": null
     },
@@ -1197,7 +1313,7 @@
       "category": "STUDENT TEAMS",
       "dateLabel": "June 2023",
       "location": "Atlantic County Institute of Technology",
-      "summary": "A team robot developed for line-following and sonar-guided parallel-parking challenges.",
+      "summary": "We got our robot through the warehouse course four times in five runs. It took seven tries to parallel park without touching either box.",
       "completionState": "built-and-tested",
       "ownership": {
         "individual": [
@@ -1286,7 +1402,7 @@
         {
           "id": "box-9-partner",
           "path": "src/content/projects/box-9.html",
-          "quote": "An autonomous, sensor-driven robot programmed to solve two independent challenges — warehouse line-following and sonar-guided parallel parking — with partner Sarah Lovullo."
+          "quote": "Sarah Lovullo and I built a robot to follow a line between cones and parallel park between two boxes. I worked on the build and kept the notebook, including the first sensor adjustment that made things worse."
         },
         {
           "id": "box-9-warehouse",
@@ -1296,12 +1412,12 @@
         {
           "id": "box-9-parking",
           "path": "src/content/projects/box-9.html",
-          "quote": "Only on test 7 , after rebalancing motor C's final-turn power down to 60%, did the robot park cleanly."
+          "quote": "We cut motor C’s power from 100% to 60% for the last turn. On run 7 the robot finished parallel without touching either box."
         },
         {
           "id": "box-9-sonar",
           "path": "src/content/projects/box-9.html",
-          "quote": "setting the sonar trigger distance to 23 cm"
+          "quote": "We lowered the rear light sensor because it struggled to pick up the line from its first mounting height. For parking we added a distance sensor on the right and a second one on the left to balance the weight. We set the sonar trigger to 23 cm, the distance from the wall when the robot was centered in the box."
         }
       ],
       "limitations": [
@@ -1321,7 +1437,7 @@
       "category": "PERSONAL",
       "dateLabel": "May 2023",
       "location": "Atlantic County Institute of Technology",
-      "summary": "An independent twin-straw redesign of a class-built candle-powered boat, evaluated in five gutter trials.",
+      "summary": "The boat we built in class kept veering into the wall. I added two straws and measured how far it drifted on five runs down a 33-inch gutter.",
       "completionState": "built-and-tested",
       "ownership": {
         "individual": [
@@ -1373,7 +1489,7 @@
         },
         {
           "id": "box-10-gutter-tests",
-          "text": "Five trials over a 33-inch course averaged about 13.7 seconds, compared with the recorded 33.07-second baseline.",
+          "text": "Five trials over a 33-inch course averaged 13.65 seconds, compared with the recorded 33.07-second baseline.",
           "owner": "individual",
           "state": "tested",
           "evidenceIds": [
@@ -1396,7 +1512,7 @@
               "conditions": "Gutter course."
             },
             {
-              "value": 13.7,
+              "value": 13.65,
               "unit": "seconds",
               "meaning": "Approximate mean redesign travel time",
               "conditions": "Rounded page summary from five trials; measurement uncertainty not established."
@@ -1414,17 +1530,17 @@
         {
           "id": "box-10-solo",
           "path": "src/content/projects/box-10.html",
-          "quote": "The original boat that motivated this project was built as a class-wide team exercise; the straight-line redesign, testing, and analysis were done independently."
+          "quote": "Team Blue built the original boat in class. I designed, built and tested the exhaust modification on my own."
         },
         {
           "id": "box-10-attachment",
           "path": "src/content/projects/box-10.html",
-          "quote": "The attachment is two 6\"-long paper straws (0.25\" diameter), each glued 1\" from the boat's existing center exhaust straw and angled 10° downward."
+          "quote": "I used two 6-inch paper straws, each ¼ inch in diameter. I positioned them an inch to either side of the center exhaust and angled them 10° down. A removable wooden spacer held the straws in place while the glue dried."
         },
         {
           "id": "box-10-jig",
           "path": "src/content/projects/box-10.html",
-          "quote": "A loose wooden stick was clamped between the two new straws to hold that spacing and angle while the adhesive set, then pulled out once it dried"
+          "quote": "I needed the spacer while the glue set. Once the straws held their angle, I could take the stick out and leave its weight off the boat."
         },
         {
           "id": "box-10-five-trials",
@@ -1434,17 +1550,17 @@
         {
           "id": "box-10-timing",
           "path": "src/content/projects/box-10.html",
-          "quote": "average run time ≈13.7s vs. a 33.07s baseline"
+          "quote": "The five runs averaged 13.65 seconds against the original 33.07 seconds."
         },
         {
           "id": "box-10-test-method",
           "path": "src/content/projects/box-10.html",
-          "quote": "Each trial primed and lit the boiler, timed the run from first movement to the end of the 33\" gutter, and measured sideways displacement from a straight line."
+          "quote": "I primed the boiler, set the boat on the centerline and lit the candle. I started the timer at the first movement and stopped it at the end of the 33-inch gutter. That kept the warm-up time out of the comparison. I measured drift from the same line on all five runs."
         }
       ],
       "limitations": [
         "Five short-course trials do not establish broad operating reliability.",
-        "The summary rounds the mean travel time to approximately 13.7 seconds.",
+        "The summary rounds the mean travel time to 13.65 seconds.",
         "Baseline comparability and timing uncertainty are not fully established."
       ],
       "reviewNeeded": [
@@ -1460,7 +1576,7 @@
       "category": "STUDENT TEAMS",
       "dateLabel": "Mar 2023",
       "location": "Atlantic County Institute of Technology",
-      "summary": "A team wind-turbine study comparing blade geometry and materials through prototypes and wind-tunnel tests.",
+      "summary": "We doubled the number of blades on our wind turbine and got the same power. I documented what we changed before trying three blades again.",
       "completionState": "built-and-tested",
       "ownership": {
         "individual": [

@@ -154,7 +154,8 @@
         const content = await projectContent.get(projectId);
         if (revision !== detailRevision) return;
         body.innerHTML = content;
-        const tagSlot = body.querySelector('[data-project-tags]');
+        // Linked skill stacks already contain the canonical tags and section links.
+        const tagSlot = body.querySelector('[data-project-tags]:not([data-skill-stack])');
         if (tagSlot) tagSlot.innerHTML = buildProjectTagsHTML(item);
         if (projectId !== 'box-6') {
           const context = document.createElement('p');

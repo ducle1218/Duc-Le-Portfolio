@@ -3,6 +3,7 @@
   'use strict';
 
   const cardRoots = ['projects-grid', 'home-project-list'];
+  const skillIcons = new Map(Object.entries(TAG_ICONS).map(([name, file]) => [name.toLowerCase(), file]));
   let lastProjectCard = null;
   let viewer = null;
   let viewerImage = null;
@@ -20,12 +21,10 @@
       if (tag.classList.contains('project-display-tag')) return;
       if (tag.querySelector('img') || tag.children.length) return;
       const label = tag.textContent.trim().toLowerCase();
-      const file = /^(3d printing|fdm printing|design for printing|printed-part design)$/.test(label) ? 'bambu-logo.png' :
-        /^onshape(?: fea)?$/.test(label) ? 'onshape_logo.png' : label === 'solidworks' ? 'solidworks_icon.png' : null;
-      if (!file) return;
+      const icon = skillIcons.get(label);
+      if (!icon) return;
       const logo = document.createElement('img');
-      const optimized = {'bambu-logo.png':'bambu-logo-icon-32.webp','onshape_logo.png':'onshape-logo-icon-32.webp','solidworks_icon.png':'solidworks-icon-icon-32.webp'};
-      logo.src = 'src/assets/images/optimized/' + optimized[file];
+      logo.src = 'src/assets/images/optimized/' + icon;
       logo.loading = 'lazy';
       logo.decoding = 'async';
       logo.alt = '';
@@ -169,7 +168,32 @@
     viewer.showModal();
   }
 
+  function prepareMatch(figure) {
+    const film = figure.querySelector('video');
+    const play = figure.querySelector('.match-play');
+    film.controls = false;
+    figure.classList.add('ready');
+    for (const button of figure.querySelectorAll('[data-match-time]')) {
+      button.addEventListener('click', () => {
+        film.controls = true;
+        play.hidden = true;
+        film.currentTime = Number(button.dataset.matchTime);
+        film.focus({preventScroll:true});
+        film.play().catch(() => {
+          // Keep native video controls available if playback is blocked.
+          film.controls = true;
+        });
+      });
+    }
+    film.addEventListener('ended', () => {
+      play.hidden = false;
+      film.controls = false;
+      if (document.activeElement === film) play.focus({preventScroll:true});
+    });
+  }
+
   function enhanceDetail(root) {
+    root.querySelectorAll('.match-film:not(.ready)').forEach(prepareMatch);
     Array.from(root.children).forEach((child) => {
       if (!child.classList.contains('case-study')) child.classList.add('legacy-case-study');
     });
@@ -210,6 +234,13 @@
         requestAnimationFrame(() => {
           const title = detail.querySelector('h2');
           if (!title || !title.getClientRects().length) return;
+          // Project HTML arrives after navigation, so the browser can miss a skill link.
+          const section = document.getElementById(location.hash.slice(1));
+          if (section && detail.contains(section) && section.matches('.case-section[tabindex]')) {
+            section.focus({preventScroll:true});
+            section.scrollIntoView({behavior:'instant'});
+            return;
+          }
           title.tabIndex = -1;
           title.focus({ preventScroll: true });
         });

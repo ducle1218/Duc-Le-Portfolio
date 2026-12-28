@@ -1,7 +1,7 @@
 {
   "$schema": "https://ducle1218.github.io/Duc-Le-Portfolio/data/portfolio.schema.json",
   "schemaVersion": "1.0.0",
-  "snapshotId": "a34ce8f01dd5d9299c479743cb1466b4bc74431685d403a087ca1d4ab2c871a5",
+  "snapshotId": "25b973a8b6b5f27a37c83e227bcbc5542d0a1ea78ecf1b0ae062bccf24d3a6f3",
   "siteUrl": "https://ducle1218.github.io/Duc-Le-Portfolio/",
   "sourceReviewedOn": "2026-12-26",
   "verification": {
@@ -711,35 +711,35 @@
           "path": "src/content/projects/box-13.html",
           "quote": "I spent most of my time at Rutgers’ VEX U meetings building the red bot with the team.",
           "url": "https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-13.html",
-          "sourceSha256": "e671dbb3de0a331926df5d566e78e0349f21b5bd914ebbc9503c14cc374f2d84"
+          "sourceSha256": "ba17ed388dfec7bfe9d81c42b0c5eb0eabb04e94966734f0db3a7850c8b4918b"
         },
         {
           "id": "box-13-source-spool",
           "path": "src/content/projects/box-13.html",
           "quote": "I added a hole to tie the string to the spool and split the model in half so it would be easier to print.",
           "url": "https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-13.html",
-          "sourceSha256": "e671dbb3de0a331926df5d566e78e0349f21b5bd914ebbc9503c14cc374f2d84"
+          "sourceSha256": "ba17ed388dfec7bfe9d81c42b0c5eb0eabb04e94966734f0db3a7850c8b4918b"
         },
         {
           "id": "box-13-source-shaft",
           "path": "src/content/projects/box-13.html",
           "quote": "I cut a shallow recess in the top hole for the bearing.",
           "url": "https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-13.html",
-          "sourceSha256": "e671dbb3de0a331926df5d566e78e0349f21b5bd914ebbc9503c14cc374f2d84"
+          "sourceSha256": "ba17ed388dfec7bfe9d81c42b0c5eb0eabb04e94966734f0db3a7850c8b4918b"
         },
         {
           "id": "box-13-source-mount",
           "path": "src/content/projects/box-13.html",
           "quote": "I changed the mount so it could pivot around that same channel for a battery swap.",
           "url": "https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-13.html",
-          "sourceSha256": "e671dbb3de0a331926df5d566e78e0349f21b5bd914ebbc9503c14cc374f2d84"
+          "sourceSha256": "ba17ed388dfec7bfe9d81c42b0c5eb0eabb04e94966734f0db3a7850c8b4918b"
         },
         {
           "id": "box-13-source-competition",
           "path": "src/content/projects/box-13.html",
           "quote": "We got both robots to C2C",
           "url": "https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-13.html",
-          "sourceSha256": "e671dbb3de0a331926df5d566e78e0349f21b5bd914ebbc9503c14cc374f2d84"
+          "sourceSha256": "ba17ed388dfec7bfe9d81c42b0c5eb0eabb04e94966734f0db3a7850c8b4918b"
         }
       ],
       "limitations": [

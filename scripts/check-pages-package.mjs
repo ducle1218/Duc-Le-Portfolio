@@ -75,6 +75,7 @@ export const REQUIRED_FILES = Object.freeze([
   'src/vendor/pdfjs/LICENSE',
   ...JSON.parse(await readFile(join(SITE_ROOT, 'src/content/project-facts.json'), 'utf8')).projects.map(({id}) => 'src/content/projects/' + id + '.html'),
   'src/assets/video/scar-rollers.mp4', 'src/assets/video/scar-match.mp4',
+  'src/assets/video/scar-c2c-field.mp4',
 ]);
 export const REQUIRED_DIRECTORIES = Object.freeze([
   'src/vendor/pdfjs/cmaps',

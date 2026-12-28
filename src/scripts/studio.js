@@ -1,6 +1,17 @@
 (() => {
 const byId=id=>document.getElementById(id)
 const stage=byId('stage'),wipe=byId('wipe'),viewer=document.querySelector('.viewer')
+// Shared by the homepage film and the lazy-loaded CAD replay.
+function assemblyPhase(t){
+ if(t<.145)return 'Chassis'
+ if(t<.297)return 'Frame'
+ if(t<.45)return 'Drivetrain'
+ if(t<.6)return 'Intake'
+ if(t<.69)return 'Chains'
+ if(t<.767)return 'Covers'
+ return 'Fasteners'
+}
+stage.assemblyPhase=assemblyPhase
 let failed=false,ready=false,loading=false,anim,pending=0,position=0
 const motion=matchMedia('(prefers-reduced-motion:reduce)')
 let opening=false,interacted=false
@@ -26,7 +37,7 @@ function load(){
  loading=true
  byId('hint').textContent='Loading assembly…'
  const script=document.createElement('script')
- script.src='src/scripts/assembly.bundle.js?v=staged'
+ script.src='src/scripts/assembly.bundle.js?v=joints-1'
  script.onerror=()=>stage.dispatchEvent(new Event('cad-error'))
  document.body.append(script)
 }
@@ -148,13 +159,28 @@ copy.onclick=async e=>{
  feedback=setTimeout(()=>copy.textContent='Copy email',1900)
 }
 for(const figure of document.querySelectorAll('.comparison')){
- const buttons=figure.querySelectorAll('button')
- const photos=figure.querySelectorAll('img')
- buttons.forEach((button,i)=>button.onclick=()=>{
-  buttons.forEach((item,j)=>{
-   item.setAttribute('aria-pressed',i===j)
-   photos[j].hidden=i!==j
-  })
+ const buttons=figure.querySelectorAll('button'),photos=figure.querySelectorAll('img')
+ let view=0
+ buttons.forEach((button,i)=>button.onclick=async()=>{
+  view=i
+  const photo=photos[i]
+  if(!photo.hidden&&photos[1-i].hidden)return
+  photo.loading='eager'
+  try{await photo.decode()}catch{if(!photo.naturalWidth)return}
+  if(view!==i)return
+  buttons.forEach((item,j)=>item.setAttribute('aria-pressed',i===j))
+  const other=photos[1-i]
+  for(const el of photos)el.getAnimations().forEach(animation=>animation.cancel())
+  photo.hidden=false
+  if(!motion.matches){
+   const clip=i?'inset(0 100% 0 0)':'inset(0 0 0 100%)'
+   const settings={duration:510,easing:'cubic-bezier(.2,.75,.25,1)'}
+   const full='inset(0 0 0 0)'
+   const wipe=photo.animate([{clipPath:clip},{clipPath:full}],settings)
+   other.animate([{clipPath:full},{clipPath:i?'inset(0 0 0 100%)':'inset(0 100% 0 0)'}],settings)
+   await wipe.finished.catch(()=>{})
+  }
+  if(view===i)other.hidden=true
  })
 }
 
@@ -217,7 +243,7 @@ function updatePlayer(){
  play.querySelector('path').setAttribute('d',playing?'M5 4H10V20H5ZM14 4H19V20H14Z':'M6 4 20 12 6 20Z')
  render.classList.toggle('animating',!finished&&video.readyState>=2)
  progress.value=finished?100:Math.round(100*video.currentTime/video.duration)||0
- const phase=finished?'Assembly':progress.value<40?'Metal frame':progress.value<81?'Components':'Fasteners'
+ const phase=finished?'Assembly':assemblyPhase(video.currentTime/video.duration)
  transport.querySelector('label').textContent=phase
  progress.setAttribute('aria-valuetext',phase+', '+progress.value+'%')
  progress.style.setProperty('--pct',progress.value+'%')
@@ -254,5 +280,27 @@ motion.addEventListener('change',()=>{
  }
 })
 video.preload=motion.matches||navigator.connection?.saveData?'metadata':'auto'
-video.src='src/assets/video/sprocket-assembly.webm?v=staged'
+video.src='src/assets/video/sprocket-assembly.webm?v=joints-1'
 })()
+
+// Static gear mark next to the introduction.
+if(document.querySelector(".gears")){
+const repeat=(n,draw)=>Array.from({length:n},(_,i)=>draw(i)).join('')
+const tau=Math.PI*2
+const polar=(r,a)=>[r*Math.cos(a),r*Math.sin(a)].map(v=>+v.toFixed(2)).join(' ')
+function spur(count,pitch){
+ const step=tau/count,point=(r,f)=>polar(r,step*f)
+ return repeat(count,i=>`${i?'L':'M'}${point(pitch-7,i-.5)}
+ L${point(pitch-7,i-.38)} Q${point(pitch-7,i-.32)} ${point(pitch-4,i-.31)}
+ Q${point(pitch+1,i-.25)} ${point(pitch+5.4,i-.115)}
+ L${point(pitch+5.4,i+.115)} Q${point(pitch+1,i+.25)} ${point(pitch-4,i+.31)}
+ Q${point(pitch-7,i+.32)} ${point(pitch-7,i+.38)}`)+'Z'
+}
+// A smaller pair is the link from the introduction to Skills.
+for(const [selector,count] of [['.driver',12],['.driven',8]]){
+ const gear=document.querySelector('.gears '+selector)
+ if(!gear)continue
+ gear.setAttribute('d',spur(count,count*3.1)+' M-9 -9h18v18H-9Z')
+ gear.setAttribute('transform','scale('+1/3.1+')')
+}
+}

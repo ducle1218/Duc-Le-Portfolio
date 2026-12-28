@@ -10,8 +10,8 @@
   <link rel="alternate" type="application/json" href="data/portfolio.json" title="Public project facts">
   <link rel="alternate" type="text/markdown" href="data/portfolio.md" title="Readable project facts">
   <meta name="description" content="Portfolio of Duc Le, a mechanical engineering student specializing in CAD design and mechanical prototyping. Projects spanning VEX Robotics, launch vehicles, wind turbine systems, and embedded electronics.">
-  <link rel="stylesheet" href="src/styles/folio.css?v=intro-4">
-  <script src="src/scripts/site.bundle.js?v=folio-3" defer></script>
+  <link rel="stylesheet" href="src/styles/folio.css?v=work-5">
+  <script src="src/scripts/site.bundle.js?v=work-4" defer></script>
 </head>
 <body id="folio">
   <header class="rail" id="top">
@@ -34,83 +34,206 @@
   </header>
   <main class="tab-pane" id="tab-home-content">
     <section id="work" class="frame">
-      <div class="eyebrow">01 &nbsp; / &nbsp; Design &amp; fabrication</div>
-
-      <div class="toolbar">
-        <h1>Projects <sup aria-live="polite">13</sup></h1>
-        <div role="group" aria-label="Filter projects"><button aria-pressed="true">All</button><button aria-pressed="false">Robotics</button><button aria-pressed="false">Design</button><button aria-pressed="false">Analysis</button><button aria-pressed="false">Electronics</button></div>
+      <div class="work-header">
+        <h1>Projects<span>.</span></h1>
+        <div class="work-controls">
+          <div class="filters" role="group" aria-label="Filter projects">
+            <button aria-pressed="true" data-filter="">All <span>13</span></button>
+            <button aria-pressed="false" data-filter="Robotics">Robotics</button>
+            <button aria-pressed="false" data-filter="Design">Design</button>
+            <button aria-pressed="false" data-filter="Analysis">Analysis</button>
+            <button aria-pressed="false" data-filter="Electronics">Electronics</button>
+          </div>
+          <div class="views-toggle" role="group" aria-label="Project layout">
+            <button aria-pressed="true" data-view="grid" aria-label="Gallery view" title="Gallery view">
+              <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M2 2h6v6H2zM12 2h6v6h-6zM2 12h6v6H2zM12 12h6v6h-6z"/></svg>
+            </button>
+            <button aria-pressed="false" data-view="list" aria-label="List view" title="List view">
+              <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M2 3h2m3 0h11M2 10h2m3 0h11M2 17h2m3 0h11"/></svg>
+            </button>
+          </div>
+        </div>
+        <p role="status" class="sr-only" id="work-count"></p>
       </div>
-      <div class="studies">
-      <a class="study featured" data-group="Robotics" href="index.html?project=box-12">
-        <div data-category="Robotics"><img src="src/assets/images/optimized/quadruped-hero-1280.webp" loading="lazy" alt=""><img class="evidence" src="src/assets/images/quadruped-robot/assembled-prototype.webp" loading="lazy" alt=""></div>
-        <h3>Quadruped Robot <span aria-hidden="true">↗</span></h3>
-        <p>I wanted all four legs to fold under the robot so it could start in the same position each time.</p>
-      </a>
-      <a class="study featured" data-group="Design" href="index.html?project=box-7">
-        <div data-category="Design"><img src="src/assets/images/optimized/volumetric-display-hero-960.webp" loading="lazy" alt=""><img class="evidence" src="src/assets/images/volumetric-display/arm-simulation.webp" loading="lazy" alt=""></div>
-        <h3>Volumetric Display <span aria-hidden="true">↗</span></h3>
-        <p>My first rotor spun in CAD, but I hadn’t figured out how to attach it to the shaft. I ended up designing 20 snap-in arms.</p>
-      </a>
-      <a class="study featured" data-group="Analysis" href="index.html?project=box-11">
-        <div data-category="Analysis"><img src="src/assets/images/optimized/fea-hero-960.webp" loading="lazy" alt=""><img class="evidence" src="src/assets/images/fea/aligner-load-stress.png" loading="lazy" alt=""></div>
-        <h3>Robot Aligner Analysis <span aria-hidden="true">↗</span></h3>
-        <p>I wanted to know where the aligner on our VEX robot might crack. I modeled both plates and looked at the holes around the spacers.</p>
-      </a>
-      <a class="study featured" data-group="Robotics" href="index.html?project=box-6">
-        <div data-category="Robotics"><img src="src/assets/images/capstone/sprocket-graphite.webp?v=staged" loading="lazy" alt=""><img class="evidence" src="src/assets/images/capstone/sprocket_robot_closeup_mechanism.jpg" loading="lazy" alt=""></div>
-        <h3>Sprocket · VEX Pushback <span aria-hidden="true">↗</span></h3>
-        <p>I designed the chassis and intake for our VEX Pushback robot. Our last skills run came down to the 15 points it scored on its own.</p>
-      </a>
-      <a class="study" data-group="Robotics" href="index.html?project=box-13">
-        <div><img src="src/assets/images/scar/c2c-912.webp" loading="lazy" alt="SCAR’s red robot on the field"><img class="evidence" src="src/assets/images/scar/rollers.webp" loading="lazy" alt=""></div>
-        <h3>SCAR Robotics · VEX U <span aria-hidden="true">↗</span></h3>
-        <p>I spent most of my time building Rutgers’ red robot. I also designed the elevator spool, its shaft supports and a pivoting battery mount.</p>
-      </a>
-      <a class="study" data-group="Analysis" href="index.html?project=box-4">
-        <div><img src="src/assets/images/optimized/launch-vehicle-card-620.webp" srcset="src/assets/images/optimized/launch-vehicle-card-620.webp 620w, src/assets/images/optimized/launch-vehicle-card-637.webp 637w" sizes="(max-width:640px) 90vw, (max-width:940px) 45vw, 380px" loading="lazy" alt=""></div>
-        <h3>Two-Stage Launch Vehicle <span aria-hidden="true">↗</span></h3>
-        <p>I ran the flight simulations for our two-stage rocket. One problem showed up in the drawings. Our 46.44-inch nozzle had to fit through a 42-inch opening.</p>
-      </a>
-      <a class="study" data-group="Electronics" href="index.html?project=box-5">
-        <div><img src="src/assets/images/optimized/arduino-card-640.webp" srcset="src/assets/images/optimized/arduino-card-640.webp 640w, src/assets/images/optimized/arduino-card-960.webp 960w" sizes="(max-width:640px) 90vw, (max-width:940px) 45vw, 380px" loading="lazy" alt=""></div>
-        <h3>Arduino Keyboard <span aria-hidden="true">↗</span></h3>
-        <p>I wired eight keys to one Arduino input. Each key changes the voltage, so the same pin can tell which one I pressed.</p>
-      </a>
-      <a class="study" data-group="Robotics" href="index.html?project=box-1">
-        <div><img src="src/assets/images/optimized/high-stakes-card-640.webp" srcset="src/assets/images/optimized/high-stakes-card-640.webp 640w, src/assets/images/optimized/high-stakes-card-960.webp 960w" sizes="(max-width:640px) 90vw, (max-width:940px) 45vw, 380px" loading="lazy" alt=""></div>
-        <h3>High Stakes Robot <span aria-hidden="true">↗</span></h3>
-        <p>I led assembly on our High Stakes robot. A bracket under the conveyor helped us hold the goal steady while we scored rings.</p>
-      </a>
-      <a class="study" data-group="Design" href="index.html?project=box-10">
-        <div><img src="src/assets/images/optimized/putt-putt-card-640.webp" srcset="src/assets/images/optimized/putt-putt-card-640.webp 640w, src/assets/images/optimized/putt-putt-card-960.webp 960w" sizes="(max-width:640px) 90vw, (max-width:940px) 45vw, 380px" loading="lazy" alt=""></div>
-        <h3>Putt-Putt Boat <span aria-hidden="true">↗</span></h3>
-        <p>The boat we built in class kept veering into the wall. I added two straws and measured how far it drifted on five runs down a 33-inch gutter.</p>
-      </a>
-      <a class="study" data-group="Design" href="index.html?project=box-3">
-        <div><img src="src/assets/images/optimized/solidworks-card-640.webp" srcset="src/assets/images/optimized/solidworks-card-640.webp 640w, src/assets/images/optimized/solidworks-card-960.webp 960w" sizes="(max-width:640px) 90vw, (max-width:940px) 45vw, 380px" loading="lazy" alt=""></div>
-        <h3>SolidWorks Part Studies <span aria-hidden="true">↗</span></h3>
-        <p>I’ve paired 80 SolidWorks models with the drawings I worked from. Here’s how I decided which dimensions should change together.</p>
-      </a>
-      <a class="study" data-group="Analysis" href="index.html?project=box-8">
-        <div><img src="src/assets/images/optimized/tower-card-308.webp" srcset="src/assets/images/optimized/tower-card-308.webp 308w" sizes="(max-width:640px) 90vw, (max-width:940px) 45vw, 380px" loading="lazy" alt=""></div>
-        <h3>Balsa Tower <span aria-hidden="true">↗</span></h3>
-        <p>Our balsa tower held 1,200 times its own weight. When it finally gave out, several uprights cracked at the same layer.</p>
-      </a>
-      <a class="study" data-group="Robotics" href="index.html?project=box-9">
-        <div><img src="src/assets/images/optimized/sensor-challenge-card-463.webp" srcset="src/assets/images/optimized/sensor-challenge-card-463.webp 463w" sizes="(max-width:640px) 90vw, (max-width:940px) 45vw, 380px" loading="lazy" alt=""></div>
-        <h3>Sensor Challenge <span aria-hidden="true">↗</span></h3>
-        <p>We got our robot through the warehouse course four times in five runs. It took seven tries to parallel park without touching either box.</p>
-      </a>
-      <a class="study" data-group="Analysis" href="index.html?project=box-2">
-        <div><img src="src/assets/images/optimized/wind-turbine-card-640.webp" srcset="src/assets/images/optimized/wind-turbine-card-640.webp 640w, src/assets/images/optimized/wind-turbine-card-960.webp 960w" sizes="(max-width:640px) 90vw, (max-width:940px) 45vw, 380px" loading="lazy" alt=""></div>
-        <h3>Wind Turbine <span aria-hidden="true">↗</span></h3>
-        <p>We doubled the number of blades on our wind turbine and got the same power. I documented what we changed before trying three blades again.</p>
-      </a>
+      <div class="studies" data-layout="grid">
+        <article class="study spotlight" data-group="Robotics">
+          <div class="study-image"><img src="src/assets/images/scar/c2c-912.webp" fetchpriority="high" alt="Rutgers’ red VEX U robot lining up its claw on the C2C competition field"></div>
+          <div class="study-caption">
+            <div class="event-line">Rutgers <span>/</span> VEX U <span>/</span> 2026</div>
+            <h2><a href="index.html?project=box-13">SCAR Robotics <span aria-hidden="true">↗</span></a></h2>
+            <p>I helped build Rutgers’ red competition robot and designed the elevator spool, shaft supports and pivoting battery mount.</p>
+            <ul class="tool-line" aria-label="Tools and skills"><li data-brand="vex">VEX Robotics</li><li>CAD</li><li>3D printing</li></ul>
+            <span class="read-story" aria-hidden="true">View project <span>↗</span></span>
+          </div>
+          <button class="spotlight-action watch" type="button" aria-haspopup="dialog" aria-controls="field-film">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3.8v16.4L20 12z"/></svg>
+            Watch match <span>2:32</span>
+          </button>
+        </article>
+        <article class="study feature-banner quadruped" data-group="Robotics">
+          <div class="study-image">
+            <div class="leg-drawing">
+              <img src="src/assets/images/optimized/quadruped-hero-1280.webp" loading="lazy" alt="Top view of the quadruped with its legs folded into the chassis in Onshape">
+              <svg class="leaders" aria-hidden="true" viewBox="0 0 560 380" fill="none">
+                <path d="M216 98 166 37H42M331 228l14 111h178"/>
+                <circle cx="216" cy="98" r="4"/><circle cx="331" cy="228" r="4"/>
+                <text x="42" y="28">BODY · 225 mm</text><text x="523" y="330" text-anchor="end">UPPER LEG · 135 mm</text>
+              </svg>
+            </div>
+          </div>
+          <div class="study-caption">
+            <div class="feature-byline">Mechanical design <span>/</span> 2026</div>
+            <h2><a href="index.html?project=box-12">Quadruped Robot <span aria-hidden="true">↗</span></a></h2>
+            <p>To fit all four legs under the chassis in CAD, I added 65&nbsp;mm to the body and took 8&nbsp;mm off each upper leg.</p>
+            <ul class="tool-line" aria-label="Tools and skills"><li data-brand="onshape">Onshape</li><li>FDM printing</li><li>Linkage design</li></ul>
+            <div class="feature-actions">
+              <span class="open-label" aria-hidden="true">View project ↗</span>
+              <button type="button" data-preview aria-haspopup="dialog" aria-controls="quadruped-preview">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9.5" r="1.5"/><path d="m3 18 5-4 3 2 5-5 5 5"/></svg>
+                See prototype
+              </button>
+            </div>
+          </div>
+        </article>
+        <article class="study feature-banner sprocket" data-group="Robotics">
+          <div class="study-image">
+            <img src="src/assets/images/capstone/sprocket-graphite.webp?v=joints-1" loading="lazy" alt="Sprocket’s black chassis, red gearing, intake rollers and scoring tower">
+          </div>
+          <div class="study-caption">
+            <div class="feature-byline">VEX Pushback <span>/</span> 99938A</div>
+            <h2><a href="index.html?project=box-6"><b>Sprocket</b> <span aria-hidden="true">↗</span></a></h2>
+            <p>We chose a six-block intake over a 20-block hopper. I designed the chassis and fit the L-shaped intake around six drive motors.</p>
+            <ul class="tool-line" aria-label="Tools and skills"><li data-brand="vex">VEX V5</li><li data-brand="onshape">Onshape</li><li>Pneumatics</li></ul>
+            <div class="feature-actions">
+              <span class="open-label" aria-hidden="true">View project ↗</span>
+              <button type="button" data-inspect aria-haspopup="dialog" aria-controls="inspector">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zm0 20V12L3 7m9 5 9-5"/></svg>
+                Inspect in 3D
+              </button>
+            </div>
+          </div>
+        </article>
+        <article class="study feature-banner rotor" data-group="Design">
+          <div class="study-image">
+            <div class="rotor-visual">
+              <svg viewBox="0 0 400 400" aria-hidden="true" class="light-tracks" fill="none">
+                <defs>
+                  <linearGradient id="led-band">
+                    <stop stop-color="#9687ff"/><stop offset=".38" stop-color="#9dbefa" stop-opacity=".14"/>
+                    <stop offset=".64" stop-color="#84c2ff" stop-opacity=".24"/><stop offset="1" stop-color="#e3eaff"/>
+                  </linearGradient>
+                  <ellipse id="led-path" cx="200" cy="197" rx="176" ry="58" stroke="url(#led-band)"/>
+                  <g id="led-stack">
+                    <use href="#led-path"/><use href="#led-path" y="9" opacity=".64"/>
+                    <use href="#led-path" y="18" opacity=".5"/><use href="#led-path" y="27" opacity=".32"/>
+                    <use href="#led-path" y="36" opacity=".14"/>
+                  </g>
+                </defs>
+                <g transform="rotate(-14 200 197)">
+                  <use href="#led-stack" stroke-dasharray="1 4" stroke-width="2" stroke-linecap="round"/>
+                  <use href="#led-stack" y="-45" stroke-dasharray="1 4" stroke-width="2" stroke-linecap="round" opacity=".68"/>
+                  <use href="#led-path" y="-53" opacity=".3"/>
+                  <use href="#led-path" y="44" opacity=".26"/>
+                </g>
+              </svg>
+              <img src="src/assets/images/optimized/volumetric-display-hero-1280.webp" loading="lazy" alt="CAD concept for a spinning display with twenty LED arms">
+            </div>
+          </div>
+          <div class="study-caption">
+            <div class="rotor-heading">
+              <div class="feature-byline">LED display <span>/</span> CAD concept</div>
+              <h2><a href="index.html?project=box-7">Volumetric Display <span aria-hidden="true">↗</span></a></h2>
+            </div>
+            <div class="rotor-notes">
+              <p>My first rotor was a solid wall. I replaced it with 20 snap-in arms, one for each LED strip, and checked the stress at the shaft.</p>
+              <ul class="tool-line" aria-label="Tools and skills"><li data-brand="solidworks">SOLIDWORKS</li><li data-brand="onshape">Onshape FEA</li><li>Rotor design</li></ul>
+            </div>
+            <div class="feature-actions">
+              <span class="open-label" aria-hidden="true">View project ↗</span>
+              <button type="button" data-preview aria-haspopup="dialog" aria-controls="rotor-preview">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v20M8.5 5H3v14h5.5m7-14H21v14h-5.5"/></svg>
+                Compare rotors
+              </button>
+            </div>
+          </div>
+        </article>
+        <a class="study" data-group="Analysis" href="index.html?project=box-11">
+          <div class="study-image render-11"><img src="src/assets/images/optimized/fea-hero-960.webp" loading="lazy" alt=""><img class="evidence" src="src/assets/images/fea/aligner-load-stress.png" loading="lazy" alt=""></div>
+          <div class="study-caption">
+            <h2>Robot Aligner Analysis <span aria-hidden="true">↗</span></h2>
+            <p>I simulated the load on our robot’s aligner to see which spacer holes were most likely to crack.</p>
+            <ul class="tool-line" aria-label="Tools and skills"><li data-brand="onshape">Onshape FEA</li><li>Load analysis</li><li>GD&amp;T</li></ul>
+          </div>
+        </a>
+        <a class="study" data-group="Analysis" href="index.html?project=box-4">
+          <div class="study-image"><img src="src/assets/images/optimized/launch-vehicle-card-620.webp" srcset="src/assets/images/optimized/launch-vehicle-card-620.webp 620w, src/assets/images/optimized/launch-vehicle-card-637.webp 637w" sizes="(max-width:640px) 90vw, (max-width:940px) 45vw, 380px" loading="lazy" alt=""></div>
+          <div class="study-caption">
+            <h2>Two-Stage Launch Vehicle <span aria-hidden="true">↗</span></h2>
+            <p>I used MATLAB to simulate the flight of a two-stage rocket designed to carry a 4,500 lb satellite.</p>
+            <ul class="tool-line" aria-label="Tools and skills"><li data-brand="matlab">MATLAB</li><li data-brand="solidworks">SOLIDWORKS</li><li>Flight simulation</li></ul>
+          </div>
+        </a>
+        <a class="study" data-group="Electronics" href="index.html?project=box-5">
+          <div class="study-image"><img src="src/assets/images/optimized/arduino-card-640.webp" srcset="src/assets/images/optimized/arduino-card-640.webp 640w, src/assets/images/optimized/arduino-card-960.webp 960w" sizes="(max-width:640px) 90vw, (max-width:940px) 45vw, 380px" loading="lazy" alt=""></div>
+          <div class="study-caption">
+            <h2>Arduino Keyboard <span aria-hidden="true">↗</span></h2>
+            <p>Eight keys share one analog input. I wired each key to produce a different voltage.</p>
+            <ul class="tool-line" aria-label="Tools and skills"><li data-brand="arduino">Arduino Uno</li><li>Analog circuits</li><li>Breadboarding</li></ul>
+          </div>
+        </a>
+        <a class="study" data-group="Robotics" href="index.html?project=box-1">
+          <div class="study-image"><img src="src/assets/images/optimized/high-stakes-card-640.webp" srcset="src/assets/images/optimized/high-stakes-card-640.webp 640w, src/assets/images/optimized/high-stakes-card-960.webp 960w" sizes="(max-width:640px) 90vw, (max-width:940px) 45vw, 380px" loading="lazy" alt=""></div>
+          <div class="study-caption">
+            <h2>High Stakes Robot <span aria-hidden="true">↗</span></h2>
+            <p>I led assembly and helped secure the goal under the conveyor while the robot scored rings.</p>
+            <ul class="tool-line" aria-label="Tools and skills"><li data-brand="vex">VEX V5</li><li data-brand="onshape">Onshape</li><li data-brand="autocad">AutoCAD</li></ul>
+          </div>
+        </a>
+        <a class="study" data-group="Design" href="index.html?project=box-10">
+          <div class="study-image"><img src="src/assets/images/optimized/putt-putt-card-640.webp" srcset="src/assets/images/optimized/putt-putt-card-640.webp 640w, src/assets/images/optimized/putt-putt-card-960.webp 960w" sizes="(max-width:640px) 90vw, (max-width:940px) 45vw, 380px" loading="lazy" alt=""></div>
+          <div class="study-caption">
+            <h2>Putt-Putt Boat <span aria-hidden="true">↗</span></h2>
+            <p>I added two straws to straighten the boat’s path and measured its drift over five runs.</p>
+            <ul class="tool-line" aria-label="Tools and skills"><li>Fabrication</li><li>Fluid propulsion</li><li>Testing</li></ul>
+          </div>
+        </a>
+        <a class="study" data-group="Design" href="index.html?project=box-3">
+          <div class="study-image"><img src="src/assets/images/optimized/solidworks-card-640.webp" srcset="src/assets/images/optimized/solidworks-card-640.webp 640w, src/assets/images/optimized/solidworks-card-960.webp 960w" sizes="(max-width:640px) 90vw, (max-width:940px) 45vw, 380px" loading="lazy" alt=""></div>
+          <div class="study-caption">
+            <h2>SolidWorks Part Studies <span aria-hidden="true">↗</span></h2>
+            <p>I modeled 80 parts from drawings and worked out which dimensions should change together.</p>
+            <ul class="tool-line" aria-label="Tools and skills"><li data-brand="solidworks">SOLIDWORKS</li><li>GD&amp;T</li><li>DFM</li></ul>
+          </div>
+        </a>
+        <a class="study" data-group="Analysis" href="index.html?project=box-8">
+          <div class="study-image"><img src="src/assets/images/optimized/tower-card-308.webp" srcset="src/assets/images/optimized/tower-card-308.webp 308w" sizes="(max-width:640px) 90vw, (max-width:940px) 45vw, 380px" loading="lazy" alt=""></div>
+          <div class="study-caption">
+            <h2>Balsa Tower <span aria-hidden="true">↗</span></h2>
+            <p>Our balsa tower held 1,200 times its own weight. Several uprights cracked at the same layer.</p>
+            <ul class="tool-line" aria-label="Tools and skills"><li data-brand="autocad">AutoCAD</li><li>Structural design</li><li>Load testing</li></ul>
+          </div>
+        </a>
+        <a class="study" data-group="Robotics" href="index.html?project=box-9">
+          <div class="study-image"><img src="src/assets/images/optimized/sensor-challenge-card-463.webp" srcset="src/assets/images/optimized/sensor-challenge-card-463.webp 463w" sizes="(max-width:640px) 90vw, (max-width:940px) 45vw, 380px" loading="lazy" alt=""></div>
+          <div class="study-caption">
+            <h2>Sensor Challenge <span aria-hidden="true">↗</span></h2>
+            <p>We cleared the warehouse course four times in five runs. Parallel parking took seven tries.</p>
+            <ul class="tool-line" aria-label="Tools and skills"><li>Sonar</li><li>Line following</li><li>Motion control</li></ul>
+          </div>
+        </a>
+        <a class="study" data-group="Analysis" href="index.html?project=box-2">
+          <div class="study-image"><img src="src/assets/images/optimized/wind-turbine-card-640.webp" srcset="src/assets/images/optimized/wind-turbine-card-640.webp 640w, src/assets/images/optimized/wind-turbine-card-960.webp 960w" sizes="(max-width:640px) 90vw, (max-width:940px) 45vw, 380px" loading="lazy" alt=""></div>
+          <div class="study-caption">
+            <h2>Wind Turbine <span aria-hidden="true">↗</span></h2>
+            <p>Doubling the blade count gave us the same power. I tracked the changes as we tested new designs.</p>
+            <ul class="tool-line" aria-label="Tools and skills"><li data-brand="autocad">AutoCAD</li><li>Aerodynamics</li><li>Blade testing</li></ul>
+          </div>
+        </a>
       </div>
     </section>
 
     <section id="lab" class="frame">
-      <div class="eyebrow">02 &nbsp; / &nbsp; Interactive lab</div>
+      <div class="eyebrow">Interactive lab</div>
       <h2>Mechanisms in motion<span>.</span></h2>
       <div class="experiments">
         <button data-inspect><svg viewBox="0 0 60 60"><path d="m5 30 25 13 25-13M5 42l25 13 25-13M5 18 30 5l25 13-25 13Z"/></svg>
@@ -121,6 +244,33 @@
           <strong>Boat trials ↗</strong>Compare the original boat with my twin-straw redesign.</button>
       </div>
     </section>
+    <dialog class="build-preview" id="quadruped-preview" aria-labelledby="quad-name">
+      <header><h2 id="quad-name">Quadruped Robot <span> / First assembly</span></h2><button type="button" aria-label="Close prototype photo" autofocus>×</button></header>
+      <figure>
+        <img loading="lazy" src="src/assets/images/quadruped-robot/assembled-prototype.webp" alt="The blue printed robot standing on four legs with a cordless drill resting on the chassis">
+        <figcaption>Once we had all four legs on, we rested a drill on the chassis to see if it would stay up. We didn’t measure how much weight it could carry.</figcaption>
+      </figure>
+      <div class="preview-links"><a href="index.html?project=box-12">View project ↗</a></div>
+    </dialog>
+    <dialog class="build-preview" id="rotor-preview" aria-labelledby="rotor-name">
+      <header><h2 id="rotor-name">Volumetric Display <span> / Rotor designs</span></h2><button type="button" aria-label="Close rotor comparison" autofocus>×</button></header>
+      <div class="rotor-pair">
+        <figure>
+          <img loading="lazy" src="src/assets/images/volumetric-display/wall-rotor.webp" alt="First CAD design with a single solid panel rotating on the shaft">
+          <figcaption><strong>Solid panel</strong>I could spin the wall in CAD, but I hadn’t worked out how to attach it to the shaft.</figcaption>
+        </figure>
+        <figure>
+          <img loading="lazy" src="src/assets/images/volumetric-display/radial-arm-assembly.webp" alt="Revised CAD design with individual arms that clip into the shaft">
+          <figcaption><strong>Snap-in arms</strong>Each strip gets its own support. I can now test the fit of one arm before printing all 20.</figcaption>
+        </figure>
+      </div>
+      <div class="preview-links"><a href="index.html?project=box-7">View project ↗</a></div>
+    </dialog>
+    <dialog id="field-film" aria-labelledby="match-name">
+      <header><h2 id="match-name">SCAR Robotics <span> / C2C Qualifier</span></h2><button type="button" aria-label="Close match video" autofocus>×</button></header>
+      <video controls playsinline preload="none" src="src/assets/video/scar-c2c-field.mp4" aria-label="Rutgers SCAR’s red robot at the C2C qualifier, silent match footage"></video>
+      <div class="preview-links"><button type="button" data-start="0">Autonomous <span>0:00</span></button><button type="button" data-start="60">Driver control <span>1:00</span></button><a href="index.html?project=box-13">View project ↗</a></div>
+    </dialog>
     <dialog id="inspector" aria-label="Sprocket assembly">
       <button class="close" aria-label="Close assembly">×</button>
       <div class="viewer">
@@ -141,11 +291,19 @@
   </main>
   <footer class="frame" id="contact">
     <div class="contact-intro">
-      <h2>Let’s talk<span>.</span><svg class="flight" viewBox="0 0 66 35" aria-hidden="true">
-              <path class="trail" d="M2 20c4 17 27 15 23 4-3-9-15-1-5 5 7 4 15-1 22-9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="2.5 4"/>
-              <path class="plane" fill="currentColor" d="m36 13 28-11-8 27-8-9 11-14-14 12zm9 7 2 2-3 4z"/>
-            </svg></h2>
-      <p>I’m looking for a mechanical engineering internship for summer 2027. If you’re hiring or have a question about one of my projects, I’d love to hear from you.</p>
+      <h2>Let’s talk<span>.</span><svg class="flight" viewBox="0 0 84 56" aria-hidden="true">
+        <path class="trail" d="M2 48c12-1 23-7 36-16" pathLength="1"/>
+        <g transform="translate(54 24) rotate(53)">
+          <g class="rocket">
+            <path class="plume" d="M-3 18 0 30 3 18Z" fill="var(--accent)"/>
+            <path fill="currentColor" d="M-3.5 12h7L5 17H-5Z"/>
+            <path fill="var(--surface)" stroke="currentColor" stroke-width="1.6" d="M-6-10H6V13H-6Z"/>
+            <path fill="var(--accent)" d="M-6.8-10 0-24l6.8 14ZM-5 6H5v4H-5Z"/>
+            <path stroke="currentColor" stroke-width="1.8" d="M-6 0H6M0-8v6"/>
+          </g>
+        </g>
+      </svg></h2>
+      <p>I’m looking for a mechanical engineering internship for summer 2027. If you’re hiring or you’re curious about a build, I’d love to hear from you.</p>
     </div>
     <div class="contact-options">
     <a href="mailto:ducle12182007@gmail.com">ducle12182007@gmail.com ↗</a>
@@ -175,6 +333,6 @@
     </details>
     </div>
   </footer>
-  <script src="src/scripts/studio.js?v=intro-4" defer></script>
+  <script src="src/scripts/studio.js?v=work-3" defer></script>
 </body>
 </html>

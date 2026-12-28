@@ -3,7 +3,8 @@
 <head>
   <script>if(new URLSearchParams(location.search).get("performance")==="1"){const s=document.createElement("script");s.src="src/scripts/performance-probe.js";document.head.append(s)}</script>
   <meta charset="UTF-8">
-  <script>try { document.documentElement.classList.toggle("dark", localStorage.getItem("folio-theme") !== "light") } catch { document.documentElement.classList.add("dark") }</script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2016%2016%22/%3E">
+  <script>try { document.documentElement.classList.toggle("dark", localStorage.getItem("folio-theme") === "dark") } catch {}</script>
   <link rel="stylesheet" href="src/styles/site.min.css?v=20261104-1">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Duc Le | Mechanical Engineering</title>
@@ -13,15 +14,11 @@
   <meta property="og:title" content="Duc Le | Mechanical Engineering Portfolio">
   <meta property="og:description" content="CAD models, workshop photos and engineering notes from my robotics and prototyping projects at Rutgers and beyond.">
   <meta property="og:image" content="https://ducle1218.github.io/Duc-Le-Portfolio/src/assets/images/scar/c2c-912.webp">
-  <link rel="stylesheet" href="src/styles/folio.css?v=work-3">
+  <link rel="stylesheet" href="src/styles/folio.css?v=work-7">
   <script src="src/scripts/site.bundle.js?v=work-3" defer></script>
 </head>
 <body id="folio">
   <header class="rail" id="top">
-    <a class="identity" href="index.html">
-      <span class="monogram" aria-hidden="true">DL</span>
-      <span>Duc Le<small>Mechanical engineering</small></span>
-    </a>
     <button id="theme" type="button" aria-label="Switch to light mode">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M15 2a10 10 0 1 0 0 20q-8-2-8-10t8-10Z"/><g class="sun"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></g></svg>
       <span>Dark mode</span>

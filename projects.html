@@ -3,7 +3,7 @@
 <head>
   <script>if(new URLSearchParams(location.search).get("performance")==="1"){const s=document.createElement("script");s.src="src/scripts/performance-probe.js";document.head.append(s)}</script>
   <meta charset="UTF-8">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2016%2016%22/%3E">
+  <link rel="icon" type="image/svg+xml" href="src/assets/images/d-mark.svg">
   <script>try { document.documentElement.classList.toggle("dark", localStorage.getItem("folio-theme") === "dark") } catch {}</script>
   <link rel="stylesheet" href="src/styles/site.min.css?v=20261104-1">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,7 +11,7 @@
   <link rel="alternate" type="application/json" href="data/portfolio.json" title="Public project facts">
   <link rel="alternate" type="text/markdown" href="data/portfolio.md" title="Readable project facts">
   <meta name="description" content="Portfolio of Duc Le, a mechanical engineering student specializing in CAD design and mechanical prototyping. Projects spanning VEX Robotics, launch vehicles, wind turbine systems, and embedded electronics.">
-  <link rel="stylesheet" href="src/styles/folio.css?v=work-7">
+  <link rel="stylesheet" href="src/styles/folio.css?v=lab-contact-1">
   <script src="src/scripts/site.bundle.js?v=work-4" defer></script>
 </head>
 <body id="folio">
@@ -35,7 +35,7 @@
         <h1>Projects<span>.</span></h1>
         <div class="work-controls">
           <div class="filters" role="group" aria-label="Filter projects">
-            <button aria-pressed="true" data-filter="">All <span>13</span></button>
+            <button aria-pressed="true" data-filter="">All <span>16</span></button>
             <button aria-pressed="false" data-filter="Robotics">Robotics</button>
             <button aria-pressed="false" data-filter="Design">Design</button>
             <button aria-pressed="false" data-filter="Analysis">Analysis</button>
@@ -175,12 +175,26 @@
             <ul class="tool-line" aria-label="Tools and skills"><li data-brand="solidworks">SOLIDWORKS</li><li>GD&amp;T</li><li>DFM</li></ul>
           </div>
         </a>
-        <a class="study" data-group="Analysis" href="index.html?project=box-4">
-          <div class="study-image"><img src="src/assets/images/optimized/launch-vehicle-card-620.webp" srcset="src/assets/images/optimized/launch-vehicle-card-620.webp 620w, src/assets/images/optimized/launch-vehicle-card-637.webp 637w" sizes="(max-width:640px) 90vw, (max-width:940px) 45vw, 380px" loading="lazy" alt=""></div>
+        <article class="study notebook" data-group="Design">
+          <div class="study-image">
+            <img class="glider-side" loading="lazy" src="src/assets/images/notebooks/glider-side.webp" alt="Glider on the workbench with the horizontal tail above the fuselage">
+          </div>
+          <div class="study-caption">
+            <div class="project-date">May 2025</div>
+            <h2><button type="button" data-preview aria-haspopup="dialog" aria-controls="glider-note">T-Tail Glider <span aria-hidden="true">↗</span></button></h2>
+            <p>My first glider had the horizontal tail sitting on the fuselage. Two revisions later, I’d moved it to the top of the fin.</p>
+            <ul class="tool-line" aria-label="Tools and skills"><li>Airframe design</li><li>Prototyping</li><li>Flight testing</li></ul>
+          </div>
+        </article>
+        <a class="study launch" data-group="Analysis" href="index.html?project=box-4">
+          <div class="study-image">
+            <img src="src/assets/images/optimized/launch-vehicle-card-620.webp" srcset="src/assets/images/optimized/launch-vehicle-card-620.webp 620w, src/assets/images/optimized/launch-vehicle-card-637.webp 637w" sizes="(max-width:640px) 90vw, (max-width:940px) 45vw, 380px" loading="lazy" alt="">
+            <img class="section-view" src="src/assets/images/launch-section.svg" loading="lazy" alt="Section A–A showing the three bulkheads in red">
+          </div>
           <div class="study-caption">
             <div class="project-date">May 2025</div>
             <h2>Two-Stage Launch Vehicle <span aria-hidden="true">↗</span></h2>
-            <p>I used MATLAB to simulate the flight of a two-stage rocket designed to carry a 4,500 lb satellite.</p>
+            <p>I modeled the flight in MATLAB and sized three bulkheads. Our 46.44-inch nozzle wouldn’t fit between the arms of the launch mount. They were only about 42 inches apart.</p>
             <ul class="tool-line" aria-label="Tools and skills"><li data-brand="matlab">MATLAB</li><li data-brand="solidworks">SOLIDWORKS</li><li>Flight simulation</li></ul>
           </div>
         </a>
@@ -202,6 +216,18 @@
             <ul class="tool-line" aria-label="Tools and skills"><li data-brand="autocad">AutoCAD</li><li>Structural design</li><li>Load testing</li></ul>
           </div>
         </a>
+        <article class="study notebook" data-group="Analysis">
+          <div class="study-image clip-pair">
+            <img loading="lazy" src="src/assets/images/notebooks/clips-before.webp" alt="Three paper clips on a workbench">
+            <img loading="lazy" src="src/assets/images/notebooks/clips-after.webp" alt="The same clips after bending to failure">
+          </div>
+          <div class="study-caption">
+            <div class="project-date">Nov 2023</div>
+            <h2><button type="button" data-preview aria-haspopup="dialog" aria-controls="materials-note">Materials Testing <span aria-hidden="true">↗</span></button></h2>
+            <p>The large paper clip broke after three bends. The small one lasted eleven. I also measured how far ten samples bent under the same 40 g load.</p>
+            <ul class="tool-line" aria-label="Tools and skills"><li>Fatigue testing</li><li>Deflection</li><li>Data analysis</li></ul>
+          </div>
+        </article>
         <a class="study" data-group="Robotics" href="index.html?project=box-9">
           <div class="study-image"><img src="src/assets/images/optimized/sensor-challenge-card-463.webp" srcset="src/assets/images/optimized/sensor-challenge-card-463.webp 463w" sizes="(max-width:640px) 90vw, (max-width:940px) 45vw, 380px" loading="lazy" alt=""></div>
           <div class="study-caption">
@@ -229,6 +255,17 @@
             <ul class="tool-line" aria-label="Tools and skills"><li data-brand="autocad">AutoCAD</li><li>Aerodynamics</li><li>Blade testing</li></ul>
           </div>
         </a>
+        <article class="study notebook" data-group="Design">
+          <div class="study-image king-plate">
+            <img loading="lazy" src="src/assets/images/notebooks/chess-king.webp" alt="Red and blue chess king rendered from my original STL">
+          </div>
+          <div class="study-caption">
+            <div class="project-date">Nov 2022</div>
+            <h2><button type="button" data-preview aria-haspopup="dialog" aria-controls="king-note">Chess King <span aria-hidden="true">↗</span></button></h2>
+            <p>Our class designed a British chess set. I modeled the king, from the 35 mm base to the cross at the top.</p>
+            <ul class="tool-line" aria-label="Tools and skills"><li>3D CAD</li><li>Part modeling</li><li>STL export</li></ul>
+          </div>
+        </article>
         <a class="study" data-group="Electronics" href="index.html?project=box-5">
           <div class="study-image"><img src="src/assets/images/optimized/arduino-card-640.webp" srcset="src/assets/images/optimized/arduino-card-640.webp 640w, src/assets/images/optimized/arduino-card-960.webp 960w" sizes="(max-width:640px) 90vw, (max-width:940px) 45vw, 380px" loading="lazy" alt=""></div>
           <div class="study-caption">
@@ -241,18 +278,158 @@
       </div>
     </section>
 
-    <section id="lab" class="frame">
+    <section id="lab" class="frame" aria-labelledby="lab-heading">
       <div class="eyebrow">Interactive lab</div>
-      <h2>Mechanisms in motion<span>.</span></h2>
+      <h2 id="lab-heading">Mechanisms in motion<span>.</span></h2>
       <div class="experiments">
-        <button data-inspect><svg viewBox="0 0 60 60"><path d="m5 30 25 13 25-13M5 42l25 13 25-13M5 18 30 5l25 13-25 13Z"/></svg>
-          <strong>Sprocket assembly ↗</strong>Slide from the real build to CAD, then separate the parts.</button>
-        <button data-demo="drive"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" stroke-width="5" stroke-dasharray="4 3.71"/><circle cx="32" cy="32" r="24"/><circle cx="32" cy="32" r="8"/><circle cx="32" cy="16" r="8"/><circle cx="18" cy="40" r="8"/><circle cx="46" cy="40" r="8"/></svg>
-          <strong>Planetary gearbox ↗</strong>Drive the sun gear and watch the carrier turn at a lower speed.</button>
-        <button data-demo="test"><svg viewBox="0 0 60 60"><path d="M3 30h54L44 44H13ZM16 30V19h26v11M25 19V7h9v12M2 52q7-7 14 0t14 0 14 0 14 0"/></svg>
-          <strong>Boat trials ↗</strong>Compare the original boat with my twin-straw redesign.</button>
+        <button type="button" data-inspect>
+          <span class="lab-art lab-split" aria-hidden="true">
+            <img loading="lazy" src="src/assets/images/capstone/sprocket-graphite.webp?v=joints-1" alt="">
+            <img loading="lazy" src="src/assets/images/capstone/sprocket_final_robot_angle_2.jpg" alt="">
+            <span>‹ ›</span>
+          </span>
+          <strong>Sprocket assembly</strong>
+          <span>Slide between the competition photo and my CAD model, then pull the assembly apart.</span>
+        </button>
+        <button type="button" data-demo="drive">
+          <span class="lab-art lab-drive" aria-hidden="true">
+            <img loading="lazy" src="src/assets/images/gear-lab.webp" alt="">
+            <span>3.5:1</span>
+          </span>
+          <strong>Planetary gearbox</strong>
+          <span>Change the input speed and follow three planet gears around the sun gear.</span>
+        </button>
+        <button type="button" data-demo="test">
+          <span class="lab-art lab-trial" aria-hidden="true">
+            <svg viewBox="0 0 480 270" fill="none">
+              <defs>
+                <pattern id="tape" width="21" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
+                  <rect width="21" height="16" fill="#fcf7eb"/><rect width="10" height="16" fill="#d34336"/>
+                </pattern>
+                <linearGradient id="hull" x2=".2" y2="1">
+                  <stop stop-color="#fff6d4"/><stop offset="1" stop-color="#cf9b4e"/>
+                </linearGradient>
+              </defs>
+              <g stroke="#addce9" stroke-width="1" opacity=".85">
+                <path d="M40 50H201M279 50H440M40 42V58M440 42V58"/>
+                <path fill="#addce9" d="m40 50 9-2v4Zm400 0-9-2v4Z"/>
+              </g>
+              <text x="240" y="55" text-anchor="middle" font-family="DM Mono, monospace" font-size="16" fill="white">33 IN</text>
+              <path fill="#377d98" d="M0 175H480V270H0z"/>
+              <path fill="#29677e" d="M0 224 200 198 480 213V270H0z"/>
+              <g class="trial-boat">
+                <path stroke="#bcd1c6" stroke-width="6" d="M61 180H300M69 187H289"/>
+                <path d="m102 141 206-6 58-26-33 47-211 5Z" fill="#16314d"/>
+                <path d="m182 141 12-23 75 2 11 24Z" fill="#a5b8b7"/>
+                <path d="M185 122h83l-9 17h-65Z" fill="#596e76"/>
+                <g transform="rotate(-32 191 142)">
+                  <rect x="177" y="65" width="27" height="85" fill="url(#tape)"/>
+                  <ellipse cx="190.5" cy="65" rx="13.5" ry="3.5" fill="#a02429" stroke="#ffefe1" stroke-width="2"/>
+                </g>
+                <path d="m107 140 179 1 89-35-42 69-217 3Z" fill="url(#hull)"/>
+                <path d="m107 140 46 1 7 36-44 1ZM292 139l83-33-42 69h-42Z" fill="#194280"/>
+                <path d="m108 142 183 1 84-36" stroke="#6ea7dd" stroke-width="4"/>
+                <path d="M160 167h130M126 172l175-1" stroke="#956032" opacity=".45"/>
+              </g>
+              <g stroke-linecap="round">
+                <path d="M-4 170h50l25-5 36 9 147 1 75-1 22-9 21 10h113" stroke="#d8f8ff" stroke-width="3"/>
+                <path d="M6 191h40m-13 7h68m22 2h50m-86 9h48m211-22h46m-14 7h72M51 156h26m-49-9h32" stroke="#a7d7e7" stroke-width="2"/>
+                <path d="M0 237h87m18-6h120m35-10h64m-174 30h61m192-26h84M32 220h35m209 22h97" stroke="#5292ac" stroke-width="2"/>
+              </g>
+            </svg>
+          </span>
+          <strong>Boat trials</strong>
+          <span>Race the original boat against my twin-straw redesign using times from five test runs.</span>
+        </button>
       </div>
     </section>
+    <dialog class="build-preview notebook-page" id="glider-note" aria-labelledby="glider-title">
+      <header><h2 id="glider-title">T-Tail Glider</h2><button type="button" autofocus aria-label="Close glider notebook">×</button></header>
+      <div class="note-body">
+        <figure class="comparison">
+          <div class="views">
+            <img loading="lazy" src="src/assets/images/notebooks/glider-side.webp" alt="My glider in the foreground with a T-tail marked DL">
+            <img loading="lazy" hidden src="src/assets/images/notebooks/glider-final.webp" alt="Looking down the nose toward the wing and raised tail">
+          </div>
+          <figcaption><button aria-pressed="true">Side view</button><button aria-pressed="false">Front view</button></figcaption>
+        </figure>
+        <div class="note-copy">
+          <p class="note-date">Glider project · May 2025</p>
+          <h3>Moving the tail up</h3>
+          <p>Mine is the one with “DL” on the tail. In the side view you can see another glider at the back of the workbench. Its horizontal tail sits down low, just like it did on my first version.</p>
+          <svg class="tail-sketch" viewBox="0 0 348 102" role="img" aria-label="The horizontal tail moved from the bottom to the top of the vertical fin">
+            <g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+              <path d="M68 65V13H76V65M65 65H79V74H65Z M272 65V13H280V65M269 65H283V74H269Z"/>
+              <path d="M150 43H198M191 36L198 43L191 50" opacity=".45"/>
+            </g>
+            <path fill="var(--accent)" d="M12 59H132V66H12Z M216 9H336V16H216Z"/>
+            <g text-anchor="middle" fill="currentColor" font-size="12" font-family="monospace"><text x="72" y="95">First layout</text><text x="276" y="95">Final layout</text></g>
+          </svg>
+          <p>My glider flew better with the tail up high, so I kept that layout. Next time I’d mark where each throw landed to see how consistently it flew.</p>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="build-preview notebook-page" id="materials-note" aria-labelledby="materials-title">
+      <header><h2 id="materials-title">Materials Testing</h2><button type="button" autofocus aria-label="Close materials notebook">×</button></header>
+      <div class="note-body">
+        <div class="note-visual clip-pair">
+          <img loading="lazy" src="src/assets/images/notebooks/clips-before.webp" alt="Large, small and plastic-coated paper clips before the test">
+          <img loading="lazy" src="src/assets/images/notebooks/clips-after.webp" alt="Fractures where we repeatedly bent each clip">
+        </div>
+        <div class="note-copy">
+          <p class="note-date">Engineering notebook · Nov 2023</p>
+          <h3>Which clip broke first?</h3>
+          <p>We held each paper clip against the table and bent one end back and forth. I counted each 180° bend once. The large clip started cracking on the second bend and broke on the third.</p>
+          <dl class="note-stats">
+            <div><dt>Large</dt><dd>3 bends</dd></div>
+            <div><dt>Small</dt><dd>11 bends</dd></div>
+            <div><dt>Coated</dt><dd>27 bends</dd></div>
+          </dl>
+          <p>The green coating held on after the wire cracked. Next time I’d record those two failures separately and try several clips of each size.</p>
+        </div>
+      </div>
+      <details class="test-data">
+        <summary>Beam deflection · 10 samples</summary>
+        <p>Each strip was 20 cm long. We added 40 g and measured how far it moved. The five balsa strips alone ranged from 2.5 to 147 mm of deflection. I’d match the cross sections before comparing materials.</p>
+        <table aria-label="Deflection under a 40 gram load">
+          <thead><tr><th scope="col">Sample</th><th scope="col">Thickness (mm)</th><th scope="col">Deflection (mm)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Steel</th><td>2.6</td><td><meter min="0" max="150" value="1" aria-hidden="true"></meter>1</td></tr>
+            <tr><th scope="row">Pine</th><td>3</td><td><meter min="0" max="150" value="8" aria-hidden="true"></meter>8</td></tr>
+            <tr><th scope="row">Balsa 1</th><td>1.2</td><td><meter min="0" max="150" value="147" aria-hidden="true"></meter>147</td></tr>
+            <tr><th scope="row">Balsa 2</th><td>1.5</td><td><meter min="0" max="150" value="110" aria-hidden="true"></meter>110</td></tr>
+            <tr><th scope="row">Balsa 3</th><td>3.1</td><td><meter min="0" max="150" value="73" aria-hidden="true"></meter>73</td></tr>
+            <tr><th scope="row">Balsa 4</th><td>3.3</td><td><meter min="0" max="150" value="5" aria-hidden="true"></meter>5</td></tr>
+            <tr><th scope="row">Balsa 5</th><td>7.7</td><td><meter min="0" max="150" value="2.5" aria-hidden="true"></meter>2.5</td></tr>
+            <tr><th scope="row">Copper</th><td>1.8</td><td><meter min="0" max="150" value="15" aria-hidden="true"></meter>15</td></tr>
+            <tr><th scope="row">PLA</th><td>1.4</td><td><meter min="0" max="150" value="7" aria-hidden="true"></meter>7</td></tr>
+            <tr><th scope="row">Aluminum</th><td>2.9</td><td><meter min="0" max="150" value="7.5" aria-hidden="true"></meter>7.5</td></tr>
+          </tbody>
+        </table>
+      </details>
+    </dialog>
+    <dialog class="build-preview notebook-page" id="king-note" aria-labelledby="king-title">
+      <header><h2 id="king-title">Chess King</h2><button type="button" autofocus aria-label="Close chess notebook">×</button></header>
+      <div class="note-body">
+        <figure class="comparison">
+          <div class="views king-plate">
+            <img loading="lazy" src="src/assets/images/notebooks/chess-king.webp" alt="New three-quarter render of the original king mesh">
+            <img loading="lazy" hidden src="src/assets/images/notebooks/king-cad.webp" alt="Front view of my king from our 2022 presentation">
+          </div>
+          <figcaption><button aria-pressed="true">STL render</button><button aria-pressed="false">Original CAD</button></figcaption>
+        </figure>
+        <div class="note-copy">
+          <p class="note-date">Team chess set · Nov 2022</p>
+          <h3>My piece was the king.</h3>
+          <p>We each took a different piece. One of my teammates turned the rook into Big Ben. I based my king on Charles III and used red and blue for the body.</p>
+          <dl class="note-stats">
+            <div><dt>Height</dt><dd>93.8 mm</dd></div>
+            <div><dt>Base diameter</dt><dd>35 mm</dd></div>
+          </dl>
+          <p>Most of the piece is round. The cross at the top is the one place where the front and side look completely different. Switch to the original CAD view to see it straight on.</p>
+        </div>
+      </div>
+    </dialog>
     <dialog class="build-preview" id="stress-preview" aria-labelledby="stress-name">
       <header><h2 id="stress-name">Robot aligner <span>/ Stress distribution</span></h2><button type="button" aria-label="Close stress plot" autofocus>×</button></header>
       <figure>
@@ -320,12 +497,19 @@
           </g>
         </g>
       </svg></h2>
-      <p>I’m looking for a mechanical engineering internship for summer 2027. If you’re hiring or you’re curious about a build, I’d love to hear from you.</p>
+      <p>I’m looking for a mechanical engineering internship for summer 2027. Have a role in mind or a question about a build?</p>
     </div>
     <div class="contact-options">
-    <a href="mailto:ducle12182007@gmail.com">ducle12182007@gmail.com ↗</a>
-    <a href="https://www.linkedin.com/in/duc-le-35a330412/">LinkedIn ↗</a>
-    <details><summary>Send a message</summary>
+      <a class="contact-email" href="mailto:ducle12182007@gmail.com">ducle12182007@gmail.com <span aria-hidden="true">↗</span></a>
+      <div class="contact-socials">
+        <a href="https://www.linkedin.com/in/duc-le-35a330412/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/ducle1218" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+      <details>
+        <summary>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
+          <span>Send a message</span><span class="close-form">× Close form</span>
+        </summary>
         <div id="contact-form-container">
           <form id="contact-form" onsubmit="handleStaticContactSubmit(event)" class="space-y-4">
             <div>
@@ -350,6 +534,6 @@
     </details>
     </div>
   </footer>
-  <script src="src/scripts/studio.js?v=work-3" defer></script>
+  <script src="src/scripts/studio.js?v=hd-1" defer></script>
 </body>
 </html>

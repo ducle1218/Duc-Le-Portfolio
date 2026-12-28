@@ -7,7 +7,7 @@
       <p>Initially, our team favored a hopper that could hold about 20 blocks. When we reviewed the Mall of America tournament, we noticed how quickly the winning team, 9123X, could score again after an opponent removed their blocks. That changed how we designed Sprocket.</p>
       <div class="project-display-tags" data-project-tags="box-6" aria-label="Project tools and topics"><span class="project-display-tag">Onshape</span><span class="project-display-tag">Mechanism design</span><span class="project-display-tag">Sensor integration</span><span class="project-display-tag">Physical prototyping</span></div>
       <dl class="sp-hero-facts"><div><dt>My role</dt><dd>Lead designer · mechanical CAD</dd></div><div><dt>Design constraint</dt><dd>18 × 18 × 18 in starting envelope</dd></div></dl>
-      <div class="sp-jumps"><a href="#sprocket-design">Explore the design ↓</a><a href="#sprocket-results">See test results ↗</a></div>
+      <div class="sp-jumps"><a href="#sprocket-design">Explore the design ↓</a><a href="#sprocket-code">View code ↓</a><a href="#sprocket-results">See test results ↗</a></div>
     </div>
     <figure class="sp-model">
       <div class="sp-image-switch" role="group" aria-label="Robot view"><button type="button" data-sp-view="cad" aria-pressed="true">CAD assembly</button><button type="button" data-sp-view="built" aria-pressed="false">Built robot</button></div>
@@ -28,7 +28,7 @@
   </div>
   <section class="sp-section">
     <div class="sp-section-heading"><div><p class="sp-kicker">01 / Responsibility</p><h3>What I worked on<br>with our team</h3></div><p>We had four people working on the same robot and an 18-inch cube to fit everything into. If I moved a piece of the frame, I also had to check what that did to the intake and the tracking wheels underneath.</p></div>
-    <div class="sp-role"><div><h4>My part of the build</h4><ul><li>I led the chassis and intake design in Onshape.</li><li>I designed the pneumatic tongue that feeds blocks from the loader into the intake.</li><li>I revised the mounts for the two tracking wheels under the chassis.</li></ul></div><div class="sp-team"><h4>Getting the robot to drive itself</h4><p>Ethan wrote the C++ code for odometry and PID control. I had to find room underneath the robot for two tracking wheels that could stay in contact with the floor.</p><p>All four of us helped assemble the robot, test it at competitions and keep the engineering notebook.</p></div></div>
+    <div class="sp-role"><div><h4>My part of the build</h4><ul><li>I led the chassis and intake design in Onshape.</li><li>I designed the pneumatic tongue that feeds blocks from the loader into the intake.</li><li>I revised the mounts for the two tracking wheels under the chassis.</li></ul></div><div class="sp-team"><h4>Getting the robot to drive itself</h4><p>Ethan programmed our autonomous routes in C++ and set up odometry and PID control with mikLib. I had to find room underneath the robot for two tracking wheels that could stay in contact with the floor.</p><p>All four of us helped assemble the robot, test it at competitions and keep the engineering notebook.</p></div></div>
   </section>
   <section class="sp-section" id="sprocket-design">
     <div class="sp-section-heading"><div><p class="sp-kicker">02 / Engineering decisions</p><h3>How we changed<br>the design</h3></div><p>Picking up blocks off the floor and getting them out of a loader took two different motions. We wanted one intake to do both.</p></div>
@@ -49,6 +49,25 @@
       <figure><svg class="sp-schematic" viewBox="0 0 520 370" role="img" aria-labelledby="sp-system-title"><title id="sp-system-title">Two orthogonal tracking wheels and an inertial sensor supply position and heading measurements to the control system.</title><rect x="140" y="50" width="240" height="235" rx="28" fill="none" stroke="currentColor" stroke-width="2"/><path d="M180 230H337M180 230V90" fill="none" stroke="var(--project-line)" stroke-width="2" stroke-dasharray="5 5"/><rect x="242" y="216" width="62" height="28" rx="7" fill="var(--project-accent)"/><rect x="166" y="124" width="28" height="62" rx="7" fill="var(--project-accent)"/><circle cx="280" cy="139" r="30" fill="none" stroke="currentColor" stroke-width="2"/><path d="M280 156V122l-9 13m9-13 9 13" fill="none" stroke="currentColor" stroke-width="2"/><g fill="currentColor" font-family="sans-serif" font-size="14"><text x="280" y="190" text-anchor="middle">Heading</text><text x="273" y="271" text-anchor="middle">X tracking</text><text x="87" y="146" text-anchor="middle">Y tracking</text><text x="260" y="325" text-anchor="middle">Position + orientation → control loop</text></g></svg><figcaption>Conceptual system diagram · sensor layout shown schematically, not to scale.</figcaption></figure>
       <div class="sp-design-copy"><h4>Fitting two wheels<br>under the chassis</h4><dl><div><dt>What we measured</dt><dd>One wheel tracked forward travel and the other tracked sideways movement. An inertial sensor measured heading. The robot used those readings to estimate where it was on the field.</dd></div><div><dt>From sketch to part</dt><dd>I redesigned the sensor mounts in Onshape to fit inside the 18-inch starting limit. We exported the sketch for the horizontal tracking wheel and laser-cut its mount out of plastic.</dd></div><div><dt>Putting it together</dt><dd>We installed it alongside the other tracking wheel under the frame. Ethan used the readings to correct the robot’s path during autonomous runs.</dd></div></dl></div>
     </div>
+    <section class="sp-route" id="sprocket-code" aria-labelledby="sp-route-heading">
+      <div>
+        <h4 id="sp-route-heading">Sprocket’s first move</h4>
+        <p>We followed EthanMik’s YouTube tutorial to set up mikLib. On our first skills route, we set Sprocket’s starting position and heading, then told it to turn and drive to the first waypoint. mikLib used the tracking wheels and inertial sensor to estimate our position along the way.</p>
+        <div class="sp-route-links">
+          <a href="https://www.youtube.com/watch?v=JFp0QZ64V_E" target="_blank" rel="noopener">Odometry tutorial <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/EthanMik/mikLib" target="_blank" rel="noopener">mikLib on GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <figure>
+        <figcaption><strong>skills.cpp</strong> Team notebook · p. 51</figcaption>
+        <pre><code><span>// Starting pose (x, y, heading)</span>
+chassis.set_coordinates(-47, 0, 270);
+
+<span>// First waypoint</span>
+chassis.turn_to_point(-47, -48);
+chassis.drive_to_point(-47, -48);</code></pre>
+      </figure>
+    </section>
   </section>
   <section class="sp-section" id="sprocket-results">
     <div class="sp-section-heading"><div><p class="sp-kicker">03 / Validation</p><h3>Same driver score,<br>15 points apart.</h3></div><p>In both of our last two trials we scored 45 points driving the robot. What changed was how many points it scored on its own.</p></div>
@@ -61,5 +80,5 @@
     <div class="sp-section-heading"><div><p class="sp-kicker">04 / Outcome</p><h3>What we left<br>for the next team</h3></div><p>Our team earned the Judge’s Award. We left the next ACIT team our CAD assembly and engineering notebook. In March we also helped them reinforce their drivetrain and start keeping a record of their own changes.</p></div>
     <div class="sp-gallery"><figure><img loading="lazy" src="src/assets/images/capstone/sprocket_preseason_drivetrain_build.jpg" alt="Early Sprocket drivetrain prototype on the workbench"><figcaption>Early assembly of the drivetrain, before we installed the rest of the mechanisms.</figcaption></figure><figure><img loading="lazy" src="src/assets/images/capstone/sprocket_robot_closeup_mechanism.jpg" alt="Completed Sprocket robot and integrated mechanisms on the competition field"><figcaption>Sprocket with the intake, tracking hardware and scoring mechanisms installed.</figcaption></figure></div>
   </section>
-  <p class="sp-source">Sources · Sprocket final report, pp. 12–15 and 21–28. Team engineering notebook, pp. 43, 49, 57, 62–65 and 81. Capstone presentation, slides 7–11.</p>
+  <p class="sp-source">Sources · Sprocket final report, pp. 12–15 and 21–28. Team engineering notebook, pp. 37–38, 43, 49, 51, 57, 62–65 and 81. Capstone presentation, slides 7–11.</p>
 </article>

@@ -764,7 +764,7 @@
         {
           "id": "box-6-controls",
           "path": "src/content/projects/box-6.html",
-          "quote": "Ethan wrote the C++ code for odometry and PID control. I had to find room underneath the robot for two tracking wheels that could stay in contact with the floor."
+          "quote": "Ethan programmed our autonomous routes in C++ and set up odometry and PID control with mikLib. I had to find room underneath the robot for two tracking wheels that could stay in contact with the floor."
         },
         {
           "id": "box-6-team",

@@ -2,7 +2,7 @@
   "schemaVersion": "1.0.0",
   "reviewedOn": "2026-12-26",
   "reviewBasis": "Public source consistency check; not independent verification or owner approval.",
-  "recordsSha256": "b9c8201a30de2bc6a71c089bd889cfcac18c73a86dba9ff67f91cf7788911952",
+  "recordsSha256": "00f2cd6279b107a7a365558b505dc8961b2b61591279e5743116438ffb058df2",
   "profileSha256": "cfc93a5d90101153151fd921b64dfbaa37d38c2ad99b34457db939317d818ed1",
   "sources": {
     "src/content/projects/box-12.html": "b185ef97f9c691befa0ee74db8ea9253e0c76c09dab236220a3e07d2de6b2bef",
@@ -10,7 +10,7 @@
     "src/content/projects/box-11.html": "057e3204ec8a2a35aec8afef58ce6b054f7084d2b71cc7b540d6c16689189285",
     "src/content/projects/box-3.html": "a347e4c172c0a0437df368d13191e1e3b6ddebae73cdc2ca6f127e7875adb5c5",
     "src/content/projects/box-13.html": "ba17ed388dfec7bfe9d81c42b0c5eb0eabb04e94966734f0db3a7850c8b4918b",
-    "src/content/projects/box-6.html": "36c7af31a70080f13c2dfb19f3900589becd4ab7c3ee60deecb00178accbf380",
+    "src/content/projects/box-6.html": "1fa930d2010f7fc4f84e2274cd75c2114125f164571a8b01dcfbfff6058f7d57",
     "src/content/projects/box-4.html": "b66af9168ef897979e1444f657d773f7e5a442164dde92e1f006943e10f26a74",
     "src/content/projects/box-1.html": "a6bebce905a27de7a4f6befff9c9d4fca4d4bb6fcd0d1320bfc4fe39446319ec",
     "src/content/projects/box-5.html": "158ea178dfa859a1006b37a19816fa5fe95e5aeba124b15967622ff925284378",

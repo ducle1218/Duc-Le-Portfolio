@@ -1,7 +1,7 @@
 {
   "$schema": "https://ducle1218.github.io/Duc-Le-Portfolio/data/portfolio.schema.json",
   "schemaVersion": "1.0.0",
-  "snapshotId": "25b973a8b6b5f27a37c83e227bcbc5542d0a1ea78ecf1b0ae062bccf24d3a6f3",
+  "snapshotId": "024c9b650ec4b0259a62bb7d936573b184987f42fb426f9962b3e4e6cd91b259",
   "siteUrl": "https://ducle1218.github.io/Duc-Le-Portfolio/",
   "sourceReviewedOn": "2026-12-26",
   "verification": {
@@ -867,49 +867,49 @@
           "path": "src/content/projects/box-6.html",
           "quote": "I led the chassis and intake design in Onshape.",
           "url": "https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-6.html",
-          "sourceSha256": "36c7af31a70080f13c2dfb19f3900589becd4ab7c3ee60deecb00178accbf380"
+          "sourceSha256": "1fa930d2010f7fc4f84e2274cd75c2114125f164571a8b01dcfbfff6058f7d57"
         },
         {
           "id": "box-6-sensor",
           "path": "src/content/projects/box-6.html",
           "quote": "I redesigned the sensor mounts in Onshape to fit inside the 18-inch starting limit. We exported the sketch for the horizontal tracking wheel and laser-cut its mount out of plastic.",
           "url": "https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-6.html",
-          "sourceSha256": "36c7af31a70080f13c2dfb19f3900589becd4ab7c3ee60deecb00178accbf380"
+          "sourceSha256": "1fa930d2010f7fc4f84e2274cd75c2114125f164571a8b01dcfbfff6058f7d57"
         },
         {
           "id": "box-6-controls",
           "path": "src/content/projects/box-6.html",
-          "quote": "Ethan wrote the C++ code for odometry and PID control. I had to find room underneath the robot for two tracking wheels that could stay in contact with the floor.",
+          "quote": "Ethan programmed our autonomous routes in C++ and set up odometry and PID control with mikLib. I had to find room underneath the robot for two tracking wheels that could stay in contact with the floor.",
           "url": "https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-6.html",
-          "sourceSha256": "36c7af31a70080f13c2dfb19f3900589becd4ab7c3ee60deecb00178accbf380"
+          "sourceSha256": "1fa930d2010f7fc4f84e2274cd75c2114125f164571a8b01dcfbfff6058f7d57"
         },
         {
           "id": "box-6-team",
           "path": "src/content/projects/box-6.html",
           "quote": "All four of us helped assemble the robot, test it at competitions and keep the engineering notebook.",
           "url": "https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-6.html",
-          "sourceSha256": "36c7af31a70080f13c2dfb19f3900589becd4ab7c3ee60deecb00178accbf380"
+          "sourceSha256": "1fa930d2010f7fc4f84e2274cd75c2114125f164571a8b01dcfbfff6058f7d57"
         },
         {
           "id": "box-6-score",
           "path": "src/content/projects/box-6.html",
           "quote": "We finished the seventh trial with 60 points overall. We scored 45 driving and another 15 in autonomous.",
           "url": "https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-6.html",
-          "sourceSha256": "36c7af31a70080f13c2dfb19f3900589becd4ab7c3ee60deecb00178accbf380"
+          "sourceSha256": "1fa930d2010f7fc4f84e2274cd75c2114125f164571a8b01dcfbfff6058f7d57"
         },
         {
           "id": "box-6-mechanism",
           "path": "src/content/projects/box-6.html",
           "quote": "I designed the pneumatic tongue that feeds blocks from the loader into the intake.",
           "url": "https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-6.html",
-          "sourceSha256": "36c7af31a70080f13c2dfb19f3900589becd4ab7c3ee60deecb00178accbf380"
+          "sourceSha256": "1fa930d2010f7fc4f84e2274cd75c2114125f164571a8b01dcfbfff6058f7d57"
         },
         {
           "id": "box-6-award",
           "path": "src/content/projects/box-6.html",
           "quote": "Our team earned the Judge’s Award. We left the next ACIT team our CAD assembly and engineering notebook. In March we also helped them reinforce their drivetrain and start keeping a record of their own changes.",
           "url": "https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-6.html",
-          "sourceSha256": "36c7af31a70080f13c2dfb19f3900589becd4ab7c3ee60deecb00178accbf380"
+          "sourceSha256": "1fa930d2010f7fc4f84e2274cd75c2114125f164571a8b01dcfbfff6058f7d57"
         }
       ],
       "limitations": [

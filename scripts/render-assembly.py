@@ -1,8 +1,9 @@
 """Offline Sprocket studio render, Blender 5.3 with OptiX and the shared asset library.
 node scripts/build-assembly.mjs --export sequence.glb
 blender -b --python-exit-code 1 -P scripts/render-assembly.py -- sequence.glb frames
-Use frame216.webp for the poster. Encode the first 216 frames at 24 fps with
-VP9 alpha, yuva420p, CRF 34, 840x840. The poster supplies the high-resolution stop.
+Use frame216.webp for the poster. Encode both sizes from the same source.
+ffmpeg -framerate 24 -i frames/frame%03d.webp -frames:v 216 -vf format=yuva420p -c:v libvpx-vp9 -b:v 0 -crf 29 -row-mt 1 -threads 8 -cpu-used 3 -auto-alt-ref 0 sprocket-assembly-hd.webm
+ffmpeg -framerate 24 -i frames/frame%03d.webp -frames:v 216 -vf scale=900:900:flags=lanczos,format=yuva420p -c:v libvpx-vp9 -b:v 0 -crf 29 -row-mt 1 -threads 8 -cpu-used 3 -auto-alt-ref 0 sprocket-assembly.webm
 """
 import bpy,sys,os,math
 from mathutils import Vector,Quaternion
@@ -11,7 +12,7 @@ sys.path.insert(0,str(Path(os.environ['ASSET_LIBRARY_DIR'])/'tools'))
 from asset_lib import AssetLibrary
 
 model,output,*frames=sys.argv[sys.argv.index('--')+1:]
-px,samples,yaw,pitch,roll=900,6,-43,27,0
+px,samples,yaw,pitch,roll=1560,8,-43,27,0
 bpy.ops.wm.read_factory_settings(use_empty=True)
 s=bpy.context.scene
 bpy.ops.import_scene.gltf(filepath=str(Path(model).resolve()))
@@ -135,9 +136,7 @@ for frame in order:
  v=Vector((-math.sin(ang)*math.cos(elev),-math.cos(ang)*math.cos(elev),math.sin(elev)))
  cam.location=target+v*(1.34+.29*(1-ease((t-.65)/.345)))
  cam.rotation_euler=(-v).to_track_quat('-Z','Y').to_euler()
- s.render.resolution_x=s.render.resolution_y=1560 if frame==count-1 else int(px)
  s.cycles.samples=16 if frame==count-1 else int(samples)
- s.render.image_settings.quality=95 if frame==count-1 else 88
  s.render.filepath=str(folder/f'frame{frame:03d}.webp')
  bpy.ops.render.render(write_still=True)
  print('Frame',frame,flush=True)

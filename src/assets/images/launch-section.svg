@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 520" fill="none">
+  <title>Two-stage launch vehicle, section A–A</title>
+  <desc>Concept adapted from Dennis Quinn’s cross-section. The payload, interstage and motor mount bulkheads are highlighted in red.</desc>
+  <defs>
+    <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <path stroke="#66696c" d="M0 0V7"/>
+    </pattern>
+    <pattern id="marks" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+      <path stroke="#bf1b30" stroke-width="7" d="M0 0V8"/>
+    </pattern>
+    <linearGradient id="shell">
+      <stop stop-color="#999d9d"/><stop offset=".24" stop-color="#fff"/><stop offset="1" stop-color="#bbc0c2"/>
+    </linearGradient>
+  </defs>
+  <g font-family="Consolas,monospace" font-weight="bold" font-size="12" letter-spacing="1.2" fill="#27292c">
+    <text x="23" y="31">EGR 101</text>
+    <text x="337" y="31" text-anchor="end">SECTION A–A</text>
+    <path fill="url(#marks)" d="M93 21h50v10H93z"/>
+  </g>
+  <path d="M22 47H338M22 475H338" stroke="#a6a6a4"/>
+  <g stroke="#24272a" stroke-width="1.6" stroke-linejoin="round">
+    <path fill="url(#shell)" d="M69 69 85 99V438H53V99Z"/>
+    <path d="M53 99H85M53 129H85M53 132H85M53 324H85M53 327H85M53 343H85"/>
+    <path fill="#656a6d" d="M66 438h6l4 11H62Z"/>
+    <path fill="#fff" d="M153 69 169 99V438H137V99Z"/>
+    <path fill="url(#hatch)" d="M153 69 169 99V129H137V99ZM137 132H169V274L150 291H137ZM137 346H169V433L161 438H137Z"/>
+    <path d="M137 99H169M137 303H169M147 303V292Q147 280 158 284Q162 286 162 292V303M147 303l-4 13h21l-4-13"/>
+    <path fill="#e12939" d="M137 128h32v5h-32zM137 323h32v5h-32zM137 342h32v5h-32z"/>
+    <path fill="url(#hatch)" d="M150 438h6l4 11h-14Z"/>
+  </g>
+  <path stroke="#505458" stroke-dasharray="12 3 2 3" d="M69 60V460M153 60V460"/>
+  <path stroke="#55595b" d="M44 69H25M44 449H25M29 69V232M29 286V449"/>
+  <path fill="#55595b" d="M29 69l-3 10h6ZM29 449l-3-10h6Z"/>
+  <text transform="translate(33 259)rotate(-90)" font-family="monospace" font-size="11" fill="#333" text-anchor="middle">~125 FT</text>
+  <g stroke="#414549">
+    <path d="M159 111 196 93H207M158 297 191 270H207M158 396 191 409H207"/>
+    <path stroke="#b7162b" d="M166 130 192 151H207M166 326 197 310H207M166 345 194 365H207"/>
+  </g>
+  <g fill="#bf142a">
+    <circle cx="166" cy="130" r="3"/><circle cx="166" cy="326" r="3"/><circle cx="166" cy="345" r="3"/>
+  </g>
+  <g fill="#24272a" font-family="Arial,sans-serif" font-size="14">
+    <text x="213" y="98">Payload</text>
+    <text x="213" y="275">Stage 2 motor</text>
+    <text x="213" y="414">Stage 1 motor</text>
+    <g fill="#a21324" font-weight="bold">
+      <text x="213" y="156">Payload bulkhead</text>
+      <text x="213" y="307">Interstage<tspan x="213" dy="16">bulkhead</tspan></text>
+      <text x="213" y="363">Motor mount<tspan x="213" dy="16">bulkhead</tspan></text>
+    </g>
+    <text x="180" y="500" font-size="12" text-anchor="middle" fill="#515458">Adapted from Dennis Quinn’s drawing</text>
+  </g>
+</svg>

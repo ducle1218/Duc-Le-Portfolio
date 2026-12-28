@@ -1,6 +1,6 @@
 # Duc Le — public experience record
 
-Snapshot: `25b973a8b6b5f27a37c83e227bcbc5542d0a1ea78ecf1b0ae062bccf24d3a6f3`
+Snapshot: `024c9b650ec4b0259a62bb7d936573b184987f42fb426f9962b3e4e6cd91b259`
 
 Source audit: 2026-12-26. Public-source consistency only; not independent verification or permission to submit applications. Unknown values are not negative answers.
 
@@ -246,7 +246,7 @@ Needs review:
 Evidence:
 - **box-6-cad** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-6.html): “I led the chassis and intake design in Onshape.”
 - **box-6-sensor** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-6.html): “I redesigned the sensor mounts in Onshape to fit inside the 18-inch starting limit. We exported the sketch for the horizontal tracking wheel and laser-cut its mount out of plastic.”
-- **box-6-controls** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-6.html): “Ethan wrote the C++ code for odometry and PID control. I had to find room underneath the robot for two tracking wheels that could stay in contact with the floor.”
+- **box-6-controls** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-6.html): “Ethan programmed our autonomous routes in C++ and set up odometry and PID control with mikLib. I had to find room underneath the robot for two tracking wheels that could stay in contact with the floor.”
 - **box-6-team** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-6.html): “All four of us helped assemble the robot, test it at competitions and keep the engineering notebook.”
 - **box-6-score** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-6.html): “We finished the seventh trial with 60 points overall. We scored 45 driving and another 15 in autonomous.”
 - **box-6-mechanism** [Source](https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-6.html): “I designed the pneumatic tongue that feeds blocks from the loader into the intake.”

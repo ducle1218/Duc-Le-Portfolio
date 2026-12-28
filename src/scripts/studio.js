@@ -272,6 +272,7 @@ video.onloadedmetadata=()=>{
 video.onerror=()=>{
  render.classList.remove('animating')
  transport.hidden=true
+ if(video.getAttribute('src')===hd)video.src=compact
 }
 motion.addEventListener('change',()=>{
  if(motion.matches){
@@ -280,7 +281,12 @@ motion.addEventListener('change',()=>{
  }
 })
 video.preload=motion.matches||navigator.connection?.saveData?'metadata':'auto'
-video.src='src/assets/video/sprocket-assembly.webm?v=joints-1'
+// Pick one file before playback. Avoid interrupting a running assembly on resize.
+const compact='src/assets/video/sprocket-assembly.webm?v=hd-1'
+const hd='src/assets/video/sprocket-assembly-hd.webm?v=hd-1'
+const side=Math.min(render.clientWidth,render.clientHeight)
+const limited=navigator.connection?.saveData||/^(slow-2g|2g|3g)$/.test(navigator.connection?.effectiveType)
+video.src=!limited&&(side>=530||side*devicePixelRatio>960)?hd:compact
 })()
 
 // Static gear mark next to the introduction.

@@ -1,6 +1,6 @@
 # Duc Le — public experience record
 
-Snapshot: `024c9b650ec4b0259a62bb7d936573b184987f42fb426f9962b3e4e6cd91b259`
+Snapshot: `7ccef8f4176271b564d12bd527054bc3fab14bfd2303a5586d390fda5841c295`
 
 Source audit: 2026-12-26. Public-source consistency only; not independent verification or permission to submit applications. Unknown values are not negative answers.
 

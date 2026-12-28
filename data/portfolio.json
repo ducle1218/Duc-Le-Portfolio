@@ -1,7 +1,7 @@
 {
   "$schema": "https://ducle1218.github.io/Duc-Le-Portfolio/data/portfolio.schema.json",
   "schemaVersion": "1.0.0",
-  "snapshotId": "024c9b650ec4b0259a62bb7d936573b184987f42fb426f9962b3e4e6cd91b259",
+  "snapshotId": "7ccef8f4176271b564d12bd527054bc3fab14bfd2303a5586d390fda5841c295",
   "siteUrl": "https://ducle1218.github.io/Duc-Le-Portfolio/",
   "sourceReviewedOn": "2026-12-26",
   "verification": {
@@ -175,42 +175,42 @@
           "path": "src/content/projects/box-12.html",
           "quote": "Ethan sent me the SolidWorks dimensions for the body and head. I recreated both in Onshape so we could work on the same assembly. I was responsible for getting the servos to line up, making the parts easier to print and figuring out how all four legs could fold underneath.",
           "url": "https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-12.html",
-          "sourceSha256": "b185ef97f9c691befa0ee74db8ea9253e0c76c09dab236220a3e07d2de6b2bef"
+          "sourceSha256": "f10323bcd05236866d1478cdc1606209c9828d52f8e4eac939c9a906a1c260b4"
         },
         {
           "id": "box-12-body",
           "path": "src/content/projects/box-12.html",
           "quote": "I lengthened the body from 160 to 225 mm and removed some of the material we didn’t need for a fit check.",
           "url": "https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-12.html",
-          "sourceSha256": "b185ef97f9c691befa0ee74db8ea9253e0c76c09dab236220a3e07d2de6b2bef"
+          "sourceSha256": "f10323bcd05236866d1478cdc1606209c9828d52f8e4eac939c9a906a1c260b4"
         },
         {
           "id": "box-12-leg",
           "path": "src/content/projects/box-12.html",
           "quote": "I shortened the upper leg from 143 to 135 mm so I could still print the body flat.",
           "url": "https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-12.html",
-          "sourceSha256": "b185ef97f9c691befa0ee74db8ea9253e0c76c09dab236220a3e07d2de6b2bef"
+          "sourceSha256": "f10323bcd05236866d1478cdc1606209c9828d52f8e4eac939c9a906a1c260b4"
         },
         {
           "id": "box-12-hardware",
           "path": "src/content/projects/box-12.html",
           "quote": "By October 5, we had all four legs attached and I got one leg moving.",
           "url": "https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-12.html",
-          "sourceSha256": "b185ef97f9c691befa0ee74db8ea9253e0c76c09dab236220a3e07d2de6b2bef"
+          "sourceSha256": "f10323bcd05236866d1478cdc1606209c9828d52f8e4eac939c9a906a1c260b4"
         },
         {
           "id": "box-12-folding",
           "path": "src/content/projects/box-12.html",
           "quote": "The four legs fit under the body in Onshape. I still need to check the full fold on the printed robot.",
           "url": "https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-12.html",
-          "sourceSha256": "b185ef97f9c691befa0ee74db8ea9253e0c76c09dab236220a3e07d2de6b2bef"
+          "sourceSha256": "f10323bcd05236866d1478cdc1606209c9828d52f8e4eac939c9a906a1c260b4"
         },
         {
           "id": "box-12-printing",
           "path": "src/content/projects/box-12.html",
           "quote": "The holes on the right-hand support wouldn’t line up on the left. I mirrored the part in Onshape and printed it again.",
           "url": "https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-12.html",
-          "sourceSha256": "b185ef97f9c691befa0ee74db8ea9253e0c76c09dab236220a3e07d2de6b2bef"
+          "sourceSha256": "f10323bcd05236866d1478cdc1606209c9828d52f8e4eac939c9a906a1c260b4"
         }
       ],
       "limitations": [
@@ -348,56 +348,56 @@
           "path": "src/content/projects/box-7.html",
           "quote": "I replaced the wall with 20 radial arms in SolidWorks. I expect less drag with the gaps between them, but I haven’t measured it yet.",
           "url": "https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-7.html",
-          "sourceSha256": "96e03c17016b721bacceac2613c4855ce14df1403e8da457926b5359dc8c479c"
+          "sourceSha256": "1613b946de2f57603d652fae8abaa1327c9fb9e34c1615a1c7c4a985e0f7bf11"
         },
         {
           "id": "box-7-arm",
           "path": "src/content/projects/box-7.html",
           "quote": "I had trouble mating the arm to the shaft in the simulation, so I approximated the support with three arms. Under an estimated 0.28 lbf load, the model showed about 23 psi of peak stress.",
           "url": "https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-7.html",
-          "sourceSha256": "96e03c17016b721bacceac2613c4855ce14df1403e8da457926b5359dc8c479c"
+          "sourceSha256": "1613b946de2f57603d652fae8abaa1327c9fb9e34c1615a1c7c4a985e0f7bf11"
         },
         {
           "id": "box-7-shaft",
           "path": "src/content/projects/box-7.html",
           "quote": "I used 4,500°/s as the input for the shaft simulation. I haven’t run a physical rotor at that speed.",
           "url": "https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-7.html",
-          "sourceSha256": "96e03c17016b721bacceac2613c4855ce14df1403e8da457926b5359dc8c479c"
+          "sourceSha256": "1613b946de2f57603d652fae8abaa1327c9fb9e34c1615a1c7c4a985e0f7bf11"
         },
         {
           "id": "box-7-status",
           "path": "src/content/projects/box-7.html",
           "quote": "I haven’t built a working display yet. I want to check how securely one arm snaps in before I print all 20. After that I’ll need to check the balance, test the rotor inside a guard and time the LEDs to its position.",
           "url": "https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-7.html",
-          "sourceSha256": "96e03c17016b721bacceac2613c4855ce14df1403e8da457926b5359dc8c479c"
+          "sourceSha256": "1613b946de2f57603d652fae8abaa1327c9fb9e34c1615a1c7c4a985e0f7bf11"
         },
         {
           "id": "box-7-printing",
           "path": "src/content/projects/box-7.html",
           "quote": "I split the shaft into two pieces to fit the Prusa Mini. The matching ends help them turn together, but I still need to check what keeps them from pulling apart.",
           "url": "https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-7.html",
-          "sourceSha256": "96e03c17016b721bacceac2613c4855ce14df1403e8da457926b5359dc8c479c"
+          "sourceSha256": "1613b946de2f57603d652fae8abaa1327c9fb9e34c1615a1c7c4a985e0f7bf11"
         },
         {
           "id": "box-7-solidworks",
           "path": "src/content/projects/box-7.html",
           "quote": "SolidWorks",
           "url": "https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-7.html",
-          "sourceSha256": "96e03c17016b721bacceac2613c4855ce14df1403e8da457926b5359dc8c479c"
+          "sourceSha256": "1613b946de2f57603d652fae8abaa1327c9fb9e34c1615a1c7c4a985e0f7bf11"
         },
         {
           "id": "box-7-onshape",
           "path": "src/content/projects/box-7.html",
           "quote": "Onshape FEA",
           "url": "https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-7.html",
-          "sourceSha256": "96e03c17016b721bacceac2613c4855ce14df1403e8da457926b5359dc8c479c"
+          "sourceSha256": "1613b946de2f57603d652fae8abaa1327c9fb9e34c1615a1c7c4a985e0f7bf11"
         },
         {
           "id": "box-7-personal-contribution",
           "path": "src/content/projects/box-7.html",
           "quote": "I redesigned the rotor and shaft in SolidWorks and used Onshape to check the stress near the connections.",
           "url": "https://ducle1218.github.io/Duc-Le-Portfolio/src/content/projects/box-7.html",
-          "sourceSha256": "96e03c17016b721bacceac2613c4855ce14df1403e8da457926b5359dc8c479c"
+          "sourceSha256": "1613b946de2f57603d652fae8abaa1327c9fb9e34c1615a1c7c4a985e0f7bf11"
         }
       ],
       "limitations": [

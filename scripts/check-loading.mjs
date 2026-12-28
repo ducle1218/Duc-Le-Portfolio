@@ -21,6 +21,18 @@ function tagLabels(markup) {
 for(const item of items){
  const content=await read('src/content/projects/'+item.id+'.html');
  assert(content.includes('<'),'Missing project content: '+item.id);
+ // The part switcher constructs these URLs only after a visitor picks a video.
+ for (const [,clip] of content.matchAll(/data-evolution-clip="([^"]+)"[^>]*data-print-date="/g)) {
+   for (const suffix of ['.mp4','.webp','-print.mp4','-print.webp']) {
+     assert((await stat(new URL('src/assets/video/cad-evolution/'+clip+suffix, root))).size > 0);
+   }
+ }
+ for (const [video] of content.matchAll(/<video\b[^>]*-print\.mp4[^>]*>/g)) {
+   assert(video.includes('preload="none"') && !video.includes('autoplay'));
+   for (const [,asset] of video.matchAll(/(?:src|poster)="([^"]+)"/g)) {
+     assert((await stat(new URL(asset,root))).size > 0);
+   }
+ }
  const detailLabels = tagLabels(content);
  assert(detailLabels.length > 0,'Missing tools and topics for '+item.id);
  for (const archive of [false,true]) {

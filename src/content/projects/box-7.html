@@ -7,6 +7,18 @@
     <aside class="case-note"><strong>One problem I still need to solve</strong><p>I split the shaft into two pieces to fit the Prusa Mini. The matching ends help them turn together, but I still need to check what keeps them from pulling apart.</p></aside>
     <section class="case-section"><header><p class="case-kicker">04 / August 12</p><h3>Where would the arm bend?</h3><p>I was most concerned about the small section of each arm sticking out of the shaft. To look at it more closely, I set up two separate studies in Onshape.</p></header><div class="case-gallery"><figure class="case-figure"><img src="src/assets/images/volumetric-display/shaft-simulation.webp" alt="Onshape plot for the center shaft at 4,500 degrees per second" loading="lazy" decoding="async"><figcaption><strong>Shaft rotation</strong> I used 4,500°/s as the input for the shaft simulation. I haven’t run a physical rotor at that speed.</figcaption></figure><figure class="case-figure"><img src="src/assets/images/volumetric-display/arm-simulation.webp" alt="Stress plot for a support arm under an estimated 0.28 lbf load" loading="lazy" decoding="async"><figcaption><strong>Load on one arm</strong> I had trouble mating the arm to the shaft in the simulation, so I approximated the support with three arms. Under an estimated 0.28 lbf load, the model showed about 23 psi of peak stress.</figcaption></figure></div></section>
     <aside class="case-note"><strong>What I’d check again</strong><p>I want to see how much that 23 psi changes when I model the actual joint and refine the mesh. The printed material, vibration and balance of the full rotor still need testing before I can judge a safe speed.</p></aside>
-    <section class="case-next"><p class="case-kicker">Next iteration</p><h3>Start with one printed joint.</h3><p>I haven’t built a working display yet. I want to check how securely one arm snaps in before I print all 20. After that I’ll need to check the balance, test the rotor inside a guard and time the LEDs to its position.</p></section>
-    <p class="case-source">Source · My volumetric display notebook, August 4–12, 2026. The sketches, slicer estimates and simulation plots are from those entries.</p>
+    <section class="case-section print-study" aria-labelledby="rod-print-title">
+      <header>
+        <p class="case-kicker">05 / September 12, 2026</p>
+        <h3 id="rod-print-title">Two arms first</h3>
+        <p id="rod-print-description">I didn’t need all 20 arms to check the snap fit. I printed two on the same plate as the center rod. You can see the slots for the arms take shape along the back of the bed.</p>
+      </header>
+      <figure class="cad-evolution-film" data-no-lightbox>
+        <video controls playsinline preload="none" poster="src/assets/video/volumetric-center-rod-print.webp" src="src/assets/video/volumetric-center-rod-print.mp4" aria-label="Center rod and two arms printing on the Bambu Lab P1S" aria-describedby="rod-print-description">Use the download link below to view the clip.</video>
+        <figcaption><span>Print timelapse · Bambu Lab P1S</span><a href="src/assets/video/volumetric-center-rod-print.mp4" download="volumetric-center-rod-print.mp4">Download clip <span aria-hidden="true">↓</span></a></figcaption>
+        <p class="cad-evolution-error" role="status" hidden>The preview could not load. Try the download link instead.</p>
+      </figure>
+    </section>
+    <section class="case-next"><p class="case-kicker">Next iteration</p><h3>How well does one arm hold?</h3><p>I haven’t built a working display yet. I want to check how securely one arm snaps in before I print all 20. After that I’ll need to check the balance, test the rotor inside a guard and time the LEDs to its position.</p></section>
+    <p class="case-source">Sources · My volumetric display notebook, August 4–12, 2026, and my September 12 printer recording.</p>
   </article>
